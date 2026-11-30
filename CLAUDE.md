@@ -25,7 +25,7 @@ Les connecteurs Jira et Google Drive viennent du compte claude.ai (vérifier ave
 
 - Epics : SCRUM-68 Fondations techniques (Bastien), SCRUM-7 Cartes (Bastien), SCRUM-6 Personnage (Valentine), SCRUM-9 Ennemis (Tristan), SCRUM-10 Grille & défenses (Jonah). Sans responsable : 57 Boucle de jeu, 69 Documentation, 72 Level design, 73 HUD, 58 Menus, 76 Tutoriel, 77 Build.
 - Sprints de 2 semaines (S1 Fondations → S5 GOLD, fin le 20/12/2026). Estimation : 1 point = 1 heure.
-- **Lire Jira librement, ne rien y modifier sans validation explicite** (statut, commentaire, création, lien). **Ne jamais assigner** une tâche ou une epic à quelqu'un sans demande explicite.
+- **Lire Jira librement, ne rien y modifier sans validation explicite** (statut, commentaire, création, lien). Exception : en fin de tâche, le skill `/terminer-tache` passe la tâche et ses sous-tâches en Terminé. **Ne jamais assigner** une tâche ou une epic à quelqu'un sans demande explicite.
 
 ### Google Drive
 
@@ -38,6 +38,7 @@ Les connecteurs Jira et Google Drive viennent du compte claude.ai (vérifier ave
 - **Ne committer qu'une fois la tâche terminée**, pas à chaque étape. Ne pas proposer de commit intermédiaire.
 - **Commits au nom de l'utilisateur uniquement** : jamais de ligne `Co-Authored-By: Claude`, jamais de mention « généré par Claude / Claude Code » dans les commits, PR, reviews ou commentaires (réglé aussi dans `.claude/settings.json`).
 - **Demander avant de pousser** (`git push`) et avant d'ouvrir une PR.
+- **Fin de tâche** : quand la branche est terminée et validée, le skill `/terminer-tache SCRUM-XX` pousse, ouvre la PR si besoin, la merge sur `main` en squash (un seul commit `SCRUM-XX : … (#PR)`), supprime la branche sur GitHub et en local, puis passe la tâche en Terminé dans Jira. Le lancer vaut validation pour toutes ces étapes.
 - Le dépôt utilise **Git LFS** (`.gitattributes`) : vérifier que `git lfs` est installé avant de committer des binaires (images, sons, modèles).
 
 ---
@@ -50,6 +51,7 @@ Les connecteurs Jira et Google Drive viennent du compte claude.ai (vérifier ave
 4. **Fournir un moyen de tester** : comme pour les composants existants, un script `…Tester` ou des `[ContextMenu]` utilisables en mode Play.
 5. **Mettre à jour la documentation** (section suivante) dans la même branche que le code.
 6. **Récapituler à la fin** : fichiers créés ou modifiés, ce qu'il reste à faire dans Unity (glisser des références, créer un asset…), docs mises à jour, proposition de message de commit.
+7. **Terminer la tâche** une fois validée : skill `/terminer-tache SCRUM-XX`.
 
 ---
 
