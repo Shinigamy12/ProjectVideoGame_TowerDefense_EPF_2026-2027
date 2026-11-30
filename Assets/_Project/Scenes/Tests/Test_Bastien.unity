@@ -151,7 +151,7 @@ MonoBehaviour:
   _moveAction: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   _attackAction: {fileID: 1120369429361536294, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   _pauseAction: {fileID: -9181618924663525948, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  _instantVictoryAction: {fileID: 4267976310110504637, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  _instantVictoryAction: {fileID: 0}
 --- !u!4 &61238007
 Transform:
   m_ObjectHideFlags: 0
@@ -423,7 +423,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Core.Combat.ProjectileTester
   _speed: 4
   _maxLifeTime: 10
-  _shooterAttack: {fileID: 811578305}
+  _shooterAttack: {fileID: 0}
   _target: {fileID: 1914145262}
   _hitDistance: 0.2
 --- !u!1 &825251472
@@ -635,6 +635,75 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7145ca9e69d2e4d4a9117d11d4566fa3, type: 3}
+--- !u!1 &1070116371
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1070116374}
+  - component: {fileID: 1070116373}
+  - component: {fileID: 1070116372}
+  m_Layer: 0
+  m_Name: CardDrawer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1070116372
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1070116371}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df2e576c44ba0cb44a15caa70417fa87, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Cards.Draw.CardDrawTester
+  _drawer: {fileID: 1070116373}
+  _drawAction: {fileID: -7499994499709749663, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  _cardViewPrefab: {fileID: 1000000005, guid: 99b7fdf769c24d54a7a97ff3067008db, type: 3}
+  _container: {fileID: 1771225544}
+  _isWeaponsOnly: 0
+  _simulationCount: 10000
+--- !u!114 &1070116373
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1070116371}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92bca92df20646b46925f83b0520c7dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Cards.Draw.CardDrawer
+  _cardPool:
+  - {fileID: 11400000, guid: ac200a9b387048cf9975324436cbe689, type: 2}
+  - {fileID: 11400000, guid: f5c123f35c014e54aef6c58c350dfcc7, type: 2}
+  - {fileID: 11400000, guid: af009b37326c482c88636c3cc05e0e94, type: 2}
+  - {fileID: 11400000, guid: 940be14c19104d91b326372970fbb9bd, type: 2}
+  _cardsPerDraw: 3
+--- !u!4 &1070116374
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1070116371}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.61847, y: 0.49995, z: 1.01543}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1094199955
 GameObject:
   m_ObjectHideFlags: 0
@@ -1161,7 +1230,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1771225543}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 33cf4d0c429a40968c695a715201bd6c, type: 3}
   m_Name: 
@@ -1840,6 +1909,7 @@ SceneRoots:
   - {fileID: 1302807764}
   - {fileID: 1954552759}
   - {fileID: 1780086611}
+  - {fileID: 1070116374}
   - {fileID: 61238007}
   - {fileID: 1094199957}
   - {fileID: 1833264290}
