@@ -1,6 +1,6 @@
 ---
 name: terminer-tache
-description: Termine une tâche Jira dont la branche est finie et validée (ex. /terminer-tache SCRUM-29) : pousse la branche, ouvre la PR si besoin, la merge sur main en squash, supprime la branche sur GitHub et en local, puis passe la tâche et ses sous-tâches en Terminé dans Jira.
+description: Termine une tâche Jira dont la branche est finie et validée (ex. /terminer-tache SCRUM-29) : réunit les commits de la branche en un seul, pousse, ouvre la PR si besoin, la merge sur main avec un commit de merge, supprime la branche sur GitHub et en local, puis passe la tâche et ses sous-tâches en Terminé dans Jira.
 ---
 
 # Terminer une tâche Jira
@@ -18,22 +18,29 @@ S'arrêter et le dire si l'un de ces points n'est pas rempli :
 - `git status` : tout est commité (y compris les `.meta` des nouveaux scripts). Sinon, proposer le commit d'abord.
 - Les docs sont à jour (skill `/maj-docs`), dans le dépôt et dans le Drive.
 
-## 2. Pousser et ouvrir la PR
+## 2. Un seul commit sur la branche, puis pousser et ouvrir la PR
 
+- `git log --oneline main..HEAD` : la branche ne doit contenir **qu'un seul commit** `SCRUM-XX : …`. S'il y en a plusieurs, les réunir :
+
+  ```bash
+  git reset --soft $(git merge-base main HEAD)
+  git commit -F <fichier du message>   # SCRUM-XX : résumé, puis la liste des changements
+  ```
+
+  Si la branche était déjà poussée, repousser avec `git push --force-with-lease` (jamais `--force` seul).
 - `git push -u origin <branche>`.
-- `gh pr view` : s'il n'y a pas de PR pour la branche, l'ouvrir vers `main` avec `gh pr create` (titre = message du commit principal, description en français : lien Jira, changements, points à noter pour l'équipe, comment tester). Jamais de mention de Claude.
+- `gh pr view` : s'il n'y a pas de PR pour la branche, l'ouvrir vers `main` avec `gh pr create` (titre = message du commit, description en français : lien Jira, changements, points à noter pour l'équipe, comment tester). Jamais de mention de Claude.
 
-## 3. Merger en squash
+## 3. Merger avec un commit de merge
 
-Tous les commits de la branche deviennent **un seul commit** sur `main`, qui sert de commit de merge de la branche :
+Comme pour SCRUM-29 (#19) : sur `main`, le commit unique de la branche, puis le commit de merge de GitHub.
 
 ```bash
-gh pr merge <numéro> --squash --delete-branch \
-  --subject "SCRUM-XX : <résumé de la tâche> (#<numéro>)" \
-  --body "<liste courte des changements>"
+gh pr merge <numéro> --merge --delete-branch
 ```
 
-- Message en français, clé Jira en tête, numéro de la PR à la fin du titre. Jamais de `Co-Authored-By` ni de mention de Claude.
+- Ne pas passer `--subject` ni `--body` : GitHub écrit lui-même le commit de merge, `Merge pull request #<numéro> from <owner>/<branche>`, avec le titre de la PR en description.
+- Jamais `--squash` ni `--rebase`. Jamais de `Co-Authored-By` ni de mention de Claude.
 - Si GitHub refuse (conflit avec `main`, PR non mergeable) : ne rien forcer, le dire à l'utilisateur.
 
 ## 4. Supprimer la branche et remettre `main` à jour
@@ -43,7 +50,7 @@ gh pr merge <numéro> --squash --delete-branch \
 ```bash
 git checkout main
 git pull
-git branch -D <branche>                 # seulement si elle existe encore : une branche squashée n'est pas vue comme mergée, -d refuserait
+git branch -d <branche>                 # seulement si elle existe encore
 git push origin --delete <branche>      # seulement si elle existe encore sur GitHub
 git fetch --prune
 ```
@@ -56,4 +63,4 @@ git fetch --prune
 
 ## 6. Récapituler
 
-Numéro de la PR et commit sur `main`, branche supprimée (GitHub et local), tâches passées en Terminé, ce qui reste ouvert, et la prochaine tâche prévue.
+Numéro de la PR et commit de merge sur `main`, branche supprimée (GitHub et local), tâches passées en Terminé, ce qui reste ouvert, et la prochaine tâche prévue.
