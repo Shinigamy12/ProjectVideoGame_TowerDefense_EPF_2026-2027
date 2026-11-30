@@ -1,0 +1,190 @@
+# Architecture de base
+
+Comment les systèmes du jeu communiquent entre eux. Pour le nommage et les dossiers, voir le document Conventions.
+
+## 1. Le GameManager
+
+Il connaît l'état de la partie et décide quand on change de phase. Il ne fait pas le travail des autres systèmes : il annonce, les autres réagissent.
+
+- Accès : GameManager.Instance (c'est le seul Singleton du projet).
+- À lire : CurrentPhase, CurrentRound, MaxRounds, IsPaused, IsGameOver.
+- À écouter : PhaseChanged (nouvelle phase), RoundStarted (nouvelle manche) et PauseChanged (pause ou reprise).
+
+## 2. Les phases
+
+```
+DrawCard → PlacementDefense → WaveDefense
+    ↑                                  │
+    └──── manche suivante ←────────────┤
+                                       └→ Victory (après la dernière manche)
+
+Tour détruite → Defeat
+```
+
+La pause n'est pas une phase : pendant la pause, la phase ne change pas.
+
+## 3. Qui prévient le GameManager
+
+- Système de cartes → EndDrawing(), quand les tirages sont finis.
+- Bouton « Lancer la vague » → StartWave().
+- Gestionnaire de vagues → EndWave(), quand la vague est finie.
+- Tour détruite → TriggerDefeat() (à brancher dans SCRUM-25).
+- Menu pause → SetPaused(true) ou SetPaused(false).
+
+Un appel au mauvais moment est ignoré : on ne peut pas lancer une vague pendant le tirage.
+
+Ce sont des appels directs et non des events : il n'y a qu'un destinataire, connu d'avance.
+
+## 4. Les events du jeu (SCRUM-108)
+
+Technique : events C# (`event Action<T>`). Les UnityEvent sont réservés aux boutons d'UI (`onClick`).
+
+### Event d'instance ou event global
+
+- **Event d'instance** : déclaré dans un composant présent en plusieurs exemplaires (le composant PV de chaque ennemi). Il faut une référence vers l'objet précis pour s'y abonner, et on n'entend que lui.
+- **Event global** : déclaré dans un objet unique de la scène (GameManager, gestionnaire de vagues…). On s'y abonne une fois, via une référence dans l'inspector. « Global » ne veut pas dire `static` : c'est un event normal sur un objet unique.
+- **Relais** : pour écouter des objets créés pendant la partie (les ennemis), c'est leur créateur qui s'abonne à leur event d'instance et le réannonce sur son propre event global. Exemple : le gestionnaire de vagues écoute le `Died` de chaque ennemi qu'il fait apparaître et déclenche `EnemyKilled`.
+
+### Liste des events
+
+| Event | Émetteur | Abonnés | Données transmises | Instance ou global |
+|---|---|---|---|---|
+| `PhaseChanged` | GameManager | Cartes (lancer le tirage), grille (activer la pose), vagues (lancer le spawn), UI (bouton « Lancer la vague », écrans victoire / défaite), son | La nouvelle `GamePhase` | Global |
+| `RoundStarted` | GameManager | HUD (numéro de manche), vagues (choisir la vague de la manche) | Le numéro de manche (`int`) | Global |
+| `PauseChanged` | GameManager | Menu pause, sons, tout ce qui doit se figer | `bool` (en pause ou non) | Global |
+| `DamageTaken` | `HealthComponent` (SCRUM-171) | Tour → HUD (barre de PV), feedbacks de dégâts | Dégâts reçus + PV restants (`float`, `float`) | Instance |
+| `Died` | `HealthComponent` (SCRUM-171) | Tour → script de la tour, qui appelle `TriggerDefeat()`. Ennemi → gestionnaire de vagues. Mur → grille (libérer la case) | Le `HealthComponent` qui est mort | Instance |
+| `EnemyKilled` | Gestionnaire de vagues (relais des `Died`) | Score, HUD | L'ennemi tué (ou son type, si le score en dépend) | Global |
+| `CardsDrawn` | `CardDrawer` (SCRUM-28) | Interface de choix (SCRUM-29, afficher les cartes proposées), testeur du tirage | Les cartes tirées (`IReadOnlyList<CardData>`) | Global |
+| `CardPicked` | Système de cartes (interface de choix) | Son, feedbacks (l'effet de la carte passe par la méthode abstraite de `CardData`) | La `CardData` choisie | Global |
+| `BuildingPlaced` | Pose sur la grille (`IBuildingPlacer`) | Liste des défenses (retirer la carte en cours), son | Le bâtiment posé | Global |
+| `PlacementCancelled` | Pose sur la grille (`IBuildingPlacer`) | Liste des défenses (sortir de la sélection, la carte reste) | Rien | Global |
+
+Pas d'event dédié pour le début et la fin de vague, ni pour la victoire et la défaite : `PhaseChanged` les couvre (entrée et sortie de `WaveDefense`, phases `Victory` et `Defeat`).
+
+### Règles des events
+
+- S'abonner dans `OnEnable`, se désabonner dans `OnDisable`.
+- Un event part **après** la mise à jour de l'état : quand `PhaseChanged` est déclenché, `CurrentPhase` est déjà à jour.
+- `Died` ne part qu'une seule fois, même si deux coups mortels arrivent dans la même frame.
+- **Piège de l'ordre d'exécution :** au chargement de la scène, l'`OnEnable` d'un script peut s'exécuter avant l'`Awake` du GameManager. `GameManager.Instance` est alors encore null. Le GameManager s'exécute donc en premier (`[DefaultExecutionOrder]` avec une valeur négative).
+
+### À valider avec l'équipe
+
+- Tristan : un ennemi qui atteint la tour disparaît sans être tué. Il ne compte pas pour le score, mais le gestionnaire de vagues doit le décompter pour savoir quand la vague est vide (second signal ou gestion interne).
+- Jonah : `BuildingPlaced` n'a pas besoin de transmettre la carte, la liste des défenses sait déjà quelle carte a lancé la pose.
+
+## 5. Points de vie (SCRUM-171)
+
+Le code est dans `Scripts/Core/Health`. La tour, les ennemis et les murs utilisent tous le même composant.
+
+- **`IDamageable`** : interface de toute cible attaquable, avec `transform` (sa position), `IsAlive` (la cible est vivante) et `TakeDamage(float damage)`. Les attaquants (composant Attaque, projectiles, ciblage) ne connaissent que cette interface.
+- **`HealthComponent`** : implémente `IDamageable`. Les PV max sont réglés dans l'inspector (minimum 1). `TakeDamage` ignore les dégâts nuls ou négatifs et les cibles déjà mortes, et les PV ne descendent pas sous 0.
+- **`SetMaxHealth(float)`** : remplace les PV max et remet les PV au maximum. Appelé par celui qui crée l'objet, par exemple le gestionnaire de vagues avec les données de l'ennemi. À n'appeler que sur un objet neuf : sur une cible morte, il la ramène à la vie.
+- **Events** : `DamageTaken` (dégâts reçus, PV restants) à chaque coup, puis `Died` (le `HealthComponent`) quand les PV atteignent 0. Voir le tableau de la section 4.
+- **PV et dégâts en `float`** : pas d'arrondi des dégâts. À l'affichage, arrondir les PV au supérieur (`Mathf.CeilToInt`) : une cible à 0,3 PV est vivante et doit afficher 1.
+- **Armure** : prévue plus tard, dans `TakeDamage`, avec un minimum de 1 dégât.
+- **Exemple et test** : `HealthTester` (clic droit sur le composant dans l'inspector pendant le jeu).
+
+## 6. Ciblage (SCRUM-172)
+
+Le code est dans `Scripts/Core/Combat`. Le composant `TargetingComponent` trouve la cible attaquable la plus proche. Il sert aux défenses, aux ennemis qui attaquent les murs, au kamikaze et au verrouillage de la sorcière.
+
+- **Réglages** : Target Layers (layers des cibles recherchées, voir la section Layers des Conventions) et Target Range (portée). Les autres scripts lisent la portée avec `TargetRange`.
+- **`FindClosestTarget()`** : renvoie l'`IDamageable` vivant le plus proche dans la portée, ou `null` s'il n'y en a aucun. La recherche utilise `Physics.OverlapSphere` : chaque cible a besoin d'un collider sur le bon layer. L'`IDamageable` est cherché sur l'objet du collider, puis sur ses parents.
+- **Distance mesurée au sol** : la hauteur est ignorée pour choisir la cible la plus proche. La détection, elle, reste une sphère.
+- **Recherche à la demande** : le composant ne garde pas de cible et ne cherche jamais tout seul. C'est l'appelant qui décide quand relancer la recherche, par exemple le script d'une défense quand sa cible meurt ou sort de portée. La référence renvoyée suit l'objet : relire `target.transform.position` donne sa position à jour.
+- **Gizmo** : cercle de la portée dessiné au sol dans la vue Scene quand l'objet est sélectionné (éditeur seulement, exclu du build).
+- **Exemple et test** : `TargetingTester` (clic droit sur le composant dans l'inspector). À lancer en mode Play : en mode édition, les PV ne sont pas encore remplis et toutes les cibles passent pour mortes.
+
+## 7. Attaque (SCRUM-173)
+
+Le code est dans `Scripts/Core/Combat`. Le composant `AttackComponent` gère ce qui est commun à toutes les attaques : les dégâts et la cadence. Il ne choisit pas ses cibles : c'est son utilisateur (défense, arme, ennemi) qui les trouve et les lui passe.
+
+- **Réglages** : Damage (dégâts infligés à chaque cible touchée) et Cooldown (délai entre deux attaques, en secondes).
+- **`IsReady`** : le délai est écoulé. La pause bloque aussi les attaques, car le délai suit `Time.time`, figé quand `Time.timeScale` vaut 0.
+- **`TryAttack()`** : ne regarde que le délai. S'il est écoulé, relance le délai, émet `Attacked` et renvoie `true` ; sinon, renvoie `false`.
+- **`DealDamage(IDamageable)`** : inflige les dégâts du composant à une cible. Une cible nulle ou morte est ignorée.
+- **Enchaînement** : vérifier `IsReady`, trouver la ou les cibles, puis appeler `TryAttack()` et, s'il réussit, `DealDamage()` sur chaque cible. La cible se cherche avant `TryAttack` : sans cible, le délai n'est pas consommé et `Attacked` ne part pas.
+- **Exemples d'assemblage** : un canon associe l'Attaque et le Ciblage, et attaque tout seul dans l'`Update` de son script. Une épée associe l'Attaque et une détection de zone dans le script de l'arme, déclenchée par l'action `Attack`. Un ennemi contre un mur associe l'Attaque et un Ciblage réglé sur le layer Wall.
+- **`Attacked`** : event d'instance sans paramètre, émis à chaque attaque, pour les sons et les effets.
+- **`SetDamage(float)`** : remplace les dégâts, par exemple après une amélioration d'arme. Les bonus s'additionnent sur les dégâts de base (10 de base et deux bonus de 10 % donnent 12, pas 12,1), donc l'appelant garde la base. Où la garder reste à décider avec Valentine.
+- **Exemple et test** : `AttackTester` (clic droit sur le composant, ou case « Attaque automatique » pour simuler un canon). À lancer en mode Play.
+
+## 8. Projectile (SCRUM-174)
+
+Le code est dans `Scripts/Core/Combat`. `Projectile` est une classe abstraite qui gère ce qui est commun à tous les projectiles : la vitesse, la durée de vie et les dégâts à l'impact. Le déplacement et la détection de l'impact dépendent du type de tir : ils sont écrits dans une sous-classe, par ceux qui en ont besoin (défenses à distance, armes à distance).
+
+- **Réglages** : Speed (vitesse, en unités par seconde) et Max Life Time (durée de vie, en secondes). Ils apparaissent dans l'inspector de chaque sous-classe. Les sous-classes lisent la vitesse avec `Speed`.
+- **Durée de vie** : sécurité commune. Le projectile disparaît au bout de Max Life Time, même s'il n'a rien touché. Pour un tir en ligne droite, elle sert aussi de portée max. Le décompte suit `Time.deltaTime` : la pause le fige.
+- **`Initialize(AttackComponent)`** : retient l'attaque du tireur et remet la durée de vie au maximum. Appelée par la méthode de lancement de chaque sous-classe. Sans elle, le projectile disparaît dès sa première frame.
+- **`Move()`** : méthode abstraite, appelée à chaque frame par l'`Update` de la base. Chaque sous-classe y écrit son déplacement et sa détection de l'impact. Les sous-classes ne déclarent pas d'`Update` : celui de la base ne serait plus appelé.
+- **`HitTarget(IDamageable)`** : inflige les dégâts avec le `DealDamage` de l'attaque du tireur, puis fait disparaître le projectile. Les dégâts sont lus à l'impact. Si l'attaque n'existe plus, le projectile disparaît sans infliger de dégâts.
+- **`Despawn()`** : seul endroit où un projectile disparaît (`Destroy` aujourd'hui, réutilisation des projectiles possible plus tard). Une sous-classe l'appelle pour disparaître sans dégâts : cible morte en vol, obstacle touché.
+- **Piège** : `Destroy` n'est pas immédiat. Dans `Move`, faire `return` juste après `HitTarget` ou `Despawn`, sinon le projectile peut toucher deux fois.
+- **Côté tireur** : un objet enfant vide au bout du canon ou de l'arme (`_firePoint`) et un champ prefab typé avec la sous-classe. Enchaînement : trouver la cible, `TryAttack()`, `Instantiate` du projectile au `_firePoint`, puis sa méthode de lancement. Le tireur n'appelle pas `DealDamage` : c'est le projectile qui le fait à l'impact.
+- **Sous-classes envisagées (à valider avec Jonah et Valentine)** : guidée pour les défenses (suit la cible ; si elle meurt en vol, va jusqu'à sa dernière position connue puis appelle `Despawn`) ; ligne droite pour les armes (direction fixe, impact détecté par un `SphereCast` depuis la position de la frame précédente, sur les layers des cibles).
+- **Exemple et test** : `ProjectileTester`, sous-classe guidée vers une cible réglée dans l'inspector, lancée au `Start` (clic droit « Tuer la cible » pour tester la cible morte en vol). À lancer en mode Play.
+
+## 9. Grille
+
+Le code est dans `Scripts/Grid`, et l'interface dans `Scripts/Core/Placement`. La grille sert d'abord à **poser les défenses**. Pour les ennemis, elle indique seulement quelles zones sont bloquées : ils se déplacent de façon fluide, pas de case en case.
+
+- **Repère** : 92 × 60 cases, 1 case = 1 unité, la tour au centre. Une case est désignée par ses deux indices (`Vector2Int`).
+- **Conversions** : passer d'une position du monde à la case qui la contient, et d'une case à la position de son centre (à Y = 0).
+- **Dimensions** : largeur et hauteur en cases, lisibles par les autres systèmes.
+- **Chaque case porte trois informations** : constructible (zones bloquées et bordure), franchissable au sol (zones infranchissables, et défenses dont `IsBlockingPath` est vrai), et son occupant.
+- **Pour la pose** (liste des défenses, mode construction) :
+  - « Cette empreinte peut-elle être posée à cet endroit ? » : vrai si toutes ses cases sont dans le plateau, constructibles et libres ;
+  - occuper : enregistre une défense sur toutes les cases de son empreinte ;
+  - libérer : retire une défense de toutes ses cases. La grille retient les cases de chaque défense, il suffit donc de lui donner la défense.
+- **Pour les ennemis** : « Cette position est-elle franchissable au sol ? » (pour une position du monde, et pour une case). Les volants n'utilisent pas cette information.
+- **Event `OccupancyChanged`** (global) : déclenché quand une défense est posée ou libérée. Il permet au calcul du chemin de se mettre à jour quand un mur apparaît ou disparaît.
+- **Défense détruite** : la grille écoute le `Died` des défenses qu'elle a enregistrées et libère leurs cases.
+- **Ancrage d'une empreinte** : coin bas-gauche. Les méthodes de pose reçoivent ce coin et la taille de l'empreinte. Le mode construction calcule le coin pour que l'empreinte soit centrée sous la souris (voir Conventions, section 10).
+- **Affichage en jeu** : les gizmos n'existent que dans l'éditeur. En jeu, la grille est affichée pendant la phase `PlacementDefense` uniquement, de façon très transparente, par un plan posé sur le sol. Elle écoute `PhaseChanged` pour s'afficher et se cacher.
+
+**`IGridOccupant`** : en plus de `IsBlockingPath`, l'interface fournit son **empreinte** (largeur × profondeur en cases).
+
+## 10. Audio (SCRUM-85)
+
+Le code est dans `Scripts/Audio` et le Mixer dans `Audio/MainMixer`. Toute la musique et tous les effets passent par ce Mixer, ce qui permet de régler les volumes depuis le menu d'options.
+
+- **Mixer** : groupe Master, avec deux enfants, Music et SFX. Leurs volumes sont exposés sous les noms `MasterVolume`, `MusicVolume` et `SfxVolume`.
+- **Règle** : toute Audio Source du jeu a son Output réglé sur le groupe Music ou SFX. Sinon, elle ignore les réglages de volume.
+- **`AudioManager`** : objet unique de la scène, sans Singleton. Ceux qui en ont besoin reçoivent une référence dans l'inspector.
+- **Musique** : suit `PhaseChanged`. Musique calme pendant le tirage et la pose (elle ne redémarre pas entre les deux), musique de vague pendant `WaveDefense`, jingle joué une fois à la victoire et à la défaite. Un champ laissé vide coupe la musique.
+- **Pause** : suit `PauseChanged`. `AudioListener.pause` fige les effets, la musique continue (`ignoreListenerPause`). `AudioListener.pause` est global : l'AudioManager le remet à `false` quand il est détruit, comme le GameManager pour `Time.timeScale`.
+- **`PlaySfx(AudioClip)`** : joue un effet global sur la source SFX. Un clip null est ignoré.
+- **Volumes** : `SetVolume(AudioChannel, float)` et `GetVolume(AudioChannel)`, avec une valeur de 0 à 1 (`AudioChannel` : `Master`, `Music`, `Sfx`). La valeur est convertie en décibels, enregistrée dans les PlayerPrefs et réappliquée au lancement, dans `Start`, car le Mixer ignore les réglages faits dans `Awake`. Le menu d'options n'a qu'à appeler ces deux méthodes.
+- **Sons des objets créés pendant la partie** (ennemis, défenses, projectiles) : une Audio Source sur leur prefab, branchée sur SFX, qui réagit à leurs events d'instance (`Attacked`, `DamageTaken`, `Died`). Le composant commun sera fait dans une tâche à part.
+- **Exemple et test** : clic droit sur le composant `AudioManager` (« Test : musique à 20 % », « Test : volumes au max », « Test : jouer un effet »). À lancer en mode Play.
+
+## 11. Cartes (SCRUM-27, SCRUM-28)
+
+Le code est dans `Scripts/Cards`, les cartes dans `ScriptableObjects/Cards` et le prefab dans `Prefabs/Cards`. Une carte existe sous deux formes : ses données (un asset) et son affichage (un prefab d'UI).
+
+- **`CardData`** : classe abstraite (`ScriptableObject`) commune à toutes les cartes : nom affiché, description, icône et poids pour le tirage. Le champ s'appelle `DisplayName`, car `name` est déjà le nom du fichier de l'asset.
+- **Trois types de cartes** : `WeaponCardData` (une arme), `WeaponUpgradeCardData` (arme, stat, valeur et rareté ; 0.1 = +10 %) et `BuildingCardData` (prefab du bâtiment, qui doit implémenter `IGridOccupant` : vérifié dans `OnValidate`). Création : clic droit > Create > Cards.
+- **Identifiant** : pas de champ id, une carte est désignée par la référence à son asset.
+- **Effet** : méthode abstraite `Apply(CardContext)`. Un asset ne peut pas référencer un objet de la scène : le système de cartes construit un `CardContext` (aujourd'hui l'`IWeaponInventory`, plus tard la liste des défenses) et le passe à la carte choisie. Ajouter une cible = ajouter une propriété au contexte, sans toucher aux cartes. Le contenu des `Apply` est fait dans SCRUM-124.
+- **`CardView`** : script du prefab `CardView`. `Setup(CardData)` remplit le nom, la description et l'icône (cachée si la carte n'en a pas). Un seul prefab pour toutes les cartes : le design se modifie dans le prefab, le contenu dans les assets. Seul le fond reçoit les clics.
+- **Exemple et test** : `CardViewTester` affiche les cartes de sa liste au lancement du mode Play (clic droit : « Test : réafficher les cartes », « Test : appliquer les effets »).
+- **Tirage (SCRUM-28)** : `CardDrawer`, objet unique de la scène (code dans `Scripts/Cards/Draw`). L'inspector contient la liste des cartes qui peuvent sortir (le pool) et le nombre de cartes par tirage (3). Le menu ⋮ « Remplir avec toutes les cartes du projet » met dans le pool toutes les cartes de `Assets/_Project`. À faire dans SCRUM-182 : en exclure les cartes de variation de la baguette, qui ne sortent que du tirage spécial.
+- **`Draw()`** : tire des cartes toutes différentes, au hasard selon leur poids. L'algorithme est dans `WeightedPicker`, une classe générique (tirage pondéré sans remise) réutilisable ailleurs. S'il n'y a pas assez de cartes possibles, le tirage en propose moins et affiche un avertissement.
+- **Tirage limité** : `Draw<WeaponCardData>()` ne propose que des armes (tirage du début de partie), `Draw<BuildingCardData>()` que des défenses. On peut aussi passer une condition que les cartes doivent remplir : elle servira aux filtres des armes (SCRUM-126) et des améliorations (SCRUM-161).
+- **`CardsDrawn`** : event global émis à chaque tirage avec les cartes tirées, écouté par l'interface de choix (SCRUM-29). Le `CardDrawer` ne décide pas quand tirer : c'est la boucle de jeu (SCRUM-118) qui appelle `Draw`.
+- **Exemple et test du tirage** : `CardDrawTester` lance un tirage avec F9 (action `DebugDraw`, temporaire en attendant la boucle de jeu) et affiche les cartes tirées. Case « Weapons Only » pour le tirage d'armes. Clic droit « Test : statistiques sur de nombreux tirages » pour vérifier les poids. À lancer en mode Play.
+
+## 12. Règles
+
+- Le GameManager est le seul Singleton. Pour en ajouter un autre, on en discute en équipe.
+- Entre objets de la scène : une référence dans l'inspector.
+- Objet créé pendant la partie (ennemi, défense, projectile) : celui qui le crée lui donne ses références.
+- Jamais de GameObject.Find ou FindFirstObjectByType dans le code du jeu.
+- S'abonner à un event dans OnEnable, se désabonner dans OnDisable.
+
+## 13. Reste à faire
+
+- Brancher la mort de la tour sur TriggerDefeat (SCRUM-25).
+- Décider en équipe du calcul du score.
