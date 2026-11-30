@@ -1,0 +1,248 @@
+# Conventions du projet
+
+Ce document fixe les règles communes à toute l'équipe pour écrire le code et travailler sur le dépôt. En cas de doute, c'est la référence. Toute modification de ces règles se décide en équipe.
+
+---
+
+## 1. Langue
+
+| Élément | Langue |
+|---|---|
+| Code (classes, méthodes, variables, fichiers, dossiers) | Anglais |
+| Commentaires | Français |
+| Messages de commit | Français |
+
+**Commentaires : seulement quand ils sont vraiment utiles.** Un commentaire explique ce que le code ne dit pas : pourquoi un choix a été fait, un piège, une contrainte. Pas de commentaire qui répète ce que disent déjà les noms (`// Nombre total de manches` au-dessus de `_maxRounds`). Si un commentaire semble nécessaire pour comprendre ce que fait le code, renommer d'abord.
+
+---
+
+## 2. Nommage
+
+| Élément | Règle | Exemple |
+|---|---|---|
+| Classe, struct | PascalCase | `CardManager` |
+| Interface | `I` + PascalCase | `IDamageable` |
+| Enum | PascalCase, au singulier | `GamePhase` |
+| Valeur d'enum | PascalCase | `GamePhase.Draw` |
+| Méthode | PascalCase, commence par un verbe | `DrawCards()` |
+| Propriété | PascalCase | `CurrentRound` |
+| Champ privé | `_` + camelCase | `_currentRound` |
+| Variable locale, paramètre | camelCase | `cardCount` |
+| Constante | PascalCase | `MaxRounds` |
+| Booléen | préfixe `is`, `has`, `can` | `_isBlocking`, `HasWeapon` |
+| Event | ce qui s'est passé, sans `On` | `PhaseChanged` |
+| Méthode qui réagit à un event | `On` + nom de l'event | `OnPhaseChanged()` |
+
+Exception : la propriété `transform` de `IDamageable` reste en minuscule, car elle doit porter exactement le nom de la propriété `transform` que Unity fournit déjà à tout `MonoBehaviour`.
+
+### Exemple
+
+```csharp
+using System;
+using UnityEngine;
+
+namespace _Project.Scripts.Core
+{
+    public class RoundCounter : MonoBehaviour
+    {
+        [Header("Réglages")]
+        [Tooltip("Nombre de manches à tenir pour gagner")]
+        [SerializeField, Range(1, 20)] private int _maxRounds = 10;
+
+        private int _currentRound;
+
+        public int CurrentRound => _currentRound;
+        public bool IsLastRound => _currentRound >= _maxRounds;
+
+        public event Action<int> RoundStarted;
+
+        public void StartNextRound()
+        {
+            _currentRound++;
+            RoundStarted?.Invoke(_currentRound);
+        }
+    }
+}
+```
+
+Et côté script qui écoute l'event :
+
+```csharp
+private void OnEnable()  => _roundCounter.RoundStarted += OnRoundStarted;
+private void OnDisable() => _roundCounter.RoundStarted -= OnRoundStarted;
+
+private void OnRoundStarted(int round)
+{
+    // Réaction au début de la manche
+}
+```
+
+Règle : tout abonnement à un event dans `OnEnable` a son désabonnement dans `OnDisable`.
+
+---
+
+## 3. Fichiers et namespaces
+
+- **Une classe par fichier.** Le nom du fichier est exactement le nom de la classe (`CardManager.cs` contient `CardManager`). C'est obligatoire pour les `MonoBehaviour` et les `ScriptableObject`.
+- **Tout le code est dans un namespace**, qui reprend exactement le chemin du fichier à partir de `Assets` (c'est aussi ce que Rider propose par défaut).
+  - `Assets/_Project/Scripts/Cards/CardManager.cs` → `_Project.Scripts.Cards`
+  - `Assets/_Project/Scripts/Cards/Draw/WeightedPicker.cs` → `_Project.Scripts.Cards.Draw`
+- **Ne pas renommer ni déplacer un dossier de scripts** une fois des scripts attachés à des objets : le namespace changerait et Unity perdrait la référence au script (« The referenced script is missing »).
+
+| Dossier | Namespace | Contenu |
+|---|---|---|
+| `Scripts/Core` | `_Project.Scripts.Core` | GameManager, phases de jeu (GamePhase) |
+| `Scripts/Core/Placement` | `_Project.Scripts.Core.Placement` | Contrats de pose sur la grille (IGridOccupant, IBuildingPlacer) |
+| `Scripts/Core/Weapons` | `_Project.Scripts.Core.Weapons` | Contrat avec le système d'armes (IWeaponInventory, WeaponType, WeaponStat) |
+| `Scripts/Core/Health` | `_Project.Scripts.Core.Health` | Système de PV commun : interface cible attaquable, composant PV (SCRUM-171) |
+| `Scripts/Core/Combat` | `_Project.Scripts.Core.Combat` | Composants Ciblage, Attaque, Projectile (SCRUM-172 à 174) |
+| `Scripts/Core/Input` | `_Project.Scripts.Core.Input` | Exemple de lecture des contrôles (InputTester), voir section 7 |
+| `Scripts/Cards` | `_Project.Scripts.Cards` | Cartes, tirage, inventaire des défenses |
+| `Scripts/Cards/Draw` | `_Project.Scripts.Cards.Draw` | Tirage pondéré des cartes (SCRUM-28) |
+| `Scripts/Enemies` | `_Project.Scripts.Enemies` | Ennemis, vagues, déplacement |
+| `Scripts/Grid` | `_Project.Scripts.Grid` | Grille, pose et défenses |
+| `Scripts/Player` | `_Project.Scripts.Player` | Sorcière, déplacements |
+| `Scripts/Weapons` | `_Project.Scripts.Weapons` | Armes, inventaire d'armes |
+| `Scripts/UI` | `_Project.Scripts.UI` | HUD, menus, écrans |
+| `Scripts/Audio` | `_Project.Scripts.Audio` | AudioManager, canaux de volume (SCRUM-85) |
+
+Un nouveau système = un nouveau dossier et un nouveau namespace, à ajouter dans ce tableau. Dans Core, les fichiers sont rangés dans des sous-dossiers par thème, et non par sorte de fichier : pas de dossier Interfaces ni Enums.
+
+---
+
+## 4. Arborescence des dossiers
+
+```
+Assets/
+├── _Project/
+│   ├── Scripts/            (un sous-dossier par système, voir section 3)
+│   ├── Settings/
+│   │   └── Input/          (fichier d'actions de l'Input System, voir section 7)
+│   ├── Prefabs/
+│   ├── ScriptableObjects/  (données des cartes, des ennemis…)
+│   ├── Scenes/
+│   │   └── Tests/          (une scène de test par personne)
+│   ├── Materials/
+│   ├── Sprites/
+│   ├── Audio/
+│   └── UI/
+└── (packs d'assets importés)
+```
+
+- Tout ce que l'équipe crée va dans `_Project`.
+- Les packs d'assets importés restent à la racine de `Assets`, **sans modification**. Pour modifier un asset d'un pack, on le copie dans `_Project`.
+- **Assets de cartes** : un fichier par carte dans `ScriptableObjects/Cards`, nommé `Card_<Type>_<Nom>` en anglais (Type = `Weapon`, `Upgrade` ou `Building` ; exemple : `Card_Building_Cannon`, `Card_Upgrade_FireWandDamage`). Le menu Create > Cards propose déjà le préfixe. Le prefab d'affichage des cartes est dans `Prefabs/Cards`.
+
+---
+
+## 5. Inspector
+
+- Pour exposer une variable dans l'inspector, utiliser `[SerializeField] private`, **jamais** `public` juste pour la rendre visible.
+- Si un autre script a besoin de la lire, ajouter une propriété en lecture seule (`public int CurrentRound => _currentRound;`).
+- Sur les valeurs réglables par le level design :
+  - `[Header("…")]` pour regrouper les champs,
+  - `[Tooltip("…")]` pour expliquer à quoi sert la valeur,
+  - `[Range(min, max)]` pour borner les valeurs numériques.
+
+---
+
+## 6. Git
+
+### Branches
+
+- `main` contient toujours une version qui compile et se lance.
+- **Une branche par tâche Jira**, nommée avec la clé de la tâche : `SCRUM-107-architecture`.
+- On ne travaille jamais directement sur `main`.
+
+### Commits
+
+- La clé Jira en tête du message : `SCRUM-107 : ajout du GameManager`.
+- Un commit = un changement cohérent. Éviter les commits fourre-tout.
+- Avant de pousser : le projet compile et la console Unity n'affiche pas d'erreur.
+
+### Scènes
+
+- **Chacun teste dans sa propre scène** : `Scenes/Tests/Test_Prenom.unity`.
+- **Une seule personne à la fois modifie la scène principale.** Prévenir l'équipe avant de l'ouvrir pour la modifier, et après avoir poussé.
+- Raison : les conflits de merge sur les scènes Unity sont très difficiles à résoudre.
+
+### `.gitignore`
+
+Le dépôt utilise le `.gitignore` Unity standard. Ne jamais versionner les dossiers `Library/`, `Temp/`, `Logs/`, `obj/`, `Build/` ni `UserSettings/`.
+
+---
+
+## 7. Contrôles (Input System)
+
+- Tous les contrôles sont définis dans un seul fichier d'actions : `Settings/Input/GameInputActions`. Il est déclaré comme *Project-wide Actions* (Project Settings > Input System Package), donc ses actions sont activées automatiquement au lancement.
+- Deux maps :
+  - `Gameplay` : `Move`, `Attack`, `Interact`, `Previous`, `Next`, `Pause`, `InstantVictory`, `DebugDraw` (F9 : lance un tirage de cartes de test, temporaire en attendant la boucle de jeu, SCRUM-35).
+  - `UI` : utilisée par l'EventSystem pour les boutons et la souris. Ne pas la modifier.
+- L'ancien système (`Input.GetKey`, `Input.mousePosition`…) est désactivé dans le projet et provoque une erreur.
+- **Jamais de touche testée en dur dans un script.** Une nouvelle commande = une nouvelle action dans l'asset.
+- Pour lire une action dans un script : `[SerializeField] private InputActionReference _moveAction;`, puis glisser l'action dans l'inspector. Pas de `FindAction("…")` avec le nom en texte.
+  - Bouton à appui unique : s'abonner à `action.performed` dans `OnEnable`, se désabonner dans `OnDisable`.
+  - Valeur continue ou bouton maintenu : lire dans `Update` avec `action.ReadValue<Vector2>()` ou `action.IsPressed()`.
+- **Clavier AZERTY** : l'Input System repère les touches par leur position sur un clavier QWERTY. Pour obtenir ZQSD, on lie `W`, `A`, `S`, `D`.
+- Dans chaque scène, le composant *Input System UI Input Module* de l'EventSystem pointe vers `GameInputActions` (et non vers `DefaultInputActions` du package).
+- Exemple complet : `Scripts/Core/Input/InputTester.cs` (déplacement, tir continu, attaque chargée en commentaire, boutons).
+
+---
+
+## 8. Layers
+
+- Les layers servent à filtrer les requêtes physiques (`Physics.OverlapSphere`, raycasts). Exemple : le composant Ciblage (SCRUM-172) ne cherche que sur les layers cochés dans son inspector.
+- Layers du projet : `Enemy` (6), `Wall` (7), `Tower` (8), `Ground` (9).
+- Ne jamais créer, renommer ni déplacer un layer sans prévenir l'équipe. La liste est enregistrée dans `ProjectSettings/TagManager.asset` : deux layers créés en même temps sur la même case provoquent un conflit Git, ou un objet qui se retrouve sur le mauvais layer.
+- Un nouveau layer = une nouvelle entrée dans la liste ci-dessus, avec son numéro.
+- `Ground` (9) : le sol du plateau. Il sert à repérer la case visée par la souris lors de la pose (raycast).
+
+---
+
+## 9. Sprites
+
+- **Échelle : 1 case de la grille = 1 unité Unity = 64 pixels.** Tous les sprites sont importés avec *Pixels Per Unit* = 64.
+- **Import** : *Texture Type* = Sprite (2D and UI), *Sprite Mode* = Single, *Pivot* = Bottom, *Generate Mip Maps* coché (dans Advanced). Sans les mip maps, les traits fins se cassent quand le sprite est affiché en petit.
+- **Pivot en bas** pour tout ce qui est posé au sol (tour, défenses, ennemis, sorcière) : posé à Y = 0, l'objet touche le sol.
+- **Format** : PNG à fond transparent, rangé dans `Assets/_Project/Sprites/`. Prévoir des traits épais : les sprites sont affichés petits à l'écran.
+- **Structure d'un prefab affiché en sprite** :
+  - la racine porte le collider, les scripts et le layer, et n'est **jamais inclinée** ;
+  - un enfant `Visual` porte le *Sprite Renderer*, avec une **Rotation X égale à l'angle de la caméra** (60° aujourd'hui), pour que le sprite apparaisse droit à l'écran.
+- Si l'angle de la caméra change, il faut changer la rotation du `Visual` de tous les prefabs.
+- **Matériaux** : préfixe `M_` (exemple : `M_Ground_Placeholder`).
+
+---
+
+## 10. Plateau et caméra
+
+Valeurs provisoires.
+
+- **Une seule carte.** La variété du jeu vient des vagues.
+- **Plateau** : 92 × 60 cases, avec **1 case = 1 unité**. Une bordure cachée hors de l'écran sert à l'apparition des ennemis et n'est pas constructible. Prefab `Ground`.
+- **Repère** : la tour est au centre, en (0, 0, 0). La surface du sol est à Y = 0.
+- **Tour** : prefab `Tower`, layer Tower. Sa base occupe **4 × 4 cases** (Box Collider de 4 × 8 × 4).
+- **Empreinte** : la place occupée au sol par un objet se mesure **à sa base**, pas à la taille de son sprite. Un sprite haut déborde visuellement sur les cases de derrière sans les occuper.
+- **Ancrage d'une empreinte** : dans le code, une empreinte est désignée par la case de son **coin bas-gauche** (les plus petits x et z), comme les zones bloquées. Elle couvre les cases de ce coin jusqu'à coin + taille − 1 sur chaque axe. Pour le joueur, le mode construction centre l'empreinte sous la souris : le coin est calculé à partir de la case visée (case visée − taille / 2).
+- **Caméra** : un objet `CameraRig` à l'origine, avec une Rotation X de 60°, ce qui donne une vue du dessus inclinée de 30°. `Main Camera` est son enfant, en position locale (0, 0, -50) et en rotation (0, 0, 0). Elle est orthographique, avec une *Size* d'environ 23,6 pour un écran en 16:9. Pour changer l'angle, on ne modifie que le rig.
+- **Ombres** : la distance maximale des ombres dans les réglages URP doit couvrir tout le plateau.
+- **Attention à l'apparition des ennemis** : les sprites dépassent vers le haut de l'écran. Un ennemi qui apparaît dans la bordure cachée du **bas** (côté caméra) sera en partie visible. Il faut donc le faire apparaître plus loin de ce côté.
+
+---
+
+## 11. Zones bloquées
+
+- Les cases bloquées par le décor (rivière, rochers…) sont **définies à la main** dans l'Inspector de la grille (SCRUM-180), sous forme de zones rectangulaires. Chaque zone a une position et une taille en cases.
+- **Deux catégories** :
+  - **non constructible** : on ne peut pas y poser de défense, mais les ennemis au sol peuvent y passer (cailloux, chemin…) ;
+  - **non constructible et infranchissable** : ni défense, ni ennemi au sol (rivière…). Les **ennemis volants** passent quand même.
+- Les zones sont dessinées en gizmos dans la vue Scene, par-dessus l'image du sol : on les ajuste à l'œil.
+- Le décor est peint sur l'image du sol, avec le moins de sprites de décor possible. Si on ajoute ou déplace un élément de décor qui bloque, on met à jour les zones.
+
+---
+
+## 12. Documentation
+
+- Les documents de référence existent à deux endroits : dans le **Drive de l'équipe** (Google Docs « Conventions » et « Architecture ») et dans le **dépôt**, dossier `docs/` (`docs/Conventions.md`, `docs/Architecture.md`). Les deux versions doivent toujours être identiques.
+- **Un changement dans le code qui modifie ce que décrivent ces documents** (nouveau namespace, dossier, action d'Input, layer, event, composant commun, appel au GameManager…) **met à jour les documents dans la même branche que le code**, puis le même changement est reporté dans le Google Doc du Drive.
+- Indiquer la clé Jira à côté de l'élément ajouté (ex. « (SCRUM-30) »).
+- Le fichier `CLAUDE.md` à la racine du dépôt donne ces règles à Claude Code, qui les applique automatiquement.
