@@ -58,7 +58,8 @@ Technique : events C# (`event Action<T>`). Les UnityEvent sont réservés aux bo
 | `Died` | `HealthComponent` (SCRUM-171) | Tour → script de la tour, qui appelle `TriggerDefeat()`. Ennemi → gestionnaire de vagues. Mur → grille (libérer la case) | Le `HealthComponent` qui est mort | Instance |
 | `EnemyKilled` | Gestionnaire de vagues (relais des `Died`) | Score, HUD | L'ennemi tué (ou son type, si le score en dépend) | Global |
 | `CardsDrawn` | `CardDrawer` (SCRUM-28) | Interface de choix (SCRUM-29, afficher les cartes proposées), testeur du tirage | Les cartes tirées (`IReadOnlyList<CardData>`) | Global |
-| `CardPicked` | `CardChoiceScreen` (SCRUM-29) | Inventaire des défenses (SCRUM-30), son, feedbacks (l'effet de la carte passe par la méthode abstraite de `CardData`) | La `CardData` choisie | Global |
+| `CardPicked` | `CardChoiceScreen` (SCRUM-29) | Son, feedbacks (l'effet de la carte passe par la méthode abstraite de `CardData`) | La `CardData` choisie | Global |
+| `Changed` | `DefenseInventory` (SCRUM-30) | Liste des défenses à droite (`DefenseInventoryView`) | Rien : relire `Cards` et `GetCount` | Global |
 | `BuildingPlaced` | Pose sur la grille (`IBuildingPlacer`) | Liste des défenses (retirer la carte en cours), son | Le bâtiment posé | Global |
 | `PlacementCancelled` | Pose sur la grille (`IBuildingPlacer`) | Liste des défenses (sortir de la sélection, la carte reste) | Rien | Global |
 
@@ -179,6 +180,9 @@ Le code est dans `Scripts/Cards`, les cartes dans `ScriptableObjects/Cards` et l
 - **Exemple et test du tirage** : `CardDrawTester` lance un tirage avec F9 (action `DebugDraw`, temporaire en attendant la boucle de jeu) et affiche les cartes tirées. Case « Weapons Only » pour le tirage d'armes. Clic droit « Test : statistiques sur de nombreux tirages » pour vérifier les poids. À lancer en mode Play.
 - **Écran de choix (SCRUM-29)** : `CardChoiceScreen`, objet unique de la scène, sur un Canvas. Il écoute `CardsDrawn`, affiche une `CardView` par carte tirée sur un fond plein écran qui bloque les clics vers le jeu, puis se ferme au clic sur une carte et émet `CardPicked`. Le choix est obligatoire : pas de bouton pour fermer. Le jeu est figé tant que l'écran est ouvert (`SetGameplayFrozen`). On peut mettre en pause pendant un tirage : tant que le jeu est en pause, un clic sur une carte est ignoré. Il n'applique pas l'effet de la carte (SCRUM-124) et n'appelle pas `EndDrawing()` : c'est la boucle de jeu qui sait combien de tirages il reste. Le fond (Panel) doit être un enfant de l'objet qui porte le script, sinon le cacher le désabonnerait du tirage. Les `CardView` émettent `Clicked` au clic sur leur fond.
 - **Test de l'écran de choix** : avec `CardDrawTester` (champ Choice Screen rempli), F9 ouvre l'écran et la carte choisie est écrite dans la console.
+- **Inventaire des défenses (SCRUM-30)** : `DefenseInventory`, objet unique de la scène. Une carte de bâtiment = un bâtiment à poser : il garde un compteur par `BuildingCardData`. `Add(card)`, `Remove(card)` (renvoie `false` si la carte n'y est pas), `GetCount(card)` et `Cards` (types possédés, dans l'ordre d'obtention ; un type disparaît quand son compteur tombe à 0). Event global `Changed` à chaque ajout ou retrait. Les cartes y arriveront par `BuildingCardData.Apply` (SCRUM-124) et en sortiront à la pose (SCRUM-125).
+- **Liste des défenses (SCRUM-30)** : `DefenseInventoryView` affiche à droite une ligne par type possédé (prefab `DefenseInventoryEntry`, script `DefenseInventoryEntryView` : icône, nom, « ×2 »). Il écoute `Changed` et reconstruit la liste.
+- **Test de l'inventaire** : avec `CardDrawTester` (champ Defense Inventory rempli), une carte de bâtiment choisie est ajoutée à l'inventaire. Menu ⋮ du `DefenseInventory` > « Test : retirer une carte de chaque type ».
 
 ## 12. Règles
 
