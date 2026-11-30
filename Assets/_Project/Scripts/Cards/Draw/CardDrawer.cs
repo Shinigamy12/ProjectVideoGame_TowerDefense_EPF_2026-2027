@@ -1,0 +1,86 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace _Project.Scripts.Cards.Draw
+{
+    // Tire les cartes proposées au joueur. Ne décide pas quand tirer : c'est la boucle de jeu (ou un testeur) qui appelle Draw.
+    public class CardDrawer : MonoBehaviour
+    {
+        [Header("Cartes")]
+        [Tooltip("Toutes les cartes qui peuvent sortir d'un tirage. Menu ⋮ > « Remplir avec toutes les cartes du projet » pour la remplir automatiquement")]
+        [SerializeField] private List<CardData> _cardPool = new();
+
+        [Header("Réglages")]
+        [Tooltip("Nombre de cartes proposées à chaque tirage")]
+        [SerializeField, Range(1, 5)] private int _cardsPerDraw = 3;
+
+        public IReadOnlyList<CardData> CardPool => _cardPool;
+        public int CardsPerDraw => _cardsPerDraw;
+
+        // Prévient l'interface de choix (SCRUM-29) qu'il y a des cartes à afficher
+        public event Action<IReadOnlyList<CardData>> CardsDrawn;
+
+        public IReadOnlyList<CardData> Draw(Predicate<CardData> filter = null)
+        {
+            return Draw<CardData>(filter);
+        }
+
+        // Tirage limité à un type de carte. Exemple : Draw<WeaponCardData>() pour le tirage d'armes du début de partie.
+        // filter : condition supplémentaire qu'une carte doit remplir pour pouvoir sortir.
+        public IReadOnlyList<T> Draw<T>(Predicate<T> filter = null) where T : CardData
+        {
+            List<T> drawn = PickCards(filter);
+            if (drawn.Count < _cardsPerDraw)
+            {
+                Debug.LogWarning($"Tirage incomplet : {drawn.Count} carte(s) sur {_cardsPerDraw}, pas assez de cartes disponibles", this);
+            }
+
+            CardsDrawn?.Invoke(drawn);
+            return drawn;
+        }
+
+        // Comme Draw, mais sans prévenir les abonnés : sert aux tests statistiques
+        public List<T> PickCards<T>(Predicate<T> filter = null) where T : CardData
+        {
+            var candidates = new List<T>();
+            foreach (CardData card in _cardPool)
+            {
+                // card != null en premier : une référence d'asset supprimé n'est pas vraiment null pour C#, seulement pour Unity
+                if (card != null && card is T typedCard && (filter == null || filter(typedCard)))
+                {
+                    candidates.Add(typedCard);
+                }
+            }
+
+            return WeightedPicker.PickDistinct(candidates, card => card.Weight, _cardsPerDraw);
+        }
+
+#if UNITY_EDITOR
+        // Remplace toute la liste : une carte retirée à la main avant reviendra.
+        // TODO SCRUM-182 : exclure ici les cartes de variation de la baguette. Elles ne doivent jamais sortir
+        // d'un tirage normal, seulement du tirage spécial, qui aura sa propre liste.
+        [ContextMenu("Remplir avec toutes les cartes du projet")]
+        private void FillPoolWithAllCards()
+        {
+            UnityEditor.Undo.RecordObject(this, "Remplir le pool de cartes");
+            _cardPool.Clear();
+
+            // Le filtre t: trouve aussi les sous-classes, donc toutes les sortes de cartes
+            string[] guids = UnityEditor.AssetDatabase.FindAssets($"t:{nameof(CardData)}", new[] { "Assets/_Project" });
+            foreach (string guid in guids)
+            {
+                string path = UnityEditor.AssetDatabase.GUIDToAssetPath(guid);
+                var card = UnityEditor.AssetDatabase.LoadAssetAtPath<CardData>(path);
+                if (card != null)
+                {
+                    _cardPool.Add(card);
+                }
+            }
+
+            _cardPool.Sort((a, b) => string.CompareOrdinal(a.name, b.name));
+            Debug.Log($"Pool de cartes rempli : {_cardPool.Count} cartes", this);
+        }
+#endif
+    }
+}
