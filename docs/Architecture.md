@@ -7,7 +7,8 @@ Comment les systèmes du jeu communiquent entre eux. Pour le nommage et les doss
 Il connaît l'état de la partie et décide quand on change de phase. Il ne fait pas le travail des autres systèmes : il annonce, les autres réagissent.
 
 - Accès : GameManager.Instance (c'est le seul Singleton du projet).
-- À lire : CurrentPhase, CurrentRound, MaxRounds, IsPaused, IsGameOver.
+- À lire : CurrentPhase, CurrentRound, MaxRounds, IsPaused, IsGameplayFrozen, IsGameOver.
+- Temps du jeu : le GameManager est le seul à écrire `Time.timeScale`. Le jeu est figé pendant la pause, pendant un choix de carte et après la fin de partie. Ces causes se cumulent : reprendre après une pause pendant un tirage laisse le jeu figé (SCRUM-29).
 - À écouter : PhaseChanged (nouvelle phase), RoundStarted (nouvelle manche) et PauseChanged (pause ou reprise).
 
 ## 2. Les phases
@@ -30,6 +31,7 @@ La pause n'est pas une phase : pendant la pause, la phase ne change pas.
 - Gestionnaire de vagues → EndWave(), quand la vague est finie.
 - Tour détruite → TriggerDefeat() (à brancher dans SCRUM-25).
 - Menu pause → SetPaused(true) ou SetPaused(false).
+- Écran de choix des cartes → SetGameplayFrozen(true) à l'ouverture, SetGameplayFrozen(false) au choix (SCRUM-29). Ce n'est pas une pause : pas de `PauseChanged`, donc pas de menu pause ni de son coupé.
 
 Un appel au mauvais moment est ignoré : on ne peut pas lancer une vague pendant le tirage.
 
@@ -56,7 +58,7 @@ Technique : events C# (`event Action<T>`). Les UnityEvent sont réservés aux bo
 | `Died` | `HealthComponent` (SCRUM-171) | Tour → script de la tour, qui appelle `TriggerDefeat()`. Ennemi → gestionnaire de vagues. Mur → grille (libérer la case) | Le `HealthComponent` qui est mort | Instance |
 | `EnemyKilled` | Gestionnaire de vagues (relais des `Died`) | Score, HUD | L'ennemi tué (ou son type, si le score en dépend) | Global |
 | `CardsDrawn` | `CardDrawer` (SCRUM-28) | Interface de choix (SCRUM-29, afficher les cartes proposées), testeur du tirage | Les cartes tirées (`IReadOnlyList<CardData>`) | Global |
-| `CardPicked` | Système de cartes (interface de choix) | Son, feedbacks (l'effet de la carte passe par la méthode abstraite de `CardData`) | La `CardData` choisie | Global |
+| `CardPicked` | `CardChoiceScreen` (SCRUM-29) | Inventaire des défenses (SCRUM-30), son, feedbacks (l'effet de la carte passe par la méthode abstraite de `CardData`) | La `CardData` choisie | Global |
 | `BuildingPlaced` | Pose sur la grille (`IBuildingPlacer`) | Liste des défenses (retirer la carte en cours), son | Le bâtiment posé | Global |
 | `PlacementCancelled` | Pose sur la grille (`IBuildingPlacer`) | Liste des défenses (sortir de la sélection, la carte reste) | Rien | Global |
 
@@ -102,7 +104,7 @@ Le code est dans `Scripts/Core/Combat`. Le composant `TargetingComponent` trouve
 Le code est dans `Scripts/Core/Combat`. Le composant `AttackComponent` gère ce qui est commun à toutes les attaques : les dégâts et la cadence. Il ne choisit pas ses cibles : c'est son utilisateur (défense, arme, ennemi) qui les trouve et les lui passe.
 
 - **Réglages** : Damage (dégâts infligés à chaque cible touchée) et Cooldown (délai entre deux attaques, en secondes).
-- **`IsReady`** : le délai est écoulé. La pause bloque aussi les attaques, car le délai suit `Time.time`, figé quand `Time.timeScale` vaut 0.
+- **`IsReady`** : le délai est écoulé et le jeu n'est pas figé. Pendant la pause, un tirage ou la fin de partie (`Time.timeScale` à 0), aucune attaque ne part, même une attaque déjà prête (SCRUM-29).
 - **`TryAttack()`** : ne regarde que le délai. S'il est écoulé, relance le délai, émet `Attacked` et renvoie `true` ; sinon, renvoie `false`.
 - **`DealDamage(IDamageable)`** : inflige les dégâts du composant à une cible. Une cible nulle ou morte est ignorée.
 - **Enchaînement** : vérifier `IsReady`, trouver la ou les cibles, puis appeler `TryAttack()` et, s'il réussit, `DealDamage()` sur chaque cible. La cible se cherche avant `TryAttack` : sans cible, le délai n'est pas consommé et `Attacked` ne part pas.
@@ -175,6 +177,8 @@ Le code est dans `Scripts/Cards`, les cartes dans `ScriptableObjects/Cards` et l
 - **Tirage limité** : `Draw<WeaponCardData>()` ne propose que des armes (tirage du début de partie), `Draw<BuildingCardData>()` que des défenses. On peut aussi passer une condition que les cartes doivent remplir : elle servira aux filtres des armes (SCRUM-126) et des améliorations (SCRUM-161).
 - **`CardsDrawn`** : event global émis à chaque tirage avec les cartes tirées, écouté par l'interface de choix (SCRUM-29). Le `CardDrawer` ne décide pas quand tirer : c'est la boucle de jeu (SCRUM-118) qui appelle `Draw`.
 - **Exemple et test du tirage** : `CardDrawTester` lance un tirage avec F9 (action `DebugDraw`, temporaire en attendant la boucle de jeu) et affiche les cartes tirées. Case « Weapons Only » pour le tirage d'armes. Clic droit « Test : statistiques sur de nombreux tirages » pour vérifier les poids. À lancer en mode Play.
+- **Écran de choix (SCRUM-29)** : `CardChoiceScreen`, objet unique de la scène, sur un Canvas. Il écoute `CardsDrawn`, affiche une `CardView` par carte tirée sur un fond plein écran qui bloque les clics vers le jeu, puis se ferme au clic sur une carte et émet `CardPicked`. Le choix est obligatoire : pas de bouton pour fermer. Le jeu est figé tant que l'écran est ouvert (`SetGameplayFrozen`). On peut mettre en pause pendant un tirage : tant que le jeu est en pause, un clic sur une carte est ignoré. Il n'applique pas l'effet de la carte (SCRUM-124) et n'appelle pas `EndDrawing()` : c'est la boucle de jeu qui sait combien de tirages il reste. Le fond (Panel) doit être un enfant de l'objet qui porte le script, sinon le cacher le désabonnerait du tirage. Les `CardView` émettent `Clicked` au clic sur leur fond.
+- **Test de l'écran de choix** : avec `CardDrawTester` (champ Choice Screen rempli), F9 ouvre l'écran et la carte choisie est écrite dans la console.
 
 ## 12. Règles
 
