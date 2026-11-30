@@ -18,6 +18,9 @@ namespace _Project.Scripts.Cards.Draw
         [Tooltip("Parent des cartes affichées : un objet d'un Canvas, avec un Horizontal Layout Group pour les aligner")]
         [SerializeField] private Transform _container;
 
+        [Tooltip("Facultatif : écran de choix (SCRUM-29) dont la carte choisie est écrite dans la console")]
+        [SerializeField] private CardChoiceScreen _choiceScreen;
+
         [Header("Test")]
         [Tooltip("Coché : le tirage ne propose que des cartes d'arme, comme en début de partie")]
         [SerializeField] private bool _isWeaponsOnly;
@@ -31,13 +34,17 @@ namespace _Project.Scripts.Cards.Draw
         {
             _drawer.CardsDrawn += OnCardsDrawn;
             _drawAction.action.performed += OnDrawPerformed;
+            if (_choiceScreen != null) _choiceScreen.CardPicked += OnCardPicked;
         }
 
         private void OnDisable()
         {
             _drawer.CardsDrawn -= OnCardsDrawn;
             _drawAction.action.performed -= OnDrawPerformed;
+            if (_choiceScreen != null) _choiceScreen.CardPicked -= OnCardPicked;
         }
+
+        private void OnCardPicked(CardData card) => Debug.Log($"[Tirage] Carte choisie : {card.DisplayName}");
 
         private void OnDrawPerformed(InputAction.CallbackContext context) => DrawCards();
 

@@ -15,12 +15,13 @@ namespace _Project.Scripts.Core.Combat
         [Tooltip("Délai entre deux attaques, en secondes")]
         [SerializeField, Min(0.05f)] private float _cooldown = 1f;
 
-        // Time.time est figé quand Time.timeScale vaut 0 : la pause bloque aussi les attaques
         private float _nextAttackTime;
 
         public float Damage => _damage;
         public float Cooldown => _cooldown;
-        public bool IsReady => Time.time >= _nextAttackTime;
+        // Time.time est figé quand le jeu l'est : sans le test de timeScale, une attaque déjà prête partirait une fois
+        // pendant la pause, un tirage ou la fin de partie
+        public bool IsReady => Time.timeScale > 0f && Time.time >= _nextAttackTime;
 
         public event Action Attacked;
 
