@@ -1,7 +1,7 @@
 using _Project.Scripts.Core.Weapons;
 using UnityEngine;
 
-namespace _Project.Scripts.Cards
+namespace _Project.Scripts.Cards.Weapons
 {
     [CreateAssetMenu(fileName = "Card_Weapon_", menuName = "Cards/Weapon Card")]
     public class WeaponCardData : CardData

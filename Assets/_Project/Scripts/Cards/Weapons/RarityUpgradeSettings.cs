@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace _Project.Scripts.Cards
+namespace _Project.Scripts.Cards.Weapons
 {
     // Ce que change une rareté sur une carte d'amélioration, réglé dans WeaponUpgradeCardData (SCRUM-127)
     [Serializable]

@@ -165,7 +165,7 @@ Le code est dans `Scripts/Audio` et le Mixer dans `Audio/MainMixer`. Toute la mu
 
 ## 11. Cartes (SCRUM-27, SCRUM-28)
 
-Le code est dans `Scripts/Cards`, les cartes dans `ScriptableObjects/Cards` et le prefab dans `Prefabs/Cards`. Une carte existe sous deux formes : ses données (un asset) et son affichage (un prefab d'UI).
+Le code est dans `Scripts/Cards`, rangé par thème : la base commune à la racine, puis `Draw` (tirage), `Choice` (écran de choix, affichage d'une carte), `Weapons` (cartes d'arme et d'amélioration) et `Defenses` (cartes de bâtiment, inventaire des défenses). Les cartes dans `ScriptableObjects/Cards` et le prefab dans `Prefabs/Cards`. Une carte existe sous deux formes : ses données (un asset) et son affichage (un prefab d'UI).
 
 - **`CardData`** : classe abstraite (`ScriptableObject`) commune à toutes les cartes : nom affiché, description, icône et poids pour le tirage. Le champ s'appelle `DisplayName`, car `name` est déjà le nom du fichier de l'asset.
 - **Trois types de cartes** : `WeaponCardData` (une arme), `WeaponUpgradeCardData` (carte modèle d'amélioration, voir « Cartes d'amélioration ») et `BuildingCardData` (prefab du bâtiment, qui doit implémenter `IGridOccupant` : vérifié dans `OnValidate`). Création : clic droit > Create > Cards.

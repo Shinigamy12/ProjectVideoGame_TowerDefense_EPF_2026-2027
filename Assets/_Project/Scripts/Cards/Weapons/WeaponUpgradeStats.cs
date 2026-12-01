@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using _Project.Scripts.Core.Weapons;
 using UnityEngine;
 
-namespace _Project.Scripts.Cards
+namespace _Project.Scripts.Cards.Weapons
 {
     // Stats qu'une arme peut améliorer, réglées dans la carte modèle WeaponUpgradeCardData (SCRUM-127)
     [Serializable]

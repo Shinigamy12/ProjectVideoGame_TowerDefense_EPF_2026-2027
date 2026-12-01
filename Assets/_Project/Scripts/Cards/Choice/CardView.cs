@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-namespace _Project.Scripts.Cards
+namespace _Project.Scripts.Cards.Choice
 {
     // Affichage d'une carte à l'écran. Un seul prefab pour toutes les cartes : il se remplit avec la CardData reçue.
     public class CardView : MonoBehaviour, IPointerClickHandler

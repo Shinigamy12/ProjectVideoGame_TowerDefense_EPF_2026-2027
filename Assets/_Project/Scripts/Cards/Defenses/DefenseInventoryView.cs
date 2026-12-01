@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace _Project.Scripts.Cards
+namespace _Project.Scripts.Cards.Defenses
 {
     // Liste des défenses à droite de l'écran : une ligne par type de bâtiment possédé, avec son compteur
     public class DefenseInventoryView : MonoBehaviour

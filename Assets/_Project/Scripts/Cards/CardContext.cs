@@ -1,3 +1,4 @@
+using _Project.Scripts.Cards.Defenses;
 using _Project.Scripts.Core.Weapons;
 
 namespace _Project.Scripts.Cards

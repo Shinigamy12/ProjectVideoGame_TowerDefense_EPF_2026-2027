@@ -3,7 +3,7 @@ using System.Linq;
 using _Project.Scripts.Core.Weapons;
 using UnityEngine;
 
-namespace _Project.Scripts.Cards
+namespace _Project.Scripts.Cards.Weapons
 {
     // Carte d'amélioration fabriquée au tirage par WeaponUpgradeCardData (SCRUM-127) : une arme, une rareté, 1 à 3 stats.
     // N'existe pas en asset : créée avec ScriptableObject.CreateInstance.

@@ -3,7 +3,7 @@ using System.Linq;
 using _Project.Scripts.Core.Weapons;
 using UnityEngine;
 
-namespace _Project.Scripts.Cards
+namespace _Project.Scripts.Cards.Weapons
 {
     // Faux inventaire d'armes pour tester les cartes en attendant celui de Valentine : écrit chaque effet dans la console
     public class WeaponInventoryTester : MonoBehaviour, IWeaponInventory
