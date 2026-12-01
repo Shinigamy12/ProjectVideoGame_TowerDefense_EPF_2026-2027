@@ -23,5 +23,8 @@ namespace _Project.Scripts.Cards
         public float Weight => _weight;
 
         public abstract void Apply(CardContext context);
+
+        // La carte peut-elle sortir d'un tirage dans l'état actuel du jeu ? Chaque type de carte décide (SCRUM-126)
+        public virtual bool CanBeDrawn(CardContext context) => true;
     }
 }

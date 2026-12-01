@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using _Project.Scripts.Core.Weapons;
 using UnityEngine;
 
 namespace _Project.Scripts.Cards.Draw
@@ -14,6 +15,11 @@ namespace _Project.Scripts.Cards.Draw
         [Header("Réglages")]
         [Tooltip("Nombre de cartes proposées à chaque tirage")]
         [SerializeField, Range(1, 5)] private int _cardsPerDraw = 3;
+
+        [Header("État du jeu")]
+        // Unity n'affiche pas un champ typé interface : on garde un MonoBehaviour, vérifié dans OnValidate
+        [Tooltip("Composant qui implémente IWeaponInventory (inventaire d'armes, ou WeaponInventoryTester pour tester). Sert à écarter les armes déjà possédées. Vide : aucune carte n'est écartée")]
+        [SerializeField] private MonoBehaviour _weaponInventory;
 
         public IReadOnlyList<CardData> CardPool => _cardPool;
         public int CardsPerDraw => _cardsPerDraw;
@@ -43,17 +49,27 @@ namespace _Project.Scripts.Cards.Draw
         // Comme Draw, mais sans prévenir les abonnés : sert aux tests statistiques
         public List<T> PickCards<T>(Predicate<T> filter = null) where T : CardData
         {
+            var context = new CardContext(_weaponInventory as IWeaponInventory, null);
             var candidates = new List<T>();
             foreach (CardData card in _cardPool)
             {
                 // card != null en premier : une référence d'asset supprimé n'est pas vraiment null pour C#, seulement pour Unity
-                if (card != null && card is T typedCard && (filter == null || filter(typedCard)))
+                if (card != null && card is T typedCard && card.CanBeDrawn(context) && (filter == null || filter(typedCard)))
                 {
                     candidates.Add(typedCard);
                 }
             }
 
             return WeightedPicker.PickDistinct(candidates, card => card.Weight, _cardsPerDraw);
+        }
+
+        private void OnValidate()
+        {
+            if (_weaponInventory != null && _weaponInventory is not IWeaponInventory)
+            {
+                Debug.LogWarning($"{name} : {_weaponInventory.GetType().Name} n'implémente pas IWeaponInventory", this);
+                _weaponInventory = null;
+            }
         }
 
 #if UNITY_EDITOR

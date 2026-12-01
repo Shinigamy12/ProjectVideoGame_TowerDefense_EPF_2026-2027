@@ -1072,6 +1072,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: af009b37326c482c88636c3cc05e0e94, type: 2}
   - {fileID: 11400000, guid: 940be14c19104d91b326372970fbb9bd, type: 2}
   _cardsPerDraw: 3
+  _weaponInventory: {fileID: 1771882965}
 --- !u!4 &1070116374
 Transform:
   m_ObjectHideFlags: 0
