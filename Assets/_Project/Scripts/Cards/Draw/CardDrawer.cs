@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using _Project.Scripts.Cards.Weapons;
 using _Project.Scripts.Core.Weapons;
 using UnityEngine;
 
@@ -54,6 +55,12 @@ namespace _Project.Scripts.Cards.Draw
             return drawn;
         }
 
+        // Propose exactement ces cartes, sans tirage au hasard ni filtre : tirage spécial des variations (SCRUM-182)
+        public void Offer(IReadOnlyList<CardData> cards)
+        {
+            CardsDrawn?.Invoke(cards);
+        }
+
         // Comme Draw, mais sans prévenir les abonnés ni fabriquer les cartes générées : sert aux tests statistiques
         public List<T> PickCards<T>(Predicate<T> filter = null) where T : CardData
         {
@@ -84,8 +91,7 @@ namespace _Project.Scripts.Cards.Draw
 
 #if UNITY_EDITOR
         // Remplace toute la liste : une carte retirée à la main avant reviendra.
-        // TODO SCRUM-182 : exclure ici les cartes de variation de la baguette. Elles ne doivent jamais sortir
-        // d'un tirage normal, seulement du tirage spécial, qui aura sa propre liste.
+        // Les variations de la baguette sont exclues : elles ont leur propre liste dans WandVariationDraw (SCRUM-182)
         [ContextMenu("Remplir avec toutes les cartes du projet")]
         private void FillPoolWithAllCards()
         {
@@ -98,7 +104,7 @@ namespace _Project.Scripts.Cards.Draw
             {
                 string path = UnityEditor.AssetDatabase.GUIDToAssetPath(guid);
                 var card = UnityEditor.AssetDatabase.LoadAssetAtPath<CardData>(path);
-                if (card != null)
+                if (card != null && card is not WandVariationCardData)
                 {
                     _cardPool.Add(card);
                 }
