@@ -1,6 +1,6 @@
 # Tower Defense EPF 2026-2027 — Instructions pour Claude Code
 
-Tower defense 3D rendu en effet 2D (sprites, style cartoon), PC, solo, développé sous **Unity 6000.6** (URP, Input System, uGUI + TextMeshPro) par une équipe de 4 étudiants de l'EPF. Une seule map, victoire après 10 manches. Boucle d'une manche : tirage de cartes (1 parmi 3) → pose des défenses → vague d'ennemis.
+Tower defense 3D rendu en effet 2D (sprites, style cartoon), PC, solo, développé sous **Unity 6000.6** (URP, Input System, uGUI + TextMeshPro) par une équipe de 4 étudiants de l'EPF. Une seule map, victoire après 20 manches. Boucle d'une manche : tirage de cartes (1 parmi 3) → pose des défenses → vague d'ennemis.
 
 Les règles du projet sont dans deux documents, importés ci-dessous. **Ils font foi** : les relire avant d'écrire du code.
 
@@ -71,7 +71,7 @@ Exemples de changements qui imposent une mise à jour :
 | Nouvel event ou changement d'un event existant | Architecture §4 (tableau des events) |
 | Nouveau composant commun ou nouveau système | Architecture, nouvelle section (API publique, réglages, exemple / test) |
 | Nouvel appel au GameManager, nouvelle phase | Architecture §1 à §3 |
-| Point de « Reste à faire » réglé | Architecture §13 |
+| Point de « Reste à faire » réglé | Architecture §14 |
 
 Procédure :
 

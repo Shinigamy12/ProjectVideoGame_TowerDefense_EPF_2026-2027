@@ -237,7 +237,7 @@ Valeurs provisoires.
 - Les cases bloquées par le décor (rivière, rochers…) sont **définies à la main** dans l'Inspector de la grille (SCRUM-180), sous forme de zones rectangulaires. Chaque zone a une position et une taille en cases.
 - **Deux catégories** :
   - **non constructible** : on ne peut pas y poser de défense, mais les ennemis au sol peuvent y passer (cailloux, chemin…) ;
-  - **non constructible et infranchissable** : ni défense, ni ennemi au sol (rivière…). Les **ennemis volants** passent quand même.
+  - **non constructible et infranchissable** : ni défense, ni ennemi (rivière…).
 - Les zones sont dessinées en gizmos dans la vue Scene, par-dessus l'image du sol : on les ajuste à l'œil.
 - Le décor est peint sur l'image du sol, avec le moins de sprites de décor possible. Si on ajoute ou déplace un élément de décor qui bloque, on met à jour les zones.
 
