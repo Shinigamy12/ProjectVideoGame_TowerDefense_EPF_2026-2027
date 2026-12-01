@@ -11,6 +11,14 @@ namespace _Project.Scripts.Cards
 
         public WeaponType WeaponType => _weaponType;
 
+        // Une arme déjà possédée ou des emplacements annexes pleins : la carte ne sort pas.
+        // Sans inventaire (scène de test), la carte peut sortir.
+        public override bool CanBeDrawn(CardContext context)
+        {
+            IWeaponInventory inventory = context.WeaponInventory;
+            return inventory == null || (!inventory.HasWeapon(_weaponType) && inventory.HasFreeSideSlot());
+        }
+
         public override void Apply(CardContext context)
         {
             if (context.WeaponInventory == null)

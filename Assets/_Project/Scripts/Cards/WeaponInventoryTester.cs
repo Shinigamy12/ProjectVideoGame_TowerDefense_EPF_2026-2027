@@ -9,7 +9,12 @@ namespace _Project.Scripts.Cards
     {
         private readonly HashSet<WeaponType> _weapons = new();
 
+        private const int SideSlotCount = 3;
+
         public bool HasWeapon(WeaponType weapon) => _weapons.Contains(weapon);
+
+        // Les cartes ne donnent jamais la baguette : toutes les armes possédées ici occupent un emplacement annexe
+        public bool HasFreeSideSlot() => _weapons.Count < SideSlotCount;
 
         public void AddWeapon(WeaponType weapon)
         {
