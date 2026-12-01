@@ -27,5 +27,10 @@ namespace _Project.Scripts.Cards.Weapons
         {
             Debug.Log($"[Armes] Amélioration de {weapon} : {stat} +{amount}");
         }
+
+        public void SetWandVariation(WandVariation variation)
+        {
+            Debug.Log($"[Armes] Variation de la baguette : {variation}");
+        }
     }
 }

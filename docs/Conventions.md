@@ -134,7 +134,7 @@ Assets/
 
 - Tout ce que l'équipe crée va dans `_Project`.
 - Les packs d'assets importés restent à la racine de `Assets`, **sans modification**. Pour modifier un asset d'un pack, on le copie dans `_Project`.
-- **Assets de cartes** : un fichier par carte dans `ScriptableObjects/Cards`, nommé `Card_<Type>_<Nom>` en anglais (Type = `Weapon`, `Upgrade` ou `Building` ; exemple : `Card_Building_Cannon`, `Card_Upgrade_FireWandDamage`). Le menu Create > Cards propose déjà le préfixe. Le prefab d'affichage des cartes est dans `Prefabs/Cards`.
+- **Assets de cartes** : un fichier par carte dans `ScriptableObjects/Cards`, nommé `Card_<Type>_<Nom>` en anglais (Type = `Weapon`, `Upgrade`, `Building` ou `Variation` (SCRUM-182) ; exemple : `Card_Building_Cannon`, `Card_Upgrade_FireWandDamage`). Le menu Create > Cards propose déjà le préfixe. Le prefab d'affichage des cartes est dans `Prefabs/Cards`.
 
 ---
 

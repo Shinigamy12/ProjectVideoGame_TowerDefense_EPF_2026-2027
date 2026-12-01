@@ -15,5 +15,8 @@ namespace _Project.Scripts.Core.Weapons
             WeaponType weapon,
             WeaponStat stat,
             float amount); // exemple: 0.1 =  10% d'augmentation ou 1 pour le nombre de projectiles
+
+        // Donne à la baguette sa variation définitive, choisie dans le tirage spécial (SCRUM-182)
+        void SetWandVariation(WandVariation variation);
     }
-}
+}
