@@ -23,7 +23,7 @@ Comparer les changements de la branche à `main` (`git diff main --stat`, puis l
 - nouvel event ou event modifié → Architecture §4 (tableau) ;
 - nouveau composant commun ou système → Architecture, nouvelle section numérotée (emplacement du code, réglages, API publique, events, pièges, exemple et test) ;
 - appel au GameManager, phase → Architecture §1 à §3 ;
-- point réglé → retirer de Architecture §13 « Reste à faire ».
+- point réglé → retirer de Architecture §14 « Reste à faire ».
 
 S'il n'y a rien à changer, le dire et s'arrêter.
 

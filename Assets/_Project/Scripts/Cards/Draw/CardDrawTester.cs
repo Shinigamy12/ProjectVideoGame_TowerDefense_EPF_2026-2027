@@ -1,3 +1,5 @@
+using _Project.Scripts.Cards.Choice;
+using _Project.Scripts.Cards.Weapons;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;

@@ -1,7 +1,7 @@
 using _Project.Scripts.Core.Placement;
 using UnityEngine;
 
-namespace _Project.Scripts.Cards
+namespace _Project.Scripts.Cards.Defenses
 {
     [CreateAssetMenu(fileName = "Card_Building_", menuName = "Cards/Building Card")]
     public class BuildingCardData : CardData

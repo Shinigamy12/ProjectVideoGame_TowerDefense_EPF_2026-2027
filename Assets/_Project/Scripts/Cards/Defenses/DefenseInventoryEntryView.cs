@@ -2,7 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace _Project.Scripts.Cards
+namespace _Project.Scripts.Cards.Defenses
 {
     // Une ligne de la liste des défenses : icône, nom et nombre de cartes possédées
     public class DefenseInventoryEntryView : MonoBehaviour

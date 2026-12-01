@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace _Project.Scripts.Cards
+namespace _Project.Scripts.Cards.Defenses
 {
     // Cartes de bâtiment possédées : une carte = un bâtiment à poser (2 cartes canon = 2 canons)
     public class DefenseInventory : MonoBehaviour

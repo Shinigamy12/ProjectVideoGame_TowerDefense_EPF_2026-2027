@@ -11,7 +11,7 @@ namespace _Project.Scripts.Core
 
         [Header("Réglages")]
         [Tooltip("Nombre de manches à tenir pour gagner")]
-        [SerializeField, Range(1, 20)] private int _maxRounds = 10;
+        [SerializeField, Range(1, 20)] private int _maxRounds = 20;
 
         private GamePhase _currentPhase;
         private int _currentRound;

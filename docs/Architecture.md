@@ -159,6 +159,36 @@ Le code est dans `Scripts/Grid`, et l'interface dans `Scripts/Core/Placement`. L
 **`IGridOccupant`** : en plus de `IsBlockingPath`, l'interface fournit son **empreinte** (`Footprint`, largeur × profondeur en cases) (SCRUM-14). Tout prefab de défense (`BuildingCardData`) doit fournir les deux.
 
 
+### Liste des défenses (SCRUM-114)
+
+Trois familles, chacune avec sa taille et le nombre de bâtiments donnés par une carte :
+
+| Famille | Empreinte | Bâtiments par carte |
+|---|---|---|
+| Tours | 3 × 3 | 1 |
+| Pièges | 2 × 2 | 2 |
+| Mur | 1 × 1 | 10 |
+
+**Ciblage des tours** : toutes les tours tirent sur l'ennemi **le plus proche de la tour centrale** parmi ceux qui sont dans leur portée (et non sur l'ennemi le plus proche de la défense).
+
+| Défense | Famille | Tir | Dégâts | Cadence | Portée |
+|---|---|---|---|---|---|
+| Canon magique | Tour | Projectile, une seule cible | Forts | Moyenne | Moyenne |
+| Tour d'archer magique | Tour | Projectile, une seule cible | Faibles | Rapide | Grande |
+| Tour de sorcier | Tour | Projectile guidé, dégâts de zone à l'impact | Moyens | Moyenne | Moyenne |
+| Tour laser (légendaire) | Tour | Toutes les 3 s, salve de 20 lasers : un laser par ennemi, sur les 20 plus proches de la tour centrale (moins s'il y a moins d'ennemis) | Forts | 3 s | Illimitée |
+| Mur | Mur | Ne tire pas | — | — | — |
+| Lanceur de bombe magique | Piège | Fait apparaître une bombe sur sa zone. Un ennemi qui passe dessus la fait exploser (dégâts de zone), puis une nouvelle bombe réapparaît au bout de 5 s | Forts, en zone | 1 bombe / 5 s | Sa zone |
+| Piège à pics | Piège | Dégâts réguliers à tous les ennemis qui se trouvent dessus | Faibles | Rapide | Sa zone |
+
+- **Mur** : bloque les ennemis au sol (`IsBlockingPath` vrai). Les ennemis le contournent. S'il n'existe aucun chemin vers la tour centrale, ils cassent le mur le plus proche d'eux (SCRUM-168, SCRUM-169).
+- **Tours et pièges** : ne bloquent pas le passage (`IsBlockingPath` faux). Les ennemis marchent sur les pièges.
+- Les valeurs chiffrées (dégâts, cadence, portée) seront réglées dans les données des bâtiments (SCRUM-130) et équilibrées plus tard.
+
+**À faire** :
+- Le composant Ciblage (section 6) renvoie aujourd'hui la cible la plus proche **de la défense**. Il faut lui ajouter un second critère : la plus proche **de la tour centrale** dans la portée, et les N plus proches pour la tour laser (SCRUM-131).
+- Une carte de piège ou de mur donne plusieurs bâtiments : `BuildingCardData` porte ce nombre, et son effet appelle `DefenseInventory.Add` autant de fois.
+
 ## 10. Audio (SCRUM-85)
 
 Le code est dans `Scripts/Audio` et le Mixer dans `Audio/MainMixer`. Toute la musique et tous les effets passent par ce Mixer, ce qui permet de régler les volumes depuis le menu d'options.
@@ -175,18 +205,21 @@ Le code est dans `Scripts/Audio` et le Mixer dans `Audio/MainMixer`. Toute la mu
 
 ## 11. Cartes (SCRUM-27, SCRUM-28)
 
-Le code est dans `Scripts/Cards`, les cartes dans `ScriptableObjects/Cards` et le prefab dans `Prefabs/Cards`. Une carte existe sous deux formes : ses données (un asset) et son affichage (un prefab d'UI).
+Le code est dans `Scripts/Cards`, rangé par thème : la base commune à la racine, puis `Draw` (tirage), `Choice` (écran de choix, affichage d'une carte), `Weapons` (cartes d'arme et d'amélioration) et `Defenses` (cartes de bâtiment, inventaire des défenses). Les cartes dans `ScriptableObjects/Cards` et le prefab dans `Prefabs/Cards`. Une carte existe sous deux formes : ses données (un asset) et son affichage (un prefab d'UI).
 
 - **`CardData`** : classe abstraite (`ScriptableObject`) commune à toutes les cartes : nom affiché, description, icône et poids pour le tirage. Le champ s'appelle `DisplayName`, car `name` est déjà le nom du fichier de l'asset.
-- **Trois types de cartes** : `WeaponCardData` (une arme), `WeaponUpgradeCardData` (arme, stat, valeur et rareté ; 0.1 = +10 %) et `BuildingCardData` (prefab du bâtiment, qui doit implémenter `IGridOccupant` : vérifié dans `OnValidate`). Création : clic droit > Create > Cards.
+- **Trois types de cartes** : `WeaponCardData` (une arme), `WeaponUpgradeCardData` (carte modèle d'amélioration, voir « Cartes d'amélioration ») et `BuildingCardData` (prefab du bâtiment, qui doit implémenter `IGridOccupant` : vérifié dans `OnValidate`). Création : clic droit > Create > Cards.
+- **Contenu de la première version (SCRUM-127)** : 9 cartes d'arme, une par arme annexe (la baguette est l'arme de départ, sans carte). 1 carte modèle d'amélioration, `Card_Upgrade_Weapon`. 2 cartes de défense, Canon et Mur, sans prefab en attendant les défenses. Pas encore d'icônes. Les cartes de variation de la baguette viendront avec le tirage spécial (SCRUM-182).
+- **Liste des armes (`WeaponType`, SCRUM-127)** : `MagicWand` (baguette), `DesertEagle`, `MagicStaff`, `MagicBook`, `MagicSword`, `Tornado`, `IceAxe`, `Fireball`, `ElectricMace`, `InfinityGauntlet`. Les cartes enregistrent le numéro de la valeur : une nouvelle arme s'ajoute à la fin, sans insérer ni réordonner, sinon les cartes existantes changent d'arme.
+- **Cartes d'amélioration (SCRUM-127)** : un seul asset dans le pool, `Card_Upgrade_Weapon` (`WeaponUpgradeCardData`). C'est une carte modèle : quand elle sort d'un tirage, `CreateDrawnCard` la remplace par une `WeaponUpgradeOffer` fabriquée au hasard : une arme que le joueur possède, une rareté, puis des stats différentes de cette arme. Raretés (tableau « Raretés » de l'inspector) : commune 1 stat à +10 %, rare 2 stats à +15 %, épique 2 stats à +25 %, légendaire 3 stats à +50 % ; chances 60 / 25 / 12 / 3 (à équilibrer, SCRUM-80). Une arme qui a moins de stats que la rareté n'en reçoit que le nombre qu'elle a. Le nombre de projectiles gagne toujours 1. Les stats de chaque arme sont dans le tableau « Stats améliorables » (exemple : la Desert Eagle a les projectiles, le livre magique le rayon). Pas de description écrite : le nom est « Arme (rareté) » et le texte affiche une ligne par stat (« Dégâts +15 % »). Au clic, l'offre appelle `UpgradeWeapon` pour chaque stat. Ce filtre « arme possédée » remplace celui prévu dans SCRUM-161.
 - **Identifiant** : pas de champ id, une carte est désignée par la référence à son asset.
-- **Effet** : méthode abstraite `Apply(CardContext)`. Un asset ne peut pas référencer un objet de la scène : le système de cartes construit un `CardContext` (l'`IWeaponInventory` et le `DefenseInventory`) et le passe à la carte choisie. Ajouter une cible = ajouter une propriété au contexte, sans toucher aux cartes. Effets (SCRUM-124) : une carte d'arme appelle `AddWeapon`, une amélioration `UpgradeWeapon`, une carte de bâtiment `DefenseInventory.Add`. Si la cible manque dans le contexte, la carte écrit un avertissement.
-- **`CardView`** : script du prefab `CardView`. `Setup(CardData)` remplit le nom, la description et l'icône (cachée si la carte n'en a pas). Un seul prefab pour toutes les cartes : le design se modifie dans le prefab, le contenu dans les assets. Seul le fond reçoit les clics.
+- **Effet** : méthode abstraite `Apply(CardContext)`. Un asset ne peut pas référencer un objet de la scène : le système de cartes construit un `CardContext` (l'`IWeaponInventory` et le `DefenseInventory`) et le passe à la carte choisie. Ajouter une cible = ajouter une propriété au contexte, sans toucher aux cartes. Effets (SCRUM-124) : une carte d'arme appelle `AddWeapon`, une amélioration `UpgradeWeapon` pour chacune de ses stats, une carte de bâtiment `DefenseInventory.Add`. Si la cible manque dans le contexte, la carte écrit un avertissement.
+- **`CardView`** : script du prefab `CardView`. `Setup(CardData)` remplit le nom, la description et l'icône (cachée si la carte n'en a pas). Un seul prefab pour toutes les cartes : le design se modifie dans le prefab, le contenu dans les assets. Seul le fond reçoit les clics. Le nom rétrécit tout seul (30 à 18 pt) pour tenir dans son cadre (SCRUM-127).
 - **Exemple et test** : `CardViewTester` affiche les cartes de sa liste au lancement du mode Play (clic droit : « Test : réafficher les cartes », « Test : appliquer les effets »).
 - **Tirage (SCRUM-28)** : `CardDrawer`, objet unique de la scène (code dans `Scripts/Cards/Draw`). L'inspector contient la liste des cartes qui peuvent sortir (le pool) et le nombre de cartes par tirage (3). Le menu ⋮ « Remplir avec toutes les cartes du projet » met dans le pool toutes les cartes de `Assets/_Project`. À faire dans SCRUM-182 : en exclure les cartes de variation de la baguette, qui ne sortent que du tirage spécial.
 - **`Draw()`** : tire des cartes toutes différentes, au hasard selon leur poids. L'algorithme est dans `WeightedPicker`, une classe générique (tirage pondéré sans remise) réutilisable ailleurs. S'il n'y a pas assez de cartes possibles, le tirage en propose moins et affiche un avertissement.
-- **Tirage limité** : `Draw<WeaponCardData>()` ne propose que des armes (tirage du début de partie), `Draw<BuildingCardData>()` que des défenses. On peut aussi passer une condition supplémentaire que les cartes doivent remplir.
-- **Cartes impossibles (SCRUM-126)** : chaque carte dit si elle peut sortir avec `CanBeDrawn(CardContext)` (vrai par défaut). Le `CardDrawer` écarte automatiquement les cartes qui renvoient faux, à chaque tirage : la boucle de jeu n'a rien à faire. Il lit l'état du jeu dans le champ Weapon Inventory de son inspector (un composant qui implémente `IWeaponInventory`). Une carte d'arme ne sort pas si le joueur a déjà l'arme (`HasWeapon`) ou s'il n'a plus d'emplacement d'arme annexe libre (`HasFreeSideSlot`, 3 emplacements, la baguette a le sien). Champ vide : aucune carte n'est écartée. Le filtre des améliorations (SCRUM-161) redéfinira `CanBeDrawn` dans `WeaponUpgradeCardData`.
+- **Tirage limité** : `Draw<WeaponCardData>()` ne propose que des armes (tirage du début de partie), `Draw<BuildingCardData>()` que des défenses. On peut aussi passer une condition supplémentaire que les cartes doivent remplir. `Draw` renvoie des `CardData` : une carte modèle y est déjà remplacée par la carte qu'elle a fabriquée (SCRUM-127).
+- **Cartes impossibles (SCRUM-126)** : chaque carte dit si elle peut sortir avec `CanBeDrawn(CardContext)` (vrai par défaut). Le `CardDrawer` écarte automatiquement les cartes qui renvoient faux, à chaque tirage : la boucle de jeu n'a rien à faire. Il lit l'état du jeu dans le champ Weapon Inventory de son inspector (un composant qui implémente `IWeaponInventory`). Une carte d'arme ne sort pas si le joueur a déjà l'arme (`HasWeapon`) ou s'il n'a plus d'emplacement d'arme annexe libre (`HasFreeSideSlot`, 3 emplacements, la baguette a le sien). Champ vide : aucune carte n'est écartée. Une carte d'amélioration ne sort que si le joueur possède une arme améliorable (SCRUM-127).
 - **`CardsDrawn`** : event global émis à chaque tirage avec les cartes tirées, écouté par l'interface de choix (SCRUM-29). Le `CardDrawer` ne décide pas quand tirer : c'est la boucle de jeu (SCRUM-118) qui appelle `Draw`.
 - **Exemple et test du tirage** : `CardDrawTester` lance un tirage avec F9 (action `DebugDraw`, temporaire en attendant la boucle de jeu) et affiche les cartes tirées. Case « Weapons Only » pour le tirage d'armes. Clic droit « Test : statistiques sur de nombreux tirages » pour vérifier les poids. À lancer en mode Play.
 - **Écran de choix (SCRUM-29)** : `CardChoiceScreen`, objet unique de la scène, sur un Canvas. Il écoute `CardsDrawn`, affiche une `CardView` par carte tirée sur un fond plein écran qui bloque les clics vers le jeu, puis se ferme au clic sur une carte et émet `CardPicked`. Le choix est obligatoire : pas de bouton pour fermer. Le jeu est figé tant que l'écran est ouvert (`SetGameplayFrozen`). On peut mettre en pause pendant un tirage : tant que le jeu est en pause, un clic sur une carte est ignoré. Au clic, il applique l'effet de la carte (`Apply`, avec les inventaires réglés dans son inspector, SCRUM-124), puis émet `CardPicked`. Il n'appelle pas `EndDrawing()` : c'est la boucle de jeu qui sait combien de tirages il reste. Le fond (Panel) doit être un enfant de l'objet qui porte le script, sinon le cacher le désabonnerait du tirage. Les `CardView` émettent `Clicked` au clic sur leur fond.
@@ -195,14 +228,38 @@ Le code est dans `Scripts/Cards`, les cartes dans `ScriptableObjects/Cards` et l
 - **À changer quand le système d'armes final sera prêt (SCRUM-56, Valentine)** :
   - l'inventaire d'armes implémente `IWeaponInventory`, y compris `HasFreeSideSlot()` : vrai s'il reste un des 3 emplacements annexes, sans compter la baguette ;
   - dans chaque scène, glisser cet inventaire dans les champs Weapon Inventory du `CardDrawer` et du `CardChoiceScreen`, à la place de `WeaponInventoryTester`, puis supprimer `WeaponInventoryTester` ;
-  - fixer la liste de `WeaponType` (TODO dans le fichier) : la baguette n'a pas de carte d'arme, ses variations passent par le tirage spécial (SCRUM-182) ;
-  - créer une carte d'arme par arme annexe (SCRUM-127) ;
-  - filtre des améliorations : `CanBeDrawn` de `WeaponUpgradeCardData` (SCRUM-161).
+  - valider la liste de `WeaponType` (SCRUM-127) : chaque arme de l'inventaire utilise ces valeurs. La baguette (`MagicWand`) n'a pas de carte d'arme : l'inventaire doit répondre `HasWeapon(MagicWand)` vrai dès le début de la partie, sinon ses améliorations ne sortiront jamais (SCRUM-161) ;
+  - stats des améliorations : valider avec Valentine le tableau « Stats améliorables » de `Card_Upgrade_Weapon`. Chaque arme doit savoir appliquer ses stats dans `UpgradeWeapon`.
 - **Inventaire des défenses (SCRUM-30)** : `DefenseInventory`, objet unique de la scène. Une carte de bâtiment = un bâtiment à poser : il garde un compteur par `BuildingCardData`. `Add(card)`, `Remove(card)` (renvoie `false` si la carte n'y est pas), `GetCount(card)` et `Cards` (types possédés, dans l'ordre d'obtention ; un type disparaît quand son compteur tombe à 0). Event global `Changed` à chaque ajout ou retrait. Les cartes y arrivent par `BuildingCardData.Apply` (SCRUM-124) et en sortiront à la pose (SCRUM-125).
 - **Liste des défenses (SCRUM-30)** : `DefenseInventoryView` affiche à droite une ligne par type possédé (prefab `DefenseInventoryEntry`, script `DefenseInventoryEntryView` : icône, nom, « ×2 »). Il écoute `Changed` et reconstruit la liste.
 - **Test de l'inventaire** : F9, puis choisir une carte de bâtiment : elle est ajoutée à l'inventaire. Menu ⋮ du `DefenseInventory` > « Test : retirer une carte de chaque type ».
 
-## 12. Règles
+## 12. Ennemis (SCRUM-114)
+
+La partie dure **20 manches** (une vague par manche). Deux **gros mobs** (vagues 5 et 15) et deux **boss** (vagues 10 et 20). Tous les ennemis marchent au sol : pas d'ennemi volant. La composition des vagues normales (quel ennemi, combien, à partir de quelle vague) sera décidée avec le level design (SCRUM-141).
+
+| Ennemi | Vitesse (cases/s) | PV | Délai entre 2 attaques (s) | Dégâts | Particularité |
+|---|---|---|---|---|---|
+| Gobelin | 3 | 25 | 1 | 5 | Arrive seul |
+| Serpent | 4 | 25 | 1 | 5 | Arrive en groupe |
+| Blob | 1,5 | 120 | 2 | 10 | — |
+| Squelette | 1,5 | 180 | 2 | 25 | Invoqué par la nécromancienne |
+| Araignée | 4 | 60 | 1 | 15 | Invoquée par l'ex de la sorcière |
+| Sapeur | 4 | 10 | — | — | Voir plus bas |
+| **Araignée géante** (gros mob, vague 5) | 4 | 300 | 1 | 15 | Version renforcée de l'araignée |
+| **Troll** (gros mob, vague 15) | 1,5 | 600 | 2 | 50 | Invoqué ensuite par l'ex de la sorcière |
+| **Nécromancienne** (boss, vague 10) | 2,5 | 3000 | — | — | N'attaque pas. Voir plus bas |
+| **Ex de la sorcière** (boss, vague 20) | 1,5 | 6000 | 4 | 150 | Voir plus bas |
+
+Les valeurs sont des valeurs de départ, réglées dans les données des ennemis (SCRUM-137) et équilibrées plus tard (SCRUM-80).
+
+- **Murs** : par défaut, aucun ennemi n'attaque les murs, ils les contournent. Si aucun chemin ne mène à la tour centrale, tous les ennemis attaquent le mur le plus proche (SCRUM-169).
+- **Sapeur** : se dirige vers le mur le plus proche (vers la tour centrale s'il n'y a aucun mur). Au contact, il explose : le mur et les murs des **8 cases voisines** sont détruits instantanément, et le sapeur meurt (SCRUM-170).
+- **Nécromancienne** : s'arrête à environ **20 cases** de la tour centrale et n'attaque pas. Toutes les 10 s, elle invoque **5 à 10 squelettes**.
+- **Ex de la sorcière** : attaque la tour. Toutes les 10 s, elle invoque **5 trolls et 10 araignées**.
+- **Fin d'une vague de boss** : comme pour les autres vagues, la vague se termine quand il ne reste **plus aucun ennemi**, boss et invocations compris.
+
+## 13. Règles
 
 - Le GameManager est le seul Singleton. Pour en ajouter un autre, on en discute en équipe.
 - Entre objets de la scène : une référence dans l'inspector.
@@ -210,7 +267,7 @@ Le code est dans `Scripts/Cards`, les cartes dans `ScriptableObjects/Cards` et l
 - Jamais de GameObject.Find ou FindFirstObjectByType dans le code du jeu.
 - S'abonner à un event dans OnEnable, se désabonner dans OnDisable.
 
-## 13. Reste à faire
+## 14. Reste à faire
 
 - Brancher la mort de la tour sur TriggerDefeat (SCRUM-25).
 - Décider en équipe du calcul du score.
