@@ -4,6 +4,9 @@ namespace _Project.Scripts.Core.Weapons
     public interface IWeaponInventory
     {
         bool HasWeapon(WeaponType weapon);
+
+        // Il reste un des 3 emplacements d'arme annexe (la baguette a le sien). Lu par le tirage (SCRUM-126)
+        bool HasFreeSideSlot();
         
         // Ajoute l’arme à l’inventaire du joueur
         void AddWeapon(WeaponType weapon);

@@ -114,3 +114,7 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Claude Code : fichiers personnels (non partagés)
+CLAUDE.local.md
+.claude/settings.local.json

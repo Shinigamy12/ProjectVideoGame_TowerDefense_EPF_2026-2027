@@ -75,6 +75,16 @@
                     "interactions": "",
                     "initialStateCheck": false,
                     "priority": 0
+                },
+                {
+                    "name": "DebugDraw",
+                    "type": "Button",
+                    "id": "9bf88582-d380-44f8-82ae-f000216e4fe7",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
                 }
             ],
             "bindings": [
@@ -306,6 +316,17 @@
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
                     "action": "InstantVictory",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "ec7b163e-6f47-4437-86c5-0da594421a12",
+                    "path": "<Keyboard>/f9",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "DebugDraw",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

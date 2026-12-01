@@ -16,11 +16,13 @@ namespace _Project.Scripts.Core
         private GamePhase _currentPhase;
         private int _currentRound;
         private bool _isPaused;
+        private bool _isGameplayFrozen;
 
         public GamePhase CurrentPhase => _currentPhase;
         public int CurrentRound => _currentRound;
         public int MaxRounds => _maxRounds;
         public bool IsPaused => _isPaused;
+        public bool IsGameplayFrozen => _isGameplayFrozen;
         public bool IsGameOver => _currentPhase == GamePhase.Victory || _currentPhase == GamePhase.Defeat;
 
         public event Action<GamePhase> PhaseChanged;
@@ -140,18 +142,29 @@ namespace _Project.Scripts.Core
             }
 
             _isPaused = isPaused;
-            Time.timeScale = isPaused ? 0f : 1f;
+            UpdateTimeScale();
             PauseChanged?.Invoke(_isPaused);
+        }
+
+        // Fige le jeu sans être une pause (choix de carte) : pas de PauseChanged, donc pas de menu pause ni de son coupé.
+        // Les deux se cumulent : reprendre après une pause pendant un tirage laisse le jeu figé.
+        public void SetGameplayFrozen(bool isFrozen)
+        {
+            _isGameplayFrozen = isFrozen;
+            UpdateTimeScale();
+        }
+
+        // Seul endroit qui écrit Time.timeScale : la pause, le gel et la fin de partie ne s'annulent pas entre eux
+        private void UpdateTimeScale()
+        {
+            Time.timeScale = _isPaused || _isGameplayFrozen || IsGameOver ? 0f : 1f;
         }
 
         private void ChangePhase(GamePhase newPhase)
         {
             _currentPhase = newPhase;
             Debug.Log($"[GameManager] Manche {_currentRound}/{_maxRounds} : phase {newPhase}");
-            if (IsGameOver)
-            {
-                Time.timeScale = 0f;
-            }
+            UpdateTimeScale();
             PhaseChanged?.Invoke(newPhase);
         }
     }
