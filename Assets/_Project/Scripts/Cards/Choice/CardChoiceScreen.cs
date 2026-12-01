@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using _Project.Scripts.Cards.Defenses;
 using _Project.Scripts.Cards.Draw;
@@ -30,7 +31,15 @@ namespace _Project.Scripts.Cards.Choice
         [Tooltip("Composant qui implémente IWeaponInventory (inventaire d'armes, ou WeaponInventoryTester pour tester)")]
         [SerializeField] private MonoBehaviour _weaponInventory;
 
+        [Header("Animation (SCRUM-91)")]
+        [Tooltip("Délai entre l'apparition de deux cartes, en secondes")]
+        [SerializeField, Range(0f, 0.5f)] private float _appearInterval = 0.08f;
+
+        [Tooltip("Durée de l'animation du choix avant la fermeture de l'écran, en secondes")]
+        [SerializeField, Range(0f, 1f)] private float _pickDuration = 0.35f;
+
         private readonly List<CardView> _spawnedViews = new();
+        private bool _isPicking;
 
         public bool IsOpen => _panel.activeSelf;
 
@@ -47,11 +56,16 @@ namespace _Project.Scripts.Cards.Choice
             // Un tirage vide afficherait un écran sans issue, puisque le choix est obligatoire
             if (cards.Count == 0) return;
 
+            // shortcut: un tirage lancé pendant l'animation d'un choix annule ce choix, possible seulement avec F9 de test.
+            // À revoir si la boucle de jeu (SCRUM-118) peut tirer pendant un choix.
+            StopAllCoroutines();
+            _isPicking = false;
+
             ClearCards();
-            foreach (CardData card in cards)
+            for (int i = 0; i < cards.Count; i++)
             {
                 CardView view = Instantiate(_cardViewPrefab, _cardContainer);
-                view.Setup(card);
+                view.Setup(cards[i], i * _appearInterval);
                 view.Clicked += OnCardClicked;
                 _spawnedViews.Add(view);
             }
@@ -61,10 +75,25 @@ namespace _Project.Scripts.Cards.Choice
 
         private void OnCardClicked(CardView view)
         {
-            // Le menu pause peut s'ouvrir pendant un tirage : on ne choisit pas de carte derrière lui
-            if (GameManager.Instance.IsPaused) return;
+            // Le menu pause peut s'ouvrir pendant un tirage : on ne choisit pas de carte derrière lui.
+            // Pendant l'animation du choix, un second clic choisirait une deuxième carte
+            if (_isPicking || GameManager.Instance.IsPaused) return;
 
-            CardData card = view.Card;
+            StartCoroutine(PickCard(view));
+        }
+
+        private IEnumerator PickCard(CardView picked)
+        {
+            _isPicking = true;
+            foreach (CardView view in _spawnedViews)
+            {
+                view.PlayPickAnimation(view == picked);
+            }
+            // Temps réel : le jeu est figé (timeScale à 0) pendant le choix
+            yield return new WaitForSecondsRealtime(_pickDuration);
+            _isPicking = false;
+
+            CardData card = picked.Card;
             ClearCards();
             _panel.SetActive(false);
             GameManager.Instance.SetGameplayFrozen(false);
