@@ -92,7 +92,7 @@ Règle : tout abonnement à un event dans `OnEnable` a son désabonnement dans `
 | Dossier | Namespace | Contenu |
 |---|---|---|
 | `Scripts/Core` | `_Project.Scripts.Core` | GameManager, phases de jeu (GamePhase) |
-| `Scripts/Core/Placement` | `_Project.Scripts.Core.Placement` | Contrats de pose sur la grille (IGridOccupant, IBuildingPlacer) |
+| `Scripts/Core/Placement` | `_Project.Scripts.Core.Placement` | Contrats de pose sur la grille (IGridOccupant, IBuildingPlacer, IPlacementGrid (SCRUM-14)) |
 | `Scripts/Core/Weapons` | `_Project.Scripts.Core.Weapons` | Contrat avec le système d'armes (IWeaponInventory, WeaponType, WeaponStat) |
 | `Scripts/Core/Health` | `_Project.Scripts.Core.Health` | Système de PV commun : interface cible attaquable, composant PV (SCRUM-171) |
 | `Scripts/Core/Combat` | `_Project.Scripts.Core.Combat` | Composants Ciblage, Attaque, Projectile (SCRUM-172 à 174) |
@@ -179,7 +179,7 @@ Le dépôt utilise le `.gitignore` Unity standard. Ne jamais versionner les doss
 
 - Tous les contrôles sont définis dans un seul fichier d'actions : `Settings/Input/GameInputActions`. Il est déclaré comme *Project-wide Actions* (Project Settings > Input System Package), donc ses actions sont activées automatiquement au lancement.
 - Deux maps :
-  - `Gameplay` : `Move`, `Attack`, `Interact`, `Previous`, `Next`, `Pause`, `InstantVictory`, `DebugDraw` (F9 : lance un tirage de cartes de test, temporaire en attendant la boucle de jeu, SCRUM-35).
+  - `Gameplay` : `Move`, `Attack`, `Interact`, `Previous`, `Next`, `Pause`, `InstantVictory`, `DebugDraw` (F9 : lance un tirage de cartes de test, temporaire en attendant la boucle de jeu, SCRUM-35), `Point` (position de la souris à l'écran, pour viser une case de la grille, SCRUM-13).
   - `UI` : utilisée par l'EventSystem pour les boutons et la souris. Ne pas la modifier.
 - L'ancien système (`Input.GetKey`, `Input.mousePosition`…) est désactivé dans le projet et provoque une erreur.
 - **Jamais de touche testée en dur dans un script.** Une nouvelle commande = une nouvelle action dans l'asset.

@@ -62,6 +62,7 @@ Technique : events C# (`event Action<T>`). Les UnityEvent sont réservés aux bo
 | `Changed` | `DefenseInventory` (SCRUM-30) | Liste des défenses à droite (`DefenseInventoryView`) | Rien : relire `Cards` et `GetCount` | Global |
 | `BuildingPlaced` | Pose sur la grille (`IBuildingPlacer`) | Liste des défenses (retirer la carte en cours), son | Le bâtiment posé | Global |
 | `PlacementCancelled` | Pose sur la grille (`IBuildingPlacer`) | Liste des défenses (sortir de la sélection, la carte reste) | Rien | Global |
+| `OccupancyChanged` | Grille, `GridComponent` (SCRUM-14) | Calcul du chemin des ennemis (le recalculer quand un mur est posé ou détruit) | Rien : relire `IsWalkable` | Global |
 
 Pas d'event dédié pour le début et la fin de vague, ni pour la victoire et la défaite : `PhaseChanged` les couvre (entrée et sortie de `WaveDefense`, phases `Victory` et `Defeat`).
 
@@ -133,21 +134,30 @@ Le code est dans `Scripts/Core/Combat`. `Projectile` est une classe abstraite qu
 
 Le code est dans `Scripts/Grid`, et l'interface dans `Scripts/Core/Placement`. La grille sert d'abord à **poser les défenses**. Pour les ennemis, elle indique seulement quelles zones sont bloquées : ils se déplacent de façon fluide, pas de case en case.
 
-- **Repère** : 92 × 60 cases, 1 case = 1 unité, la tour au centre. Une case est désignée par ses deux indices (`Vector2Int`).
-- **Conversions** : passer d'une position du monde à la case qui la contient, et d'une case à la position de son centre (à Y = 0).
-- **Dimensions** : largeur et hauteur en cases, lisibles par les autres systèmes.
-- **Chaque case porte trois informations** : constructible (zones bloquées et bordure), franchissable au sol (zones infranchissables, et défenses dont `IsBlockingPath` est vrai), et son occupant.
+- **Interface** : `IPlacementGrid` (dans `Scripts/Core/Placement`), implémentée par `GridComponent`, objet unique de la scène (SCRUM-14). Ceux qui en ont besoin reçoivent une référence dans l'inspector.
+- **Repère** : 92 × 60 cases, 1 case = 1 unité, la tour au centre. Une case est désignée par ses deux indices (`Vector2Int`, x = colonne sur l'axe X, y = ligne sur l'axe Z).
+- **Conversions** : `WorldToCell(position)` donne la case qui contient une position du monde (peut être hors du plateau : vérifier avec `IsInside`) ; `CellToWorld(case)` donne le centre de la case (à Y = 0).
+- **Dimensions** : `Width` et `Height`, en cases.
+- **Réglages** (inspector) : dimensions (forcées à des nombres pairs pour que la tour reste centrée), largeur de la bordure cachée (`Border Size`, 4 cases), côté de la base de la tour (`Tower Size`, 4 cases), zones bloquées (SCRUM-180).
+- **Chaque case porte trois informations** : constructible (bordure, base de la tour, zones bloquées), franchissable (zones infranchissables, et défenses dont `IsBlockingPath` est vrai : seul le mur bloque), et son occupant. La base de la tour n'est pas constructible mais reste franchissable : les ennemis doivent pouvoir l'atteindre.
 - **Pour la pose** (liste des défenses, mode construction) :
-  - « Cette empreinte peut-elle être posée à cet endroit ? » : vrai si toutes ses cases sont dans le plateau, constructibles et libres ;
-  - occuper : enregistre une défense sur toutes les cases de son empreinte ;
-  - libérer : retire une défense de toutes ses cases. La grille retient les cases de chaque défense, il suffit donc de lui donner la défense.
-- **Pour les ennemis** : « Cette position est-elle franchissable au sol ? » (pour une position du monde, et pour une case).
+  - `CanPlace(coin, empreinte)` : vrai si toutes les cases de l'empreinte sont dans le plateau, constructibles et libres ;
+  - `TryOccupy(coin, défense)` : enregistre la défense sur toutes les cases de son empreinte (lue dans `Footprint`). Renvoie false si la pose est impossible ou si la défense est déjà posée ;
+  - `Free(défense)` : retire une défense de toutes ses cases. La grille retient les cases de chaque défense, il suffit donc de lui donner la défense ;
+  - `GetCenteredAnchor(case, empreinte)` : coin d'une empreinte centrée sur une case (case − empreinte / 2), pour centrer l'aperçu sous la souris ;
+  - `GetFootprintCenter(coin, empreinte)` : centre de l'empreinte dans le monde, où placer la défense ou son aperçu.
+- **Pour les ennemis** : `IsWalkable(position)` et `IsWalkable(case)` : « cette zone est-elle franchissable ? ».
+- **`GetOccupant(case)`** : la défense posée sur une case, ou null (par exemple pour le sapeur, qui détruit les murs des cases voisines, SCRUM-170).
 - **Event `OccupancyChanged`** (global) : déclenché quand une défense est posée ou libérée. Il permet au calcul du chemin de se mettre à jour quand un mur apparaît ou disparaît.
-- **Défense détruite** : la grille écoute le `Died` des défenses qu'elle a enregistrées et libère leurs cases.
+- **Défense détruite** : si la défense a un `HealthComponent`, la grille s'abonne à son `Died` dans `TryOccupy` et libère ses cases à sa mort.
 - **Ancrage d'une empreinte** : coin bas-gauche. Les méthodes de pose reçoivent ce coin et la taille de l'empreinte. Le mode construction calcule le coin pour que l'empreinte soit centrée sous la souris (voir Conventions, section 10).
-- **Affichage en jeu** : les gizmos n'existent que dans l'éditeur. En jeu, la grille est affichée pendant la phase `PlacementDefense` uniquement, de façon très transparente, par un plan posé sur le sol. Elle écoute `PhaseChanged` pour s'afficher et se cacher.
+- **Case visée par la souris (SCRUM-13)** : `GridPointer`, sur le même objet que la grille. Il lance un rayon depuis la caméra sur le layer `Ground`, à partir de l'action `Point`. À lire : `HasHoveredCell` (la souris vise le plateau) et `HoveredCell`. Réglages : la grille, la caméra, l'action `Point`, les layers du rayon (Ground uniquement).
+- **Gizmos** (éditeur uniquement) : lignes de la grille, contour jaune du plateau, contour cyan de la zone constructible, base de la tour en bleu, zones bloquées (orange : non constructible, rouge : infranchissable). En mode Play : cases occupées en jaune, case visée en vert (constructible) ou rouge.
+- **Affichage en jeu** : *bonus, pas prévu pour l'instant*. Les gizmos n'existent que dans l'éditeur ; en jeu, le joueur repère la grille grâce à l'aperçu de la défense, qui saute de case en case et devient vert ou rouge (SCRUM-18).
+- **Exemple et test** : `GridOccupantTester`, défense factice réglable (empreinte, bloque ou non le chemin). En mode Play, clic droit sur le composant : « Poser ici » (centre l'empreinte sur la case sous l'objet), « Retirer », « Tester la case sous moi ».
 
-**`IGridOccupant`** : en plus de `IsBlockingPath`, l'interface fournit son **empreinte** (largeur × profondeur en cases).
+**`IGridOccupant`** : en plus de `IsBlockingPath`, l'interface fournit son **empreinte** (`Footprint`, largeur × profondeur en cases) (SCRUM-14). Tout prefab de défense (`BuildingCardData`) doit fournir les deux.
+
 
 ### Liste des défenses (SCRUM-114)
 
