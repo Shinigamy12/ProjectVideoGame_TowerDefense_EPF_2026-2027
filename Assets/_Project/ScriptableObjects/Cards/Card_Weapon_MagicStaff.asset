@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a3738b4f05a0e1b4fb0d7743ed7cbf98, type: 3}
-  m_Name: Card_Weapon_FireWand
+  m_Name: Card_Weapon_MagicStaff
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Cards.WeaponCardData
-  _displayName: "Bâton de mage"
-  _description: "Une nouvelle arme pour la sorcière."
+  _displayName: "B\xE2ton magique"
+  _description: "Une nouvelle arme pour la sorci\xE8re."
   _icon: {fileID: 0}
   _weight: 1
-  _weaponType: 1
+  _weaponType: 2

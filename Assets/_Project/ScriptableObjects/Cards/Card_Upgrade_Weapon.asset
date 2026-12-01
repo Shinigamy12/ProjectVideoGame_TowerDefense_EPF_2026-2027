@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f754e0a34d1fd447a3f06ddd58a75cc, type: 3}
+  m_Name: Card_Upgrade_Weapon
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Cards.WeaponUpgradeCardData
+  _displayName: "Am\xE9lioration d'arme"
+  _description: 
+  _icon: {fileID: 0}
+  _weight: 1
+  _weapons:
+  - _weapon: 0
+    _displayName: Baguette magique
+    _stats: 000000000100000005000000i
+  - _weapon: 1
+    _displayName: Desert Eagle
+    _stats: 00000000010000000400000005000000i
+  - _weapon: 2
+    _displayName: "B\xE2ton magique"
+    _stats: 000000000100000002000000i
+  - _weapon: 3
+    _displayName: Livre magique
+    _stats: 000000000100000003000000i
+  - _weapon: 4
+    _displayName: "\xC9p\xE9e magique"
+    _stats: 000000000100000002000000i
+  - _weapon: 5
+    _displayName: Tornade
+    _stats: 00000000010000000300000002000000i
+  - _weapon: 6
+    _displayName: Hache de glace
+    _stats: 000000000100000002000000i
+  - _weapon: 7
+    _displayName: Boule de feu
+    _stats: 00000000010000000300000005000000i
+  - _weapon: 8
+    _displayName: "Masse d'arme \xE9lectrique"
+    _stats: 000000000100000003000000i
+  - _weapon: 9
+    _displayName: Gant de l'infini
+    _stats: 000000000100000004000000i
+  _rarities:
+  - _rarity: 0
+    _displayName: Commune
+    _bonus: 0.1
+    _statCount: 1
+    _weight: 60
+  - _rarity: 1
+    _displayName: Rare
+    _bonus: 0.15
+    _statCount: 2
+    _weight: 25
+  - _rarity: 2
+    _displayName: "\xC9pique"
+    _bonus: 0.25
+    _statCount: 2
+    _weight: 12
+  - _rarity: 3
+    _displayName: "L\xE9gendaire"
+    _bonus: 0.5
+    _statCount: 3
+    _weight: 3
