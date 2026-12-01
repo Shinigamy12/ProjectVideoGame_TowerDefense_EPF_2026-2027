@@ -2,13 +2,14 @@ using System;
 using System.Collections.Generic;
 using _Project.Scripts.Cards.Draw;
 using _Project.Scripts.Core;
+using _Project.Scripts.Core.Weapons;
 using UnityEngine;
 
 namespace _Project.Scripts.Cards
 {
     // Écran de choix : affiche les cartes de chaque tirage par-dessus le jeu, le joueur doit en prendre une.
     // Le jeu est figé tant que l'écran est ouvert (cooldowns, ennemis, sorcière), sans passer par la pause.
-    // N'applique pas l'effet et n'appelle pas EndDrawing : les abonnés de CardPicked et la boucle de jeu s'en chargent.
+    // Applique l'effet de la carte choisie (SCRUM-124). N'appelle pas EndDrawing : c'est la boucle de jeu qui sait combien de tirages il reste.
     public class CardChoiceScreen : MonoBehaviour
     {
         [Header("Références")]
@@ -20,6 +21,13 @@ namespace _Project.Scripts.Cards
 
         [Tooltip("Parent des cartes affichées, avec un Horizontal Layout Group pour les aligner")]
         [SerializeField] private Transform _cardContainer;
+
+        [Header("Cibles des effets")]
+        [SerializeField] private DefenseInventory _defenseInventory;
+
+        // Unity n'affiche pas un champ typé interface : on garde un MonoBehaviour, vérifié dans OnValidate
+        [Tooltip("Composant qui implémente IWeaponInventory (inventaire d'armes, ou WeaponInventoryTester pour tester)")]
+        [SerializeField] private MonoBehaviour _weaponInventory;
 
         private readonly List<CardView> _spawnedViews = new();
 
@@ -59,8 +67,18 @@ namespace _Project.Scripts.Cards
             ClearCards();
             _panel.SetActive(false);
             GameManager.Instance.SetGameplayFrozen(false);
+            card.Apply(new CardContext(_weaponInventory as IWeaponInventory, _defenseInventory));
             // Après la fermeture : un abonné peut relancer un tirage tout de suite (tirage d'armes puis de défenses)
             CardPicked?.Invoke(card);
+        }
+
+        private void OnValidate()
+        {
+            if (_weaponInventory != null && _weaponInventory is not IWeaponInventory)
+            {
+                Debug.LogWarning($"{name} : {_weaponInventory.GetType().Name} n'implémente pas IWeaponInventory", this);
+                _weaponInventory = null;
+            }
         }
 
         private void ClearCards()

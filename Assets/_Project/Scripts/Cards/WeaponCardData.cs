@@ -13,8 +13,12 @@ namespace _Project.Scripts.Cards
 
         public override void Apply(CardContext context)
         {
-            // TODO SCRUM-124 : donner l'arme au personnage
-            Debug.LogWarning($"Effet de la carte {DisplayName} pas encore branché (SCRUM-124)", this);
+            if (context.WeaponInventory == null)
+            {
+                Debug.LogWarning($"Carte {DisplayName} : pas d'inventaire d'armes dans le contexte", this);
+                return;
+            }
+            context.WeaponInventory.AddWeapon(_weaponType);
         }
     }
 }

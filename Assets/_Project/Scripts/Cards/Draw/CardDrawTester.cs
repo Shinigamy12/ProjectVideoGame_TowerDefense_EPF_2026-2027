@@ -21,9 +21,6 @@ namespace _Project.Scripts.Cards.Draw
         [Tooltip("Facultatif : écran de choix (SCRUM-29) dont la carte choisie est écrite dans la console")]
         [SerializeField] private CardChoiceScreen _choiceScreen;
 
-        [Tooltip("Facultatif : inventaire (SCRUM-30) qui reçoit les cartes de bâtiment choisies, en attendant l'effet des cartes (SCRUM-124)")]
-        [SerializeField] private DefenseInventory _defenseInventory;
-
         [Header("Test")]
         [Tooltip("Coché : le tirage ne propose que des cartes d'arme, comme en début de partie")]
         [SerializeField] private bool _isWeaponsOnly;
@@ -50,10 +47,6 @@ namespace _Project.Scripts.Cards.Draw
         private void OnCardPicked(CardData card)
         {
             Debug.Log($"[Tirage] Carte choisie : {card.DisplayName}");
-            if (_defenseInventory != null && card is BuildingCardData buildingCard)
-            {
-                _defenseInventory.Add(buildingCard);
-            }
         }
 
         private void OnDrawPerformed(InputAction.CallbackContext context) => DrawCards();
