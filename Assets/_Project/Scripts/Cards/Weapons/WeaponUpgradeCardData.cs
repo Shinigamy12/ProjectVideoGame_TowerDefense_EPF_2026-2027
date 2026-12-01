@@ -4,7 +4,7 @@ using _Project.Scripts.Cards.Draw;
 using _Project.Scripts.Core.Weapons;
 using UnityEngine;
 
-namespace _Project.Scripts.Cards
+namespace _Project.Scripts.Cards.Weapons
 {
     // Carte modèle (SCRUM-127) : un seul asset dans le pool. Quand elle sort d'un tirage, elle fabrique une
     // WeaponUpgradeOffer : une arme possédée au hasard, une rareté au hasard, et autant de stats que la rareté le permet.

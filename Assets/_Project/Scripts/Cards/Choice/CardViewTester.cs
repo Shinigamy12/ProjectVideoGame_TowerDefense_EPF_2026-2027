@@ -1,7 +1,7 @@
     using System.Collections.Generic;
 using UnityEngine;
 
-namespace _Project.Scripts.Cards
+namespace _Project.Scripts.Cards.Choice
 {
     // Exemple et test : affiche une carte par CardData de la liste au lancement du mode Play
     public class CardViewTester : MonoBehaviour

@@ -1,11 +1,12 @@
 using System;
 using System.Collections.Generic;
+using _Project.Scripts.Cards.Defenses;
 using _Project.Scripts.Cards.Draw;
 using _Project.Scripts.Core;
 using _Project.Scripts.Core.Weapons;
 using UnityEngine;
 
-namespace _Project.Scripts.Cards
+namespace _Project.Scripts.Cards.Choice
 {
     // Écran de choix : affiche les cartes de chaque tirage par-dessus le jeu, le joueur doit en prendre une.
     // Le jeu est figé tant que l'écran est ouvert (cooldowns, ennemis, sorcière), sans passer par la pause.

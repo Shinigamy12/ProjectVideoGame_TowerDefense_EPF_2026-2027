@@ -97,8 +97,11 @@ Règle : tout abonnement à un event dans `OnEnable` a son désabonnement dans `
 | `Scripts/Core/Health` | `_Project.Scripts.Core.Health` | Système de PV commun : interface cible attaquable, composant PV (SCRUM-171) |
 | `Scripts/Core/Combat` | `_Project.Scripts.Core.Combat` | Composants Ciblage, Attaque, Projectile (SCRUM-172 à 174) |
 | `Scripts/Core/Input` | `_Project.Scripts.Core.Input` | Exemple de lecture des contrôles (InputTester), voir section 7 |
-| `Scripts/Cards` | `_Project.Scripts.Cards` | Cartes, tirage, inventaire des défenses |
+| `Scripts/Cards` | `_Project.Scripts.Cards` | Base commune des cartes (CardData, CardContext, CardRarity) |
 | `Scripts/Cards/Draw` | `_Project.Scripts.Cards.Draw` | Tirage pondéré des cartes (SCRUM-28) |
+| `Scripts/Cards/Choice` | `_Project.Scripts.Cards.Choice` | Écran de choix et affichage d'une carte (CardChoiceScreen, CardView) |
+| `Scripts/Cards/Weapons` | `_Project.Scripts.Cards.Weapons` | Cartes d'arme et d'amélioration, faux inventaire d'armes de test |
+| `Scripts/Cards/Defenses` | `_Project.Scripts.Cards.Defenses` | Cartes de bâtiment, inventaire et liste des défenses |
 | `Scripts/Enemies` | `_Project.Scripts.Enemies` | Ennemis, vagues, déplacement |
 | `Scripts/Grid` | `_Project.Scripts.Grid` | Grille, pose et défenses |
 | `Scripts/Player` | `_Project.Scripts.Player` | Sorcière, déplacements |
