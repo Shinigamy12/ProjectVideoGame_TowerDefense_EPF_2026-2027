@@ -34,22 +34,30 @@ namespace _Project.Scripts.Cards.Draw
 
         // Tirage limité à un type de carte. Exemple : Draw<WeaponCardData>() pour le tirage d'armes du début de partie.
         // filter : condition supplémentaire qu'une carte doit remplir pour pouvoir sortir.
-        public IReadOnlyList<T> Draw<T>(Predicate<T> filter = null) where T : CardData
+        // Renvoie des CardData et non des T : une carte modèle est remplacée par la carte qu'elle fabrique (SCRUM-127)
+        public IReadOnlyList<CardData> Draw<T>(Predicate<T> filter = null) where T : CardData
         {
-            List<T> drawn = PickCards(filter);
-            if (drawn.Count < _cardsPerDraw)
+            List<T> picked = PickCards(filter);
+            if (picked.Count < _cardsPerDraw)
             {
-                Debug.LogWarning($"Tirage incomplet : {drawn.Count} carte(s) sur {_cardsPerDraw}, pas assez de cartes disponibles", this);
+                Debug.LogWarning($"Tirage incomplet : {picked.Count} carte(s) sur {_cardsPerDraw}, pas assez de cartes disponibles", this);
+            }
+
+            CardContext context = CreateContext();
+            var drawn = new List<CardData>();
+            foreach (T card in picked)
+            {
+                drawn.Add(card.CreateDrawnCard(context));
             }
 
             CardsDrawn?.Invoke(drawn);
             return drawn;
         }
 
-        // Comme Draw, mais sans prévenir les abonnés : sert aux tests statistiques
+        // Comme Draw, mais sans prévenir les abonnés ni fabriquer les cartes générées : sert aux tests statistiques
         public List<T> PickCards<T>(Predicate<T> filter = null) where T : CardData
         {
-            var context = new CardContext(_weaponInventory as IWeaponInventory, null);
+            CardContext context = CreateContext();
             var candidates = new List<T>();
             foreach (CardData card in _cardPool)
             {
@@ -62,6 +70,8 @@ namespace _Project.Scripts.Cards.Draw
 
             return WeightedPicker.PickDistinct(candidates, card => card.Weight, _cardsPerDraw);
         }
+
+        private CardContext CreateContext() => new(_weaponInventory as IWeaponInventory, null);
 
         private void OnValidate()
         {

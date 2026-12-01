@@ -1069,8 +1069,16 @@ MonoBehaviour:
   _cardPool:
   - {fileID: 11400000, guid: ac200a9b387048cf9975324436cbe689, type: 2}
   - {fileID: 11400000, guid: f5c123f35c014e54aef6c58c350dfcc7, type: 2}
-  - {fileID: 11400000, guid: af009b37326c482c88636c3cc05e0e94, type: 2}
-  - {fileID: 11400000, guid: 940be14c19104d91b326372970fbb9bd, type: 2}
+  - {fileID: 11400000, guid: 816ea5da60533a5459afcacd8c051d8f, type: 2}
+  - {fileID: 11400000, guid: 40425969fba78d748a7e9cf15a906a1f, type: 2}
+  - {fileID: 11400000, guid: 00721e2e716a69540b2d0f88c9fd7eea, type: 2}
+  - {fileID: 11400000, guid: 2ce5bd977c7ad0b4d9ce8ec65cd63d63, type: 2}
+  - {fileID: 11400000, guid: 3678f158bb83aa343a8805fc817f7658, type: 2}
+  - {fileID: 11400000, guid: d37300a9ad4435047bbccf39869ca151, type: 2}
+  - {fileID: 11400000, guid: 0f159ec5fedf2b045b40a896123c59a9, type: 2}
+  - {fileID: 11400000, guid: bc1a3b0c88c854c4bb89b9e5f710f994, type: 2}
+  - {fileID: 11400000, guid: 5945269bb7155a148ae8cf878c7a7eaa, type: 2}
+  - {fileID: 11400000, guid: 2ec54f57abde3df49b0f986f5f39ec1b, type: 2}
   _cardsPerDraw: 3
   _weaponInventory: {fileID: 1771882965}
 --- !u!4 &1070116374

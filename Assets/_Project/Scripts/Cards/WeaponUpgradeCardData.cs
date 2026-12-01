@@ -1,36 +1,78 @@
+using System.Collections.Generic;
+using System.Linq;
+using _Project.Scripts.Cards.Draw;
 using _Project.Scripts.Core.Weapons;
 using UnityEngine;
 
 namespace _Project.Scripts.Cards
 {
+    // Carte modèle (SCRUM-127) : un seul asset dans le pool. Quand elle sort d'un tirage, elle fabrique une
+    // WeaponUpgradeOffer : une arme possédée au hasard, une rareté au hasard, et autant de stats que la rareté le permet.
     [CreateAssetMenu(fileName = "Card_Upgrade_", menuName = "Cards/Weapon Upgrade Card")]
     public class WeaponUpgradeCardData : CardData
     {
-        [Header("Amélioration")]
-        [Tooltip("Arme améliorée. La carte ne doit être proposée que si le joueur possède cette arme")]
-        [SerializeField] private WeaponType _weaponType;
+        [Header("Stats améliorables")]
+        [Tooltip("Pour chaque arme, les stats qu'une carte d'amélioration peut augmenter. Une arme absente n'est jamais améliorée")]
+        [SerializeField] private List<WeaponUpgradeStats> _weapons = new()
+        {
+            new(WeaponType.MagicWand, "Baguette magique", WeaponStat.Damage, WeaponStat.AttackSpeed, WeaponStat.ProjectileSpeed),
+            new(WeaponType.DesertEagle, "Desert Eagle", WeaponStat.Damage, WeaponStat.AttackSpeed, WeaponStat.ProjectileCount, WeaponStat.ProjectileSpeed),
+            new(WeaponType.MagicStaff, "Bâton magique", WeaponStat.Damage, WeaponStat.AttackSpeed, WeaponStat.Range),
+            new(WeaponType.MagicBook, "Livre magique", WeaponStat.Damage, WeaponStat.AttackSpeed, WeaponStat.ExplosionRadius),
+            new(WeaponType.MagicSword, "Épée magique", WeaponStat.Damage, WeaponStat.AttackSpeed, WeaponStat.Range),
+            new(WeaponType.Tornado, "Tornade", WeaponStat.Damage, WeaponStat.AttackSpeed, WeaponStat.ExplosionRadius, WeaponStat.Range),
+            new(WeaponType.IceAxe, "Hache de glace", WeaponStat.Damage, WeaponStat.AttackSpeed, WeaponStat.Range),
+            new(WeaponType.Fireball, "Boule de feu", WeaponStat.Damage, WeaponStat.AttackSpeed, WeaponStat.ExplosionRadius, WeaponStat.ProjectileSpeed),
+            new(WeaponType.ElectricMace, "Masse d'arme électrique", WeaponStat.Damage, WeaponStat.AttackSpeed, WeaponStat.ExplosionRadius),
+            new(WeaponType.InfinityGauntlet, "Gant de l'infini", WeaponStat.Damage, WeaponStat.AttackSpeed, WeaponStat.ProjectileCount)
+        };
 
-        [SerializeField] private WeaponStat _stat;
+        [Header("Raretés")]
+        [SerializeField] private List<RarityUpgradeSettings> _rarities = new()
+        {
+            new(CardRarity.Common, "Commune", 0.10f, 1, 60f),
+            new(CardRarity.Rare, "Rare", 0.15f, 2, 25f),
+            new(CardRarity.Epic, "Épique", 0.25f, 2, 12f),
+            new(CardRarity.Legendary, "Légendaire", 0.50f, 3, 3f)
+        };
 
-        [Tooltip("0.1 = +10 % de la valeur de base. Pour ProjectileCount, nombre de projectiles ajoutés")]
-        [SerializeField, Range(0f, 5f)] private float _amount = 0.1f;
+        public IReadOnlyList<WeaponUpgradeStats> Weapons => _weapons;
+        public IReadOnlyList<RarityUpgradeSettings> Rarities => _rarities;
 
-        [SerializeField] private CardRarity _rarity;
+        // Une arme est améliorable si le joueur la possède (sans inventaire, scène de test : toutes)
+        public override bool CanBeDrawn(CardContext context) => GetUpgradableWeapons(context).Count > 0 && _rarities.Count > 0;
 
-        public WeaponType WeaponType => _weaponType;
-        public WeaponStat Stat => _stat;
-        public float Amount => _amount;
-        public CardRarity Rarity => _rarity;
+        public override CardData CreateDrawnCard(CardContext context)
+        {
+            List<WeaponUpgradeStats> upgradable = GetUpgradableWeapons(context);
+            if (upgradable.Count == 0 || _rarities.Count == 0)
+            {
+                Debug.LogWarning($"{name} : aucune arme à améliorer, la carte modèle est proposée telle quelle", this);
+                return this;
+            }
 
+            WeaponUpgradeStats weapon = WeightedPicker.PickDistinct(upgradable, _ => 1f, 1)[0];
+            RarityUpgradeSettings rarity = WeightedPicker.PickDistinct(_rarities, r => r.Weight, 1)[0];
+            // PickDistinct s'arrête quand il n'y a plus de stat : une arme à 2 stats en légendaire en reçoit 2
+            List<WeaponStat> stats = WeightedPicker.PickDistinct(weapon.Stats, _ => 1f, rarity.StatCount);
+
+            // shortcut: une instance créée à chaque tirage, jamais détruite (quelques octets) ; à revoir si des milliers de tirages
+            var offer = CreateInstance<WeaponUpgradeOffer>();
+            offer.Initialize(weapon, rarity, stats);
+            return offer;
+        }
+
+        // La carte modèle n'est jamais appliquée : c'est la WeaponUpgradeOffer qu'elle fabrique qui l'est
         public override void Apply(CardContext context)
         {
-            // Proposer la carte seulement si le joueur a l'arme : c'est le filtre du tirage (SCRUM-161)
-            if (context.WeaponInventory == null)
-            {
-                Debug.LogWarning($"Carte {DisplayName} : pas d'inventaire d'armes dans le contexte", this);
-                return;
-            }
-            context.WeaponInventory.UpgradeWeapon(_weaponType, _stat, _amount);
+            Debug.LogWarning($"{name} : carte modèle appliquée directement, elle aurait dû être remplacée au tirage", this);
+        }
+
+        private List<WeaponUpgradeStats> GetUpgradableWeapons(CardContext context)
+        {
+            return _weapons
+                .Where(weapon => weapon.Stats.Count > 0 && (context.WeaponInventory == null || context.WeaponInventory.HasWeapon(weapon.Weapon)))
+                .ToList();
         }
     }
 }

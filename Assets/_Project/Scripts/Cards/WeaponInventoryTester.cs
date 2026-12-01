@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using _Project.Scripts.Core.Weapons;
 using UnityEngine;
 
@@ -7,14 +8,14 @@ namespace _Project.Scripts.Cards
     // Faux inventaire d'armes pour tester les cartes en attendant celui de Valentine : écrit chaque effet dans la console
     public class WeaponInventoryTester : MonoBehaviour, IWeaponInventory
     {
-        private readonly HashSet<WeaponType> _weapons = new();
-
         private const int SideSlotCount = 3;
+
+        // La baguette est l'arme de départ : possédée dès le début, sur son propre emplacement
+        private readonly HashSet<WeaponType> _weapons = new() { WeaponType.MagicWand };
 
         public bool HasWeapon(WeaponType weapon) => _weapons.Contains(weapon);
 
-        // Les cartes ne donnent jamais la baguette : toutes les armes possédées ici occupent un emplacement annexe
-        public bool HasFreeSideSlot() => _weapons.Count < SideSlotCount;
+        public bool HasFreeSideSlot() => _weapons.Count(weapon => weapon != WeaponType.MagicWand) < SideSlotCount;
 
         public void AddWeapon(WeaponType weapon)
         {
