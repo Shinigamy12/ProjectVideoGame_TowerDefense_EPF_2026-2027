@@ -141,13 +141,43 @@ Le code est dans `Scripts/Grid`, et l'interface dans `Scripts/Core/Placement`. L
   - « Cette empreinte peut-elle être posée à cet endroit ? » : vrai si toutes ses cases sont dans le plateau, constructibles et libres ;
   - occuper : enregistre une défense sur toutes les cases de son empreinte ;
   - libérer : retire une défense de toutes ses cases. La grille retient les cases de chaque défense, il suffit donc de lui donner la défense.
-- **Pour les ennemis** : « Cette position est-elle franchissable au sol ? » (pour une position du monde, et pour une case). Les volants n'utilisent pas cette information.
+- **Pour les ennemis** : « Cette position est-elle franchissable au sol ? » (pour une position du monde, et pour une case).
 - **Event `OccupancyChanged`** (global) : déclenché quand une défense est posée ou libérée. Il permet au calcul du chemin de se mettre à jour quand un mur apparaît ou disparaît.
 - **Défense détruite** : la grille écoute le `Died` des défenses qu'elle a enregistrées et libère leurs cases.
 - **Ancrage d'une empreinte** : coin bas-gauche. Les méthodes de pose reçoivent ce coin et la taille de l'empreinte. Le mode construction calcule le coin pour que l'empreinte soit centrée sous la souris (voir Conventions, section 10).
 - **Affichage en jeu** : les gizmos n'existent que dans l'éditeur. En jeu, la grille est affichée pendant la phase `PlacementDefense` uniquement, de façon très transparente, par un plan posé sur le sol. Elle écoute `PhaseChanged` pour s'afficher et se cacher.
 
 **`IGridOccupant`** : en plus de `IsBlockingPath`, l'interface fournit son **empreinte** (largeur × profondeur en cases).
+
+### Liste des défenses (SCRUM-114)
+
+Trois familles, chacune avec sa taille et le nombre de bâtiments donnés par une carte :
+
+| Famille | Empreinte | Bâtiments par carte |
+|---|---|---|
+| Tours | 3 × 3 | 1 |
+| Pièges | 2 × 2 | 2 |
+| Mur | 1 × 1 | 10 |
+
+**Ciblage des tours** : toutes les tours tirent sur l'ennemi **le plus proche de la tour centrale** parmi ceux qui sont dans leur portée (et non sur l'ennemi le plus proche de la défense).
+
+| Défense | Famille | Tir | Dégâts | Cadence | Portée |
+|---|---|---|---|---|---|
+| Canon magique | Tour | Projectile, une seule cible | Forts | Moyenne | Moyenne |
+| Tour d'archer magique | Tour | Projectile, une seule cible | Faibles | Rapide | Grande |
+| Tour de sorcier | Tour | Projectile guidé, dégâts de zone à l'impact | Moyens | Moyenne | Moyenne |
+| Tour laser (légendaire) | Tour | Toutes les 3 s, salve de 20 lasers : un laser par ennemi, sur les 20 plus proches de la tour centrale (moins s'il y a moins d'ennemis) | Forts | 3 s | Illimitée |
+| Mur | Mur | Ne tire pas | — | — | — |
+| Lanceur de bombe magique | Piège | Fait apparaître une bombe sur sa zone. Un ennemi qui passe dessus la fait exploser (dégâts de zone), puis une nouvelle bombe réapparaît au bout de 5 s | Forts, en zone | 1 bombe / 5 s | Sa zone |
+| Piège à pics | Piège | Dégâts réguliers à tous les ennemis qui se trouvent dessus | Faibles | Rapide | Sa zone |
+
+- **Mur** : bloque les ennemis au sol (`IsBlockingPath` vrai). Les ennemis le contournent. S'il n'existe aucun chemin vers la tour centrale, ils cassent le mur le plus proche d'eux (SCRUM-168, SCRUM-169).
+- **Tours et pièges** : ne bloquent pas le passage (`IsBlockingPath` faux). Les ennemis marchent sur les pièges.
+- Les valeurs chiffrées (dégâts, cadence, portée) seront réglées dans les données des bâtiments (SCRUM-130) et équilibrées plus tard.
+
+**À faire** :
+- Le composant Ciblage (section 6) renvoie aujourd'hui la cible la plus proche **de la défense**. Il faut lui ajouter un second critère : la plus proche **de la tour centrale** dans la portée, et les N plus proches pour la tour laser (SCRUM-131).
+- Une carte de piège ou de mur donne plusieurs bâtiments : `BuildingCardData` porte ce nombre, et son effet appelle `DefenseInventory.Add` autant de fois.
 
 ## 10. Audio (SCRUM-85)
 
@@ -194,7 +224,32 @@ Le code est dans `Scripts/Cards`, rangé par thème : la base commune à la raci
 - **Liste des défenses (SCRUM-30)** : `DefenseInventoryView` affiche à droite une ligne par type possédé (prefab `DefenseInventoryEntry`, script `DefenseInventoryEntryView` : icône, nom, « ×2 »). Il écoute `Changed` et reconstruit la liste.
 - **Test de l'inventaire** : F9, puis choisir une carte de bâtiment : elle est ajoutée à l'inventaire. Menu ⋮ du `DefenseInventory` > « Test : retirer une carte de chaque type ».
 
-## 12. Règles
+## 12. Ennemis (SCRUM-114)
+
+La partie dure **20 manches** (une vague par manche). Deux **gros mobs** (vagues 5 et 15) et deux **boss** (vagues 10 et 20). Tous les ennemis marchent au sol : pas d'ennemi volant. La composition des vagues normales (quel ennemi, combien, à partir de quelle vague) sera décidée avec le level design (SCRUM-141).
+
+| Ennemi | Vitesse (cases/s) | PV | Délai entre 2 attaques (s) | Dégâts | Particularité |
+|---|---|---|---|---|---|
+| Gobelin | 3 | 25 | 1 | 5 | Arrive seul |
+| Serpent | 4 | 25 | 1 | 5 | Arrive en groupe |
+| Blob | 1,5 | 120 | 2 | 10 | — |
+| Squelette | 1,5 | 180 | 2 | 25 | Invoqué par la nécromancienne |
+| Araignée | 4 | 60 | 1 | 15 | Invoquée par l'ex de la sorcière |
+| Sapeur | 4 | 10 | — | — | Voir plus bas |
+| **Araignée géante** (gros mob, vague 5) | 4 | 300 | 1 | 15 | Version renforcée de l'araignée |
+| **Troll** (gros mob, vague 15) | 1,5 | 600 | 2 | 50 | Invoqué ensuite par l'ex de la sorcière |
+| **Nécromancienne** (boss, vague 10) | 2,5 | 3000 | — | — | N'attaque pas. Voir plus bas |
+| **Ex de la sorcière** (boss, vague 20) | 1,5 | 6000 | 4 | 150 | Voir plus bas |
+
+Les valeurs sont des valeurs de départ, réglées dans les données des ennemis (SCRUM-137) et équilibrées plus tard (SCRUM-80).
+
+- **Murs** : par défaut, aucun ennemi n'attaque les murs, ils les contournent. Si aucun chemin ne mène à la tour centrale, tous les ennemis attaquent le mur le plus proche (SCRUM-169).
+- **Sapeur** : se dirige vers le mur le plus proche (vers la tour centrale s'il n'y a aucun mur). Au contact, il explose : le mur et les murs des **8 cases voisines** sont détruits instantanément, et le sapeur meurt (SCRUM-170).
+- **Nécromancienne** : s'arrête à environ **20 cases** de la tour centrale et n'attaque pas. Toutes les 10 s, elle invoque **5 à 10 squelettes**.
+- **Ex de la sorcière** : attaque la tour. Toutes les 10 s, elle invoque **5 trolls et 10 araignées**.
+- **Fin d'une vague de boss** : comme pour les autres vagues, la vague se termine quand il ne reste **plus aucun ennemi**, boss et invocations compris.
+
+## 13. Règles
 
 - Le GameManager est le seul Singleton. Pour en ajouter un autre, on en discute en équipe.
 - Entre objets de la scène : une référence dans l'inspector.
@@ -202,7 +257,7 @@ Le code est dans `Scripts/Cards`, rangé par thème : la base commune à la raci
 - Jamais de GameObject.Find ou FindFirstObjectByType dans le code du jeu.
 - S'abonner à un event dans OnEnable, se désabonner dans OnDisable.
 
-## 13. Reste à faire
+## 14. Reste à faire
 
 - Brancher la mort de la tour sur TriggerDefeat (SCRUM-25).
 - Décider en équipe du calcul du score.
