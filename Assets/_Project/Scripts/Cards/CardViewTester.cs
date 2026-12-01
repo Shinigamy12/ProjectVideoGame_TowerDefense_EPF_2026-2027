@@ -46,7 +46,7 @@ namespace _Project.Scripts.Cards
         [ContextMenu("Test : appliquer les effets")]
         private void ApplyEffects()
         {
-            var context = new CardContext(null);
+            var context = new CardContext(null, null);
             foreach (CardData card in _cards)
             {
                 if (card != null) card.Apply(context);

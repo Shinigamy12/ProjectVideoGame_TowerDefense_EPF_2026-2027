@@ -7,10 +7,12 @@ namespace _Project.Scripts.Cards
     public class CardContext
     {
         public IWeaponInventory WeaponInventory { get; }
+        public DefenseInventory DefenseInventory { get; }
 
-        public CardContext(IWeaponInventory weaponInventory)
+        public CardContext(IWeaponInventory weaponInventory, DefenseInventory defenseInventory)
         {
             WeaponInventory = weaponInventory;
+            DefenseInventory = defenseInventory;
         }
     }
 }

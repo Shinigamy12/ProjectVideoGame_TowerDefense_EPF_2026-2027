@@ -14,8 +14,12 @@ namespace _Project.Scripts.Cards
 
         public override void Apply(CardContext context)
         {
-            // TODO SCRUM-124 : ajouter la carte à la liste des défenses (SCRUM-30)
-            Debug.LogWarning($"Effet de la carte {DisplayName} pas encore branché (SCRUM-124)", this);
+            if (context.DefenseInventory == null)
+            {
+                Debug.LogWarning($"Carte {DisplayName} : pas d'inventaire des défenses dans le contexte", this);
+                return;
+            }
+            context.DefenseInventory.Add(this);
         }
 
         // Unity ne sait pas afficher un champ typé interface dans l'inspector : on garde un GameObject

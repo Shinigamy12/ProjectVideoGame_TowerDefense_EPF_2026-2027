@@ -24,8 +24,13 @@ namespace _Project.Scripts.Cards
 
         public override void Apply(CardContext context)
         {
-            // TODO SCRUM-161 (bonus) : améliorer l'arme
-            Debug.LogWarning($"Effet de la carte {DisplayName} pas encore branché (SCRUM-161)", this);
+            // Proposer la carte seulement si le joueur a l'arme : c'est le filtre du tirage (SCRUM-161)
+            if (context.WeaponInventory == null)
+            {
+                Debug.LogWarning($"Carte {DisplayName} : pas d'inventaire d'armes dans le contexte", this);
+                return;
+            }
+            context.WeaponInventory.UpgradeWeapon(_weaponType, _stat, _amount);
         }
     }
 }
