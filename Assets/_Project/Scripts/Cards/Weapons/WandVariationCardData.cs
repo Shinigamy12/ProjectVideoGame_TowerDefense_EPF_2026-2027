@@ -13,6 +13,8 @@ namespace _Project.Scripts.Cards.Weapons
         public WandVariation Variation => _variation;
 
         // Sécurité si la carte se retrouve dans le pool du CardDrawer : elle n'en sortira pas
+        public override CardType Type => CardType.Variation;
+
         public override bool CanBeDrawn(CardContext context) => false;
 
         public override void Apply(CardContext context)
