@@ -24,6 +24,10 @@ namespace _Project.Scripts.Cards.Draw
 
         public IReadOnlyList<CardData> CardPool => _cardPool;
         public int CardsPerDraw => _cardsPerDraw;
+        // Faux après le tirage des variations (Offer) : il ne se relance pas
+        public bool CanReroll => _reroll != null;
+
+        private Func<IReadOnlyList<CardData>> _reroll;
 
         // Prévient l'interface de choix (SCRUM-29) qu'il y a des cartes à afficher
         public event Action<IReadOnlyList<CardData>> CardsDrawn;
@@ -38,11 +42,30 @@ namespace _Project.Scripts.Cards.Draw
         // Renvoie des CardData et non des T : une carte modèle est remplacée par la carte qu'elle fabrique (SCRUM-127)
         public IReadOnlyList<CardData> Draw<T>(Predicate<T> filter = null) where T : CardData
         {
-            List<T> picked = PickCards(filter);
+            return DrawAvoiding(filter, null);
+        }
+
+        // Refait le dernier tirage (même type, même filtre) sans les cartes qu'il vient de proposer (SCRUM-167).
+        // Le stock de relances est géré par l'écran de choix
+        public IReadOnlyList<CardData> Reroll()
+        {
+            if (_reroll == null)
+            {
+                Debug.LogWarning("Relance impossible : aucun tirage à relancer", this);
+                return Array.Empty<CardData>();
+            }
+            return _reroll();
+        }
+
+        private IReadOnlyList<CardData> DrawAvoiding<T>(Predicate<T> filter, ICollection<T> avoided) where T : CardData
+        {
+            List<T> picked = PickCards(filter, avoided);
             if (picked.Count < _cardsPerDraw)
             {
                 Debug.LogWarning($"Tirage incomplet : {picked.Count} carte(s) sur {_cardsPerDraw}, pas assez de cartes disponibles", this);
             }
+            // On retient les cartes du pool et non les cartes fabriquées : une amélioration est recréée à chaque tirage
+            _reroll = () => DrawAvoiding(filter, picked);
 
             CardContext context = CreateContext();
             var drawn = new List<CardData>();
@@ -58,11 +81,14 @@ namespace _Project.Scripts.Cards.Draw
         // Propose exactement ces cartes, sans tirage au hasard ni filtre : tirage spécial des variations (SCRUM-182)
         public void Offer(IReadOnlyList<CardData> cards)
         {
+            // Ces cartes sont toujours proposées ensemble : rien à relancer
+            _reroll = null;
             CardsDrawn?.Invoke(cards);
         }
 
-        // Comme Draw, mais sans prévenir les abonnés ni fabriquer les cartes générées : sert aux tests statistiques
-        public List<T> PickCards<T>(Predicate<T> filter = null) where T : CardData
+        // Comme Draw, mais sans prévenir les abonnés ni fabriquer les cartes générées : sert aux tests statistiques.
+        // avoided : cartes à ne reprendre que s'il n'y a pas assez d'autres cartes (relance, SCRUM-167)
+        public List<T> PickCards<T>(Predicate<T> filter = null, ICollection<T> avoided = null) where T : CardData
         {
             CardContext context = CreateContext();
             var candidates = new List<T>();
@@ -75,7 +101,17 @@ namespace _Project.Scripts.Cards.Draw
                 }
             }
 
-            return WeightedPicker.PickDistinct(candidates, card => card.Weight, _cardsPerDraw);
+            if (avoided == null || avoided.Count == 0)
+            {
+                return WeightedPicker.PickDistinct(candidates, card => card.Weight, _cardsPerDraw);
+            }
+
+            List<T> picked = WeightedPicker.PickDistinct(candidates.FindAll(card => !avoided.Contains(card)), card => card.Weight, _cardsPerDraw);
+            if (picked.Count < _cardsPerDraw)
+            {
+                picked.AddRange(WeightedPicker.PickDistinct(candidates.FindAll(avoided.Contains), card => card.Weight, _cardsPerDraw - picked.Count));
+            }
+            return picked;
         }
 
         private CardContext CreateContext() => new(_weaponInventory as IWeaponInventory, null);
