@@ -14,9 +14,11 @@ namespace _Project.Scripts.Cards.Weapons
         private string _description;
 
         public WeaponType Weapon { get; private set; }
-        public CardRarity Rarity { get; private set; }
+        private CardRarity _drawnRarity;
         public IReadOnlyList<(WeaponStat stat, float amount)> Upgrades => _upgrades;
 
+        public override CardType Type => CardType.Upgrade;
+        public override CardRarity Rarity => _drawnRarity;
         public override string DisplayName => _displayName;
         // Pas de texte écrit à la main : une ligne par stat améliorée
         public override string Description => _description;
@@ -24,7 +26,7 @@ namespace _Project.Scripts.Cards.Weapons
         public void Initialize(WeaponUpgradeStats weapon, RarityUpgradeSettings rarity, IEnumerable<WeaponStat> stats)
         {
             Weapon = weapon.Weapon;
-            Rarity = rarity.Rarity;
+            _drawnRarity = rarity.Rarity;
             _upgrades.Clear();
             foreach (WeaponStat stat in stats)
             {

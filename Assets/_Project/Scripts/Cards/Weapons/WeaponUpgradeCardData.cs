@@ -40,6 +40,8 @@ namespace _Project.Scripts.Cards.Weapons
         public IReadOnlyList<RarityUpgradeSettings> Rarities => _rarities;
 
         // Une arme est améliorable si le joueur la possède (sans inventaire, scène de test : toutes)
+        public override CardType Type => CardType.Upgrade;
+
         public override bool CanBeDrawn(CardContext context) => GetUpgradableWeapons(context).Count > 0 && _rarities.Count > 0;
 
         public override CardData CreateDrawnCard(CardContext context)

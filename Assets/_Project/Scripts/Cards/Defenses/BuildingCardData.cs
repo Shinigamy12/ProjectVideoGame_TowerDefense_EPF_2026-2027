@@ -12,6 +12,8 @@ namespace _Project.Scripts.Cards.Defenses
 
         public GameObject BuildingPrefab => _buildingPrefab;
 
+        public override CardType Type => CardType.Building;
+
         public override void Apply(CardContext context)
         {
             if (context.DefenseInventory == null)

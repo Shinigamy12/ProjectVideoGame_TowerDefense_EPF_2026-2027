@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -14,6 +15,29 @@ namespace _Project.Scripts.Cards.Choice
         [SerializeField] private TextMeshProUGUI _nameText;
         [SerializeField] private TextMeshProUGUI _descriptionText;
         [SerializeField] private Image _iconImage;
+
+        [Header("Type et rareté (SCRUM-89)")]
+        [SerializeField] private Image _typeBand;
+        [SerializeField] private TextMeshProUGUI _typeText;
+
+        [Tooltip("Contour du fond, coloré selon la rareté. Provisoire en attendant un vrai cadre (direction artistique, SCRUM-83)")]
+        [SerializeField] private Outline _rarityFrame;
+
+        [SerializeField] private List<CardTypeStyle> _typeStyles = new()
+        {
+            new(CardType.Weapon, "Arme", new Color(0.80f, 0.33f, 0.25f)),
+            new(CardType.Upgrade, "Amélioration", new Color(0.25f, 0.60f, 0.35f)),
+            new(CardType.Building, "Défense", new Color(0.30f, 0.45f, 0.75f)),
+            new(CardType.Variation, "Variation", new Color(0.55f, 0.30f, 0.70f))
+        };
+
+        [SerializeField] private List<CardRarityStyle> _rarityStyles = new()
+        {
+            new(CardRarity.Common, new Color(0.70f, 0.70f, 0.70f)),
+            new(CardRarity.Rare, new Color(0.25f, 0.55f, 1.00f)),
+            new(CardRarity.Epic, new Color(0.65f, 0.30f, 0.95f)),
+            new(CardRarity.Legendary, new Color(1.00f, 0.78f, 0.20f))
+        };
 
         [Header("Animation")]
         [Tooltip("Taille de la carte sous la souris")]
@@ -56,6 +80,12 @@ namespace _Project.Scripts.Cards.Choice
             _iconImage.sprite = card.Icon;
             // Une Image sans sprite affiche un carré blanc : on la cache tant que la carte n'a pas d'icône
             _iconImage.enabled = card.Icon != null;
+
+            CardTypeStyle typeStyle = _typeStyles.Find(style => style.Type == card.Type);
+            _typeText.text = typeStyle?.Label ?? card.Type.ToString();
+            _typeBand.color = typeStyle?.Color ?? Color.gray;
+            CardRarityStyle rarityStyle = _rarityStyles.Find(style => style.Rarity == card.Rarity);
+            _rarityFrame.effectColor = rarityStyle?.Color ?? Color.gray;
 
             transform.localScale = Vector3.zero;
             _appearDelay = appearDelay;

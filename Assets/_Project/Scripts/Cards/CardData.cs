@@ -13,6 +13,9 @@ namespace _Project.Scripts.Cards
 
         [SerializeField] private Sprite _icon;
 
+        [Tooltip("Rareté affichée par la couleur du cadre de la carte (SCRUM-89). Ne change pas les chances de tirage : c'est le poids")]
+        [SerializeField] private CardRarity _rarity = CardRarity.Common;
+
         [Header("Tirage")]
         [Tooltip("Chance relative d'être tirée : une carte de poids 2 sort deux fois plus souvent qu'une carte de poids 1")]
         [SerializeField, Range(0.1f, 10f)] private float _weight = 1f;
@@ -22,6 +25,9 @@ namespace _Project.Scripts.Cards
         public virtual string Description => _description;
         public Sprite Icon => _icon;
         public float Weight => _weight;
+        // virtual : une amélioration tire sa rareté au hasard (WeaponUpgradeOffer)
+        public virtual CardRarity Rarity => _rarity;
+        public abstract CardType Type { get; }
 
         public abstract void Apply(CardContext context);
 
