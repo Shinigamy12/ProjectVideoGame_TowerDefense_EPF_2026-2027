@@ -12,8 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 23fd098046e9ff347a1e82699f56bbb9, type: 3}
   m_Name: Card_Building_Cannon
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Cards.BuildingCardData
-  _displayName: "Canon"
-  _description: "Tire sur l'ennemi le plus proche à portée."
+  _displayName: Canon
+  _description: "Tire sur l'ennemi le plus proche \xE0 port\xE9e."
   _icon: {fileID: 0}
+  _rarity: 0
   _weight: 1
-  _buildingPrefab: {fileID: 0}
+  _buildingPrefab: {fileID: 5604636690499845874, guid: 4be639a7d3eef33458324b1e40feac4b, type: 3}
