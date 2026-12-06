@@ -138,8 +138,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e16adb05d0df3904c8f93bc62fb1d319, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Grid.Defense
-  _footprint: {x: 1, y: 1}
-  _isBlockingPath: 1
+  _data: {fileID: 11400000, guid: b45d817c9a6b8bd40b2a09ad8882454c, type: 2}
 --- !u!65 &4640326045722611367
 BoxCollider:
   m_ObjectHideFlags: 0

@@ -48,5 +48,11 @@ namespace _Project.Scripts.Core.Combat
             if (damage < 0f) return;
             _damage = damage;
         }
+        
+        public void SetCooldown(float cooldown)
+        {
+            if (cooldown < 0.05f) return;
+            _cooldown = cooldown;
+        }
     }
 }
