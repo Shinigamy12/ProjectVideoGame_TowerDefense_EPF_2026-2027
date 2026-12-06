@@ -60,8 +60,8 @@ Technique : events C# (`event Action<T>`). Les UnityEvent sont réservés aux bo
 | `CardsDrawn` | `CardDrawer` (SCRUM-28) | Interface de choix (SCRUM-29, afficher les cartes proposées), testeur du tirage | Les cartes tirées (`IReadOnlyList<CardData>`) | Global |
 | `CardPicked` | `CardChoiceScreen` (SCRUM-29) | Son, feedbacks (l'effet est déjà appliqué par `CardChoiceScreen` avant l'event, SCRUM-124) | La `CardData` choisie | Global |
 | `Changed` | `DefenseInventory` (SCRUM-30) | Liste des défenses à droite (`DefenseInventoryView`) | Rien : relire `Cards` et `GetCount` | Global |
-| `BuildingPlaced` | Pose sur la grille (`IBuildingPlacer`) | Liste des défenses (retirer la carte en cours), son | Le bâtiment posé | Global |
-| `PlacementCancelled` | Pose sur la grille (`IBuildingPlacer`) | Liste des défenses (sortir de la sélection, la carte reste) | Rien | Global |
+| `DefenseBuilt` | Mode construction, `BuildingPlacer` (`IBuildingPlacer`, SCRUM-18) | Liste des défenses (retirer la carte en cours), son | La défense posée (`GameObject`) | Global |
+| `BuildCancelled` | Mode construction, `BuildingPlacer` (`IBuildingPlacer`, SCRUM-18) | Liste des défenses (sortir de la sélection, la carte reste) | Rien | Global |
 | `OccupancyChanged` | Grille, `GridComponent` (SCRUM-14) | Calcul du chemin des ennemis (le recalculer quand un mur est posé ou détruit) | Rien : relire `IsWalkable` | Global |
 
 Pas d'event dédié pour le début et la fin de vague, ni pour la victoire et la défaite : `PhaseChanged` les couvre (entrée et sortie de `WaveDefense`, phases `Victory` et `Defeat`).
@@ -76,7 +76,7 @@ Pas d'event dédié pour le début et la fin de vague, ni pour la victoire et la
 ### À valider avec l'équipe
 
 - Tristan : un ennemi qui atteint la tour disparaît sans être tué. Il ne compte pas pour le score, mais le gestionnaire de vagues doit le décompter pour savoir quand la vague est vide (second signal ou gestion interne).
-- Jonah : `BuildingPlaced` n'a pas besoin de transmettre la carte, la liste des défenses sait déjà quelle carte a lancé la pose.
+- Noms des events de pose : on garde ceux de `IBuildingPlacer`, `DefenseBuilt` et `BuildCancelled` (SCRUM-18). `DefenseBuilt` ne transmet pas la carte : la liste des défenses sait déjà quelle carte a lancé la pose.
 
 ## 5. Points de vie (SCRUM-171)
 
@@ -157,6 +157,13 @@ Le code est dans `Scripts/Grid`, et l'interface dans `Scripts/Core/Placement`. L
 - **Exemple et test** : `GridOccupantTester`, défense factice réglable (empreinte, bloque ou non le chemin). En mode Play, clic droit sur le composant : « Poser ici » (centre l'empreinte sur la case sous l'objet), « Retirer », « Tester la case sous moi ».
 - **Défenses (SCRUM-15)** : composant `Defense` (`Scripts/Grid`), sur la racine de chaque prefab de défense. Il implémente `IGridOccupant` : empreinte (`Footprint`, au moins 1 × 1) et `IsBlockingPath`, réglés dans l'inspector. Il ne se pose pas tout seul : c'est le mode construction qui appelle `TryOccupy` (SCRUM-18). Gizmo : contour de l'empreinte quand l'objet est sélectionné (rouge s'il bloque, vert sinon).
 - **Prefabs provisoires** (`Prefabs/Defenses`) : `Defense_Cannon` (3 × 3, ne bloque pas) et `Defense_Wall` (1 × 1, bloque ; layer `Wall` et Box Collider sur la racine pour être ciblé par les ennemis). Visuel provisoire en sprite, à remplacer (SCRUM-95). Les PV du mur viendront avec SCRUM-168, le tir du canon avec SCRUM-131.
+- **Mode construction (SCRUM-18, SCRUM-132)** : `BuildingPlacer`, sur le même objet que la grille, implémente `IBuildingPlacer`. Réglages : la grille, le `GridPointer`, les actions `BuildConfirm` et `BuildCancel`, les couleurs de l'aperçu.
+  - `StartBuilding(prefab)` : refusé hors de la phase `PlacementDefense` ou si le prefab n'a pas de composant `IGridOccupant`. Crée un aperçu (copie du prefab, colliders et scripts désactivés) qui suit la souris de case en case, centré sur la case visée, vert si `CanPlace` le permet, rouge sinon. Appelé pendant une pose, il remplace l'aperçu sans déclencher `BuildCancelled`.
+  - Clic gauche (`BuildConfirm`) : si la pose est possible, crée la défense au centre de l'empreinte, l'enregistre dans la grille (`TryOccupy`), arrête la pose puis déclenche `DefenseBuilt`. Ignoré pendant la pause, au-dessus d'un élément d'interface, et sur l'image même où la pose a commencé (le clic sur une carte ne pose pas la défense).
+  - Clic droit (`BuildCancel`), `CancelBuilding()` ou changement de phase : arrête la pose, puis déclenche `BuildCancelled`.
+  - Une pose = une défense. Pour poser plusieurs bâtiments (une carte de murs), la liste des défenses rappelle `StartBuilding` après chaque `DefenseBuilt`.
+  - **Côté liste des défenses (SCRUM-125)** : au clic sur une carte, appeler `StartBuilding(carte.BuildingPrefab)` ; sur `DefenseBuilt`, `DefenseInventory.Remove(carte)` ; sur `BuildCancelled`, sortir de la sélection.
+- **Exemple et test du mode construction** : `BuildingPlacerTester`. En mode Play, clic droit sur le composant : « Passer en phase de pose », « Construire la défense 1 / 2 », « Lancer la vague (annule la pose) ». Il écrit `DefenseBuilt` et `BuildCancelled` dans la console. La scène a besoin d'un `GameManager`.
 
 **`IGridOccupant`** : en plus de `IsBlockingPath`, l'interface fournit son **empreinte** (`Footprint`, largeur × profondeur en cases) (SCRUM-14). Tout prefab de défense (`BuildingCardData`) doit fournir les deux.
 
