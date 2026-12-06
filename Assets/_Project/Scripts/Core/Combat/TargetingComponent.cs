@@ -17,6 +17,12 @@ namespace _Project.Scripts.Core.Combat
         [SerializeField, Min(0.1f)] private float _targetRange = 5f;
 
         public float TargetRange => _targetRange;
+        
+        public void SetRange(float range)
+        {
+            if (range < 0.1f) return;
+            _targetRange = range;
+        }
 
         public IDamageable FindClosestTarget()
         {

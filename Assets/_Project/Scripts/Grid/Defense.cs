@@ -1,3 +1,5 @@
+using _Project.Scripts.Core.Combat;
+using _Project.Scripts.Core.Health;
 using _Project.Scripts.Core.Placement;
 using UnityEngine;
 
@@ -5,25 +7,49 @@ namespace _Project.Scripts.Grid
 {
     public class Defense : MonoBehaviour, IGridOccupant
     {
-        [Header("Grille")]
-        [Tooltip("Place occupée au sol, en cases (largeur sur X, profondeur sur Z). Tours 3 × 3, pièges 2 × 2, mur 1 × 1")]
-        [SerializeField] private Vector2Int _footprint = new Vector2Int(1, 1);
+        [Header("Données")]
+        [Tooltip("Type de bâtiment : empreinte, blocage, PV et tir (ScriptableObjects/Buildings)")]
+        [SerializeField] private BuildingData _data;
 
-        [Tooltip("Coché : les ennemis ne peuvent pas traverser (mur). Décoché : ils passent (tours, pièges)")]
-        [SerializeField] private bool _isBlockingPath;
+        public BuildingData Data => _data;
+        public Vector2Int Footprint => _data != null ? _data.Footprint : Vector2Int.one;
+        public bool IsBlockingPath => _data != null && _data.IsBlockingPath;
 
-        public Vector2Int Footprint => _footprint;
-        public bool IsBlockingPath => _isBlockingPath;
-
-        private void OnValidate()
+        private void Awake()
         {
-            _footprint = Vector2Int.Max(_footprint, Vector2Int.one);
+            if (_data == null)
+            {
+                Debug.LogError($"{name} : Defense n'a pas de BuildingData", this);
+                return;
+            }
+
+            ApplyData();
+        }
+
+        private void ApplyData()
+        {
+            if (_data.HasHealth && TryGetComponent(out HealthComponent health))
+            {
+                health.SetMaxHealth(_data.MaxHealth);
+            }
+
+            if (TryGetComponent(out AttackComponent attack))
+            {
+                attack.SetDamage(_data.Damage);
+                attack.SetCooldown(_data.Cooldown);
+            }
+
+            if (_data.Range > 0f && TryGetComponent(out TargetingComponent targeting))
+            {
+                targeting.SetRange(_data.Range);
+            }
         }
 
         private void OnDrawGizmosSelected()
         {
-            Gizmos.color = _isBlockingPath ? Color.red : Color.green;
-            Gizmos.DrawWireCube(transform.position + new Vector3(0f, 0.05f, 0f), new Vector3(_footprint.x, 0f, _footprint.y));
+            Vector2Int footprint = Footprint;
+            Gizmos.color = IsBlockingPath ? Color.red : Color.green;
+            Gizmos.DrawWireCube(transform.position + new Vector3(0f, 0.05f, 0f), new Vector3(footprint.x, 0f, footprint.y));
         }
     }
 }

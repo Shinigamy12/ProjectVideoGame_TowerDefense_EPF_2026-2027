@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b098da9191d4cd3b41e285a35e78a26, type: 3}
+  m_Name: Building_Connon
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Grid.BuildingData
+  _footprint: {x: 3, y: 3}
+  _isBlockingPath: 0
+  _maxHealth: 0
+  _damage: 20
+  _cooldown: 1.5
+  _range: 0
