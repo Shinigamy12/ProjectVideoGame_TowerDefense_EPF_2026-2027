@@ -103,6 +103,7 @@ GameObject:
   - component: {fileID: 824235589980762995}
   - component: {fileID: 2237690188076911702}
   - component: {fileID: 4640326045722611367}
+  - component: {fileID: 2252264775525044138}
   m_Layer: 7
   m_Name: Defense_Wall
   m_TagString: Untagged
@@ -160,3 +161,16 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0.5, z: 0}
+--- !u!114 &2252264775525044138
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8854834658620907585}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf757ef27cd47134a8133437c456bb91, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Core.Health.HealthComponent
+  _maxHealth: 10

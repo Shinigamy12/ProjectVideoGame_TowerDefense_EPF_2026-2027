@@ -11,6 +11,8 @@ namespace _Project.Scripts.Grid
         [Tooltip("Type de bâtiment : empreinte, blocage, PV et tir (ScriptableObjects/Buildings)")]
         [SerializeField] private BuildingData _data;
 
+        private HealthComponent _health;
+
         public BuildingData Data => _data;
         public Vector2Int Footprint => _data != null ? _data.Footprint : Vector2Int.one;
         public bool IsBlockingPath => _data != null && _data.IsBlockingPath;
@@ -22,8 +24,8 @@ namespace _Project.Scripts.Grid
                 Debug.LogError($"{name} : Defense n'a pas de BuildingData", this);
                 return;
             }
-
             ApplyData();
+            TryGetComponent(out _health);
         }
 
         private void ApplyData()
@@ -43,6 +45,27 @@ namespace _Project.Scripts.Grid
             {
                 targeting.SetRange(_data.Range);
             }
+        }
+        
+        private void OnEnable()
+        {
+            if (_health != null)
+            {
+                _health.Died += OnDied;
+            }
+        }
+
+        private void OnDisable()
+        {
+            if (_health != null)
+            {
+                _health.Died -= OnDied;
+            }
+        }
+
+        private void OnDied(HealthComponent health)
+        {
+            Destroy(gameObject);
         }
 
         private void OnDrawGizmosSelected()
