@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0b098da9191d4cd3b41e285a35e78a26, type: 3}
-  m_Name: Building_Connon
+  m_Name: Building_Cannon
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Grid.BuildingData
   _footprint: {x: 3, y: 3}
   _isBlockingPath: 0

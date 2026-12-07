@@ -1,8 +1,7 @@
 using System;
-using _Project.Scripts.Core.Placement;
 using UnityEngine;
 
-namespace _Projet.Scripts.Core.Placement
+namespace _Project.Scripts.Core.Placement
 {
     public interface IPlacementGrid
     { 
