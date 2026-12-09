@@ -648,6 +648,7 @@ MonoBehaviour:
   _pointer: {fileID: 1856014504}
   _confirmAction: {fileID: -3319043498572922859, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   _cancelAction: {fileID: -5624360003528177222, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  _centralTower: {fileID: 7546589946177959708}
   _validColor: {r: 0.4, g: 1, b: 0.4, a: 0.6}
   _invalidColor: {r: 1, g: 0.3, b: 0.3, a: 0.6}
 --- !u!1001 &4549871177639713540
@@ -768,6 +769,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5237acd8e99662e48af31b41c2c5cdb4, type: 3}
+--- !u!4 &7546589946177959708 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7054693887766298110, guid: 5237acd8e99662e48af31b41c2c5cdb4, type: 3}
+  m_PrefabInstance: {fileID: 7546589946177959707}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

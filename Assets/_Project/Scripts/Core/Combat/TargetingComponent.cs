@@ -26,26 +26,31 @@ namespace _Project.Scripts.Core.Combat
 
         public IDamageable FindClosestTarget()
         {
+            return FindTargetClosestTo(transform.position);
+        }
+
+        public IDamageable FindTargetClosestTo(Vector3 point)
+        {
             var colliders = Physics.OverlapSphere(transform.position, _targetRange, _targetLayers);
-            IDamageable closestTarget = null;
-            var closestSqrDistance = float.MaxValue;
+            IDamageable bestTarget = null;
+            var bestSqrDistance = float.MaxValue;
 
             foreach (var hit in colliders)
             {
                 var target = hit.GetComponentInParent<IDamageable>();
                 if (target is { IsAlive: true })
                 {
-                    var offset = target.transform.position - transform.position;
+                    var offset = target.transform.position - point;
                     offset.y = 0f;
                     var sqrDistance = offset.sqrMagnitude;
-                    if (sqrDistance < closestSqrDistance)
+                    if (sqrDistance < bestSqrDistance)
                     {
-                        closestSqrDistance = sqrDistance;
-                        closestTarget = target;
+                        bestSqrDistance = sqrDistance;
+                        bestTarget = target;
                     }
                 }
             }
-            return closestTarget;
+            return bestTarget;
         }
         
         // Sert à afficher la portée uniquement dans l'éditeur
