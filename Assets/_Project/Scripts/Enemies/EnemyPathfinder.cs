@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using _Project.Scripts.Core.Placement;
 using _Project.Scripts.Grid;
 using UnityEngine;
 
@@ -8,6 +9,7 @@ namespace _Project.Scripts.Enemies
     // Carte des distances vers la tour (SCRUM-40) : un seul calcul pour tous les ennemis, recalculé quand un mur
     // est posé ou détruit. Chaque ennemi lit son chemin depuis sa position, où qu'il soit sur la grille.
     // Destination : les cases qui bordent la base de la tour, pour que les ennemis s'arrêtent à son pied (SCRUM-42).
+    // Seconde carte vers les murs : quand aucun chemin ne mène à la tour, les ennemis rejoignent le mur le plus proche (SCRUM-169).
     public class EnemyPathfinder : MonoBehaviour
     {
         private const float DiagonalCost = 1.41421356f;
@@ -28,6 +30,8 @@ namespace _Project.Scripts.Enemies
         // Distance de chaque case à la tour, en cases. Infini : aucun chemin ne mène à la tour depuis cette case
         private float[,] _distances;
         private bool[,] _isGoal;
+        private float[,] _wallDistances;
+        private bool[,] _isWallGoal;
 
         public Transform Tower => _tower;
 
@@ -62,21 +66,25 @@ namespace _Project.Scripts.Enemies
 
         public bool HasPath(Vector3 position)
         {
-            return IsReachable(_grid != null ? _grid.WorldToCell(position) : default);
+            return _grid != null && IsReachable(_distances, _grid.WorldToCell(position));
         }
 
         // Centre de la prochaine case vers la tour. Sur une case d'arrivée (au pied de la tour), renvoie son centre
         public bool TryGetNextWaypoint(Vector3 position, out Vector3 waypoint)
         {
-            waypoint = default;
-            if (_grid == null) return false;
+            return TryGetNextWaypoint(_distances, _isGoal, position, out waypoint);
+        }
 
-            Vector2Int cell = _grid.WorldToCell(position);
-            if (!IsReachable(cell)) return false;
+        // Vrai si un mur peut être atteint à pied depuis cette position (SCRUM-169)
+        public bool HasPathToWall(Vector3 position)
+        {
+            return _grid != null && IsReachable(_wallDistances, _grid.WorldToCell(position));
+        }
 
-            Vector2Int next = _isGoal[cell.x, cell.y] ? cell : GetNextCell(cell);
-            waypoint = _grid.CellToWorld(next);
-            return true;
+        // Centre de la prochaine case vers le mur le plus proche. Sur une case collée à un mur, renvoie son centre
+        public bool TryGetNextWaypointToWall(Vector3 position, out Vector3 waypoint)
+        {
+            return TryGetNextWaypoint(_wallDistances, _isWallGoal, position, out waypoint);
         }
 
         // Remplit path avec les centres des cases jusqu'à la tour, case de départ comprise. Vide si aucun chemin
@@ -86,33 +94,46 @@ namespace _Project.Scripts.Enemies
             if (_grid == null) return false;
 
             Vector2Int cell = _grid.WorldToCell(position);
-            if (!IsReachable(cell)) return false;
+            if (!IsReachable(_distances, cell)) return false;
 
             path.Add(_grid.CellToWorld(cell));
             int maxSteps = _grid.Width * _grid.Height;
             while (!_isGoal[cell.x, cell.y] && path.Count <= maxSteps)
             {
-                cell = GetNextCell(cell);
+                cell = GetNextCell(_distances, cell);
                 path.Add(_grid.CellToWorld(cell));
             }
             return true;
         }
 
-        private bool IsReachable(Vector2Int cell)
+        private bool TryGetNextWaypoint(float[,] distances, bool[,] isGoal, Vector3 position, out Vector3 waypoint)
         {
-            return _distances != null && _grid.IsInside(cell) && !float.IsPositiveInfinity(_distances[cell.x, cell.y]);
+            waypoint = default;
+            if (_grid == null) return false;
+
+            Vector2Int cell = _grid.WorldToCell(position);
+            if (!IsReachable(distances, cell)) return false;
+
+            Vector2Int next = isGoal[cell.x, cell.y] ? cell : GetNextCell(distances, cell);
+            waypoint = _grid.CellToWorld(next);
+            return true;
         }
 
-        private Vector2Int GetNextCell(Vector2Int cell)
+        private bool IsReachable(float[,] distances, Vector2Int cell)
+        {
+            return distances != null && _grid.IsInside(cell) && !float.IsPositiveInfinity(distances[cell.x, cell.y]);
+        }
+
+        private Vector2Int GetNextCell(float[,] distances, Vector2Int cell)
         {
             Vector2Int best = cell;
-            float bestDistance = _distances[cell.x, cell.y];
+            float bestDistance = distances[cell.x, cell.y];
             foreach (Vector2Int direction in Directions)
             {
                 Vector2Int neighbour = cell + direction;
                 if (!CanMove(cell, direction)) continue;
 
-                float distance = _distances[neighbour.x, neighbour.y] + GetCost(direction);
+                float distance = distances[neighbour.x, neighbour.y] + GetCost(direction);
                 if (distance < bestDistance - 0.001f || (best == cell && distance <= bestDistance + 0.001f))
                 {
                     best = neighbour;
@@ -122,7 +143,6 @@ namespace _Project.Scripts.Enemies
             return best;
         }
 
-        // Dijkstra lancé depuis les cases au pied de la tour sur toute la grille, en 8 directions
         private void RecalculatePaths()
         {
             if (_grid == null || _tower == null)
@@ -131,33 +151,36 @@ namespace _Project.Scripts.Enemies
                 return;
             }
 
+            _isGoal = FindGoalCells();
+            _distances = ComputeDistances(_isGoal);
+            _isWallGoal = FindWallGoalCells();
+            _wallDistances = ComputeDistances(_isWallGoal);
+            PathsUpdated?.Invoke();
+        }
+
+        // Dijkstra lancé depuis toutes les cases de destination sur toute la grille, en 8 directions
+        private float[,] ComputeDistances(bool[,] isGoal)
+        {
             int width = _grid.Width;
             int height = _grid.Height;
-            _distances = new float[width, height];
-            for (int x = 0; x < width; x++)
-            {
-                for (int z = 0; z < height; z++)
-                {
-                    _distances[x, z] = float.PositiveInfinity;
-                }
-            }
-
+            var distances = new float[width, height];
             var queue = new CellQueue();
-            _isGoal = FindGoalCells();
             for (int x = 0; x < width; x++)
             {
                 for (int z = 0; z < height; z++)
                 {
-                    if (!_isGoal[x, z]) continue;
-                    _distances[x, z] = 0f;
-                    queue.Push(new Vector2Int(x, z), 0f);
+                    distances[x, z] = isGoal[x, z] ? 0f : float.PositiveInfinity;
+                    if (isGoal[x, z])
+                    {
+                        queue.Push(new Vector2Int(x, z), 0f);
+                    }
                 }
             }
 
             while (queue.TryPop(out Vector2Int cell, out float distance))
             {
                 // Entrée périmée : la case a été atteinte plus court entre-temps
-                if (distance > _distances[cell.x, cell.y]) continue;
+                if (distance > distances[cell.x, cell.y]) continue;
 
                 foreach (Vector2Int direction in Directions)
                 {
@@ -165,15 +188,41 @@ namespace _Project.Scripts.Enemies
 
                     Vector2Int neighbour = cell + direction;
                     float newDistance = distance + GetCost(direction);
-                    if (newDistance < _distances[neighbour.x, neighbour.y])
+                    if (newDistance < distances[neighbour.x, neighbour.y])
                     {
-                        _distances[neighbour.x, neighbour.y] = newDistance;
+                        distances[neighbour.x, neighbour.y] = newDistance;
                         queue.Push(neighbour, newDistance);
                     }
                 }
             }
+            return distances;
+        }
 
-            PathsUpdated?.Invoke();
+        // Cases collées à un mur : franchissables, et voisines (8 directions) d'une case dont l'occupant bloque le chemin
+        private bool[,] FindWallGoalCells()
+        {
+            int width = _grid.Width;
+            int height = _grid.Height;
+            var isGoal = new bool[width, height];
+            for (int x = 0; x < width; x++)
+            {
+                for (int z = 0; z < height; z++)
+                {
+                    var cell = new Vector2Int(x, z);
+                    if (!_grid.IsWalkable(cell)) continue;
+
+                    foreach (Vector2Int direction in Directions)
+                    {
+                        IGridOccupant occupant = _grid.GetOccupant(cell + direction);
+                        if (occupant != null && occupant.IsBlockingPath)
+                        {
+                            isGoal[x, z] = true;
+                            break;
+                        }
+                    }
+                }
+            }
+            return isGoal;
         }
 
         // Cases d'arrivée : franchissables, hors de la base de la tour, et voisines (8 directions) d'une case de la base.
