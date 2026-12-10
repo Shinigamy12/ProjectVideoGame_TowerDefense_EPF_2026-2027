@@ -22,6 +22,9 @@ namespace _Project.Scripts.Grid
         [Tooltip("Action BuildCancel de GameInputActions : annuler la pose")]
         [SerializeField] private InputActionReference _cancelAction;
 
+        [Tooltip("Tour centrale, transmise aux défenses posées (les tours visent l'ennemi le plus proche d'elle)")]
+        [SerializeField] private Transform _centralTower;
+        
         [Header("Aperçu")]
         [Tooltip("Couleur de l'aperçu quand la pose est possible")]
         [SerializeField] private Color _validColor = new Color(0.4f, 1f, 0.4f, 0.6f);
@@ -161,6 +164,11 @@ namespace _Project.Scripts.Grid
             Vector3 position = _grid.GetFootprintCenter(_currentAnchor, _footprint);
             GameObject defense = Instantiate(_defensePrefab, position, Quaternion.identity);
 
+            if (defense.TryGetComponent(out Defense placedDefense))
+            {
+                placedDefense.SetCentralTower(_centralTower);
+            }
+            
             if (!_grid.TryOccupy(_currentAnchor, defense.GetComponent<IGridOccupant>()))
             {
                 Destroy(defense);

@@ -13,10 +13,19 @@ namespace _Project.Scripts.Grid
 
         private HealthComponent _health;
 
+        private Transform _centralTower;
+
+        public Transform CentralTower => _centralTower;
+
         public BuildingData Data => _data;
         public Vector2Int Footprint => _data != null ? _data.Footprint : Vector2Int.one;
         public bool IsBlockingPath => _data != null && _data.IsBlockingPath;
 
+        public void SetCentralTower(Transform centralTower)
+        {
+            _centralTower = centralTower;
+        }
+        
         private void Awake()
         {
             if (_data == null)
