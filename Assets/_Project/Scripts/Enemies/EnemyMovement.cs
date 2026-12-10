@@ -2,16 +2,16 @@
 
 namespace _Project.Scripts.Enemies
 {
-    // Déplacement d'un ennemi vers la tour, case par case le long du chemin calculé (SCRUM-41),
-    // à la vitesse de son type d'ennemi (SCRUM-43). Sur la racine du prefab de l'ennemi.
+    // Déplacement d'un ennemi vers la tour, case par case le long du chemin calculé (SCRUM-41).
+    // Sur la racine du prefab de l'ennemi : la vitesse est donnée par Enemy, depuis son type d'ennemi (SCRUM-43).
     public class EnemyMovement : MonoBehaviour
     {
         // Distance (en cases) en dessous de laquelle la case visée est considérée comme atteinte
         private const float ArrivalThreshold = 0.05f;
 
-        [Header("Données")]
-        [Tooltip("Type d'ennemi : la vitesse est lue dans MoveSpeed (ScriptableObjects/Enemies)")]
-        [SerializeField] private EnemyData _data;
+        [Header("Déplacement")]
+        [Tooltip("Vitesse, en cases par seconde. Remplacée au démarrage par celle du type d'ennemi (composant Enemy)")]
+        [SerializeField, Min(0.1f)] private float _moveSpeed = 1f;
 
         [Header("Références")]
         [Tooltip("Calcul du chemin. Donné par celui qui crée l'ennemi (Initialize) : à remplir à la main seulement pour un ennemi posé dans une scène de test")]
@@ -30,7 +30,7 @@ namespace _Project.Scripts.Enemies
         private bool _isMoving;
         private Vector3 _moveDirection;
 
-        public EnemyData Data => _data;
+        public float MoveSpeed => _moveSpeed;
         public bool IsBlocked => _isBlocked;
         public bool HasReachedTower => _hasReachedTower;
         public bool IsMoving => _isMoving;
@@ -55,11 +55,10 @@ namespace _Project.Scripts.Enemies
             RequestNextWaypoint();
         }
 
-        // Change le type d'ennemi (vitesse). À appeler avant que l'ennemi commence à marcher
-        public void SetData(EnemyData data)
+        public void SetMoveSpeed(float moveSpeed)
         {
-            if (data == null) return;
-            _data = data;
+            if (moveSpeed < 0.1f) return;
+            _moveSpeed = moveSpeed;
         }
 
         private void OnEnable()
@@ -80,11 +79,6 @@ namespace _Project.Scripts.Enemies
 
         private void Start()
         {
-            if (_data == null)
-            {
-                Debug.LogError($"{name} : EnemyMovement n'a pas d'EnemyData", this);
-            }
-
             if (_pathfinder == null)
             {
                 Debug.LogError($"{name} : EnemyMovement n'a pas d'EnemyPathfinder (Initialize non appelé)", this);
@@ -100,7 +94,7 @@ namespace _Project.Scripts.Enemies
         private void Update()
         {
             _isMoving = false;
-            if (_data == null || !_hasTarget) return;
+            if (!_hasTarget) return;
 
             Vector3 position = transform.position;
             Vector3 target = new Vector3(_target.x, position.y, _target.z);
@@ -111,7 +105,7 @@ namespace _Project.Scripts.Enemies
             }
 
             // Time.deltaTime : l'ennemi est figé pendant la pause et le choix des cartes (Time.timeScale à 0)
-            Vector3 newPosition = Vector3.MoveTowards(position, target, _data.MoveSpeed * Time.deltaTime);
+            Vector3 newPosition = Vector3.MoveTowards(position, target, _moveSpeed * Time.deltaTime);
             _isMoving = newPosition != position;
             transform.position = newPosition;
             UpdateSpriteFacing();
@@ -147,7 +141,7 @@ namespace _Project.Scripts.Enemies
 
             _isBlocked = false;
 
-            // Seule la case de la tour renvoie son propre centre : l'ennemi y est arrivé (suite : SCRUM-42)
+            // Seule une case d'arrivée, au pied de la tour, renvoie son propre centre : l'ennemi y est arrivé (attaque : EnemyAttack)
             Vector3 offset = waypoint - transform.position;
             offset.y = 0f;
             if (offset.sqrMagnitude <= ArrivalThreshold * ArrivalThreshold)

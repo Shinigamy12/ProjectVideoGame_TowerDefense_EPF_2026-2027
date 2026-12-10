@@ -104,6 +104,9 @@ GameObject:
   - component: {fileID: 448291416426765566}
   - component: {fileID: 9107928462543585620}
   - component: {fileID: 782072947615057978}
+  - component: {fileID: 4587369013466332587}
+  - component: {fileID: 4933383961274369190}
+  - component: {fileID: 7735543027681371523}
   m_Layer: 6
   m_Name: Enemy_Placeholder
   m_TagString: Untagged
@@ -173,7 +176,46 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6aa7c2fdadbeafa4a8e30266db056d52, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Enemies.EnemyMovement
-  _data: {fileID: 11400000, guid: 9db5561c9f521814e97e9dc19d7501fa, type: 2}
+  _moveSpeed: 1
   _pathfinder: {fileID: 0}
   _sprite: {fileID: 8238900274255504209}
   _isSpriteFacingLeft: 0
+--- !u!114 &4587369013466332587
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6870893328017222200}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bb236b065a3cd94399820c636df6b19, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Enemies.Enemy
+  _data: {fileID: 11400000, guid: 9db5561c9f521814e97e9dc19d7501fa, type: 2}
+--- !u!114 &4933383961274369190
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6870893328017222200}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b31b0c16f4b5244e800cc972731fa25, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Core.Combat.AttackComponent
+  _damage: 1
+  _cooldown: 1
+--- !u!114 &7735543027681371523
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6870893328017222200}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0e04371f6ebec240a72e64bea5fe657, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Enemies.EnemyAttack

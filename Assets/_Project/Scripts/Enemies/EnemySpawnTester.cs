@@ -3,13 +3,13 @@ using UnityEngine;
 
 namespace _Project.Scripts.Enemies
 {
-    // Test du déplacement (SCRUM-41) et des vitesses par type (SCRUM-43) : en mode Play, clic droit sur le composant.
+    // Test des ennemis (déplacement SCRUM-41, vitesses SCRUM-43, attaque de la tour SCRUM-42) : en mode Play, clic droit sur le composant.
     // Les ennemis apparaissent sur un point d'apparition au hasard (bordure cachée du plateau) et marchent vers la tour.
     public class EnemySpawnTester : MonoBehaviour
     {
         [Header("Références")]
-        [Tooltip("Prefab d'ennemi, avec EnemyMovement sur sa racine (Prefabs/Enemies)")]
-        [SerializeField] private EnemyMovement _enemyPrefab;
+        [Tooltip("Prefab d'ennemi, avec Enemy sur sa racine (Prefabs/Enemies)")]
+        [SerializeField] private Enemy _enemyPrefab;
 
         [Tooltip("Calcul du chemin, donné à chaque ennemi créé")]
         [SerializeField] private EnemyPathfinder _pathfinder;
@@ -24,7 +24,7 @@ namespace _Project.Scripts.Enemies
         [Tooltip("Position dans la liste du type utilisé par « Faire apparaître le type choisi »")]
         [SerializeField, Min(0)] private int _selectedIndex;
 
-        private readonly List<EnemyMovement> _spawned = new();
+        private readonly List<Enemy> _spawned = new();
 
         [ContextMenu("Faire apparaître le type choisi")]
         private void SpawnSelected()
@@ -51,10 +51,24 @@ namespace _Project.Scripts.Enemies
             }
         }
 
+        // Inflige des dégâts mortels : l'ennemi meurt et disparaît par son Died (SCRUM-128)
+        [ContextMenu("Tuer les ennemis de test")]
+        private void KillSpawned()
+        {
+            foreach (Enemy enemy in _spawned)
+            {
+                if (enemy != null && enemy.Health != null)
+                {
+                    enemy.Health.TakeDamage(enemy.Health.CurrentHealth);
+                }
+            }
+            _spawned.RemoveAll(enemy => enemy == null);
+        }
+
         [ContextMenu("Supprimer les ennemis de test")]
         private void DestroySpawned()
         {
-            foreach (EnemyMovement enemy in _spawned)
+            foreach (Enemy enemy in _spawned)
             {
                 if (enemy != null)
                 {
@@ -89,13 +103,13 @@ namespace _Project.Scripts.Enemies
                 return;
             }
 
-            EnemyMovement enemy = Instantiate(_enemyPrefab, position, Quaternion.identity);
+            Enemy enemy = Instantiate(_enemyPrefab, position, Quaternion.identity);
             enemy.name = $"{_enemyPrefab.name} ({data.DisplayName})";
             enemy.SetData(data);
             enemy.Initialize(_pathfinder);
             _spawned.Add(enemy);
 
-            string state = enemy.IsBlocked ? "aucun chemin vers la tour" : $"{data.MoveSpeed} cases/s";
+            string state = enemy.Movement != null && enemy.Movement.IsBlocked ? "aucun chemin vers la tour" : $"{data.MoveSpeed} cases/s";
             Debug.Log($"{enemy.name} apparaît en {position} : {state}", enemy);
         }
 

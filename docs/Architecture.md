@@ -55,7 +55,7 @@ Technique : events C# (`event Action<T>`). Les UnityEvent sont réservés aux bo
 | `RoundStarted` | GameManager | HUD (numéro de manche), vagues (choisir la vague de la manche) | Le numéro de manche (`int`) | Global |
 | `PauseChanged` | GameManager | Menu pause, sons, tout ce qui doit se figer | `bool` (en pause ou non) | Global |
 | `DamageTaken` | `HealthComponent` (SCRUM-171) | Tour → HUD (barre de PV), feedbacks de dégâts | Dégâts reçus + PV restants (`float`, `float`) | Instance |
-| `Died` | `HealthComponent` (SCRUM-171) | Tour → script de la tour, qui appelle `TriggerDefeat()`. Ennemi → gestionnaire de vagues. Mur → `Defense` (se détruit) et grille (libérer ses cases, SCRUM-168) | Le `HealthComponent` qui est mort | Instance |
+| `Died` | `HealthComponent` (SCRUM-171) | Tour → script de la tour, qui appelle `TriggerDefeat()`. Ennemi → `Enemy` (se détruit, SCRUM-128) et gestionnaire de vagues. Mur → `Defense` (se détruit) et grille (libérer ses cases, SCRUM-168) | Le `HealthComponent` qui est mort | Instance |
 | `EnemyKilled` | Gestionnaire de vagues (relais des `Died`) | Score, HUD | L'ennemi tué (ou son type, si le score en dépend) | Global |
 | `CardsDrawn` | `CardDrawer` (SCRUM-28) | Interface de choix (SCRUM-29, afficher les cartes proposées), testeur du tirage | Les cartes tirées (`IReadOnlyList<CardData>`) | Global |
 | `CardPicked` | `CardChoiceScreen` (SCRUM-29) | Son, feedbacks (l'effet est déjà appliqué par `CardChoiceScreen` avant l'event, SCRUM-124) | La `CardData` choisie | Global |
@@ -76,7 +76,7 @@ Pas d'event dédié pour le début et la fin de vague, ni pour la victoire et la
 
 ### À valider avec l'équipe
 
-- Tristan : un ennemi qui atteint la tour disparaît sans être tué. Il ne compte pas pour le score, mais le gestionnaire de vagues doit le décompter pour savoir quand la vague est vide (second signal ou gestion interne).
+- Décidé (SCRUM-42) : un ennemi qui atteint la tour ne disparaît pas. Il l'attaque tant qu'il est en vie et ne disparaît que s'il est tué : un seul signal suffit donc au gestionnaire de vagues pour savoir quand la vague est vide, le `Died` de chaque ennemi.
 - Noms des events de pose : on garde ceux de `IBuildingPlacer`, `DefenseBuilt` et `BuildCancelled` (SCRUM-18). `DefenseBuilt` ne transmet pas la carte : la liste des défenses sait déjà quelle carte a lancé la pose.
 
 ## 5. Points de vie (SCRUM-171)
@@ -281,30 +281,50 @@ Les valeurs sont des valeurs de départ, réglées dans les données des ennemis
 
 ### Chemin vers la tour (SCRUM-40)
 
-`EnemyPathfinder` (code dans `Scripts/Enemies`), objet unique de la scène, sans Singleton. Réglages : la grille (`GridComponent`) et le `Transform` de la tour centrale. Les ennemis qui en ont besoin reçoivent une référence de leur créateur (gestionnaire de vagues).
+`EnemyPathfinder` (code dans `Scripts/Enemies`), objet unique de la scène, sans Singleton. Réglages : la grille (`GridComponent`) et le `Transform` de la tour centrale (lisible avec `Tower`). Les ennemis qui en ont besoin reçoivent une référence de leur créateur (gestionnaire de vagues).
 
-- **Carte des distances** : au lieu d'un calcul par ennemi, un seul calcul part de la case de la tour et donne à chaque case de la grille sa distance à la tour (algorithme de Dijkstra, 92 × 60 cases). Tout ennemi, où qu'il soit (bordure d'apparition, squelette invoqué en pleine map), lit son chemin sans nouveau calcul.
+- **Destination** : les cases qui bordent la base de la tour (franchissables, hors de la base, voisines d'une case de la base, diagonales comprises). La base est l'emprise au sol du Collider de la tour (4 × 4 cases). Les ennemis s'arrêtent ainsi au pied de la tour, répartis selon le côté d'où ils arrivent (SCRUM-42). Sans Collider, la destination est la case de la tour.
+- **Carte des distances** : au lieu d'un calcul par ennemi, un seul calcul part des cases de destination et donne à chaque case de la grille sa distance à la tour (algorithme de Dijkstra, 92 × 60 cases). Tout ennemi, où qu'il soit (bordure d'apparition, squelette invoqué en pleine map), lit son chemin sans nouveau calcul.
 - **Obstacles** : une case est un obstacle si `IsWalkable` est faux (zone infranchissable, ou défense dont `IsBlockingPath` est vrai : seul le mur). Canons et pièges ne bloquent pas.
 - **8 directions** : diagonales autorisées (coût 1,41, contre 1 en ligne droite), mais jamais entre deux cases bloquées qui se touchent par un coin : un ennemi ne passe pas entre deux murs posés en diagonale. Plusieurs chemins peuvent avoir la même longueur ; le calcul en choisit un.
 - **Recalcul** : au `Start`, puis à chaque `OccupancyChanged` de la grille (mur posé ou détruit). Après chaque calcul, l'event global `PathsUpdated` part.
 - **`HasPath(position)`** : faux si aucun chemin ne mène à la tour depuis cette position. C'est le signal de SCRUM-169 (les ennemis attaquent alors le mur le plus proche).
-- **`TryGetNextWaypoint(position, out waypoint)`** : centre de la case suivante vers la tour (sur la case de la tour : son centre). À appeler à chaque étape du déplacement (SCRUM-41). Faux s'il n'y a pas de chemin.
+- **`TryGetNextWaypoint(position, out waypoint)`** : centre de la case suivante vers la tour (sur une case de destination : son propre centre). À appeler à chaque étape du déplacement (SCRUM-41). Faux s'il n'y a pas de chemin.
 - **`TryGetPath(position, liste)`** : remplit la liste avec les centres des cases jusqu'à la tour, case de départ comprise (debug et tests). Liste vide et faux s'il n'y a pas de chemin.
 - **Exemple et test** : `EnemyPathfinderTester`, sur un objet posé sur le plateau. En mode Play, clic droit « Calculer le chemin depuis ma position » écrit la longueur du chemin et le prochain point dans la console. Le chemin est dessiné dans la vue Scene (vert, ou croix rouge s'il n'y en a pas) et se met à jour à chaque `PathsUpdated` : poser des murs avec le mode construction pour le voir les contourner.
 
 ### Déplacement (SCRUM-41, SCRUM-43)
 
-`EnemyMovement` (code dans `Scripts/Enemies`), sur la racine du prefab de chaque ennemi. Réglages : le type d'ennemi (`Data`, un `EnemyData`), le `Sprite Renderer` de l'enfant `Visual`, et la case « Is Sprite Facing Left » si le sprite est dessiné tourné vers la gauche.
+`EnemyMovement` (code dans `Scripts/Enemies`), sur la racine du prefab de chaque ennemi. Réglages : la vitesse (remplacée au démarrage par celle du type, appliquée par `Enemy` avec `SetMoveSpeed`), le `Sprite Renderer` de l'enfant `Visual`, et la case « Is Sprite Facing Left » si le sprite est dessiné tourné vers la gauche.
 
-- **Initialisation** : celui qui crée l'ennemi (gestionnaire de vagues) appelle `SetData(type)` si besoin, puis `Initialize(pathfinder)` juste après l'`Instantiate`. Le champ Pathfinder de l'inspector ne sert que pour un ennemi posé à la main dans une scène de test.
-- **Déplacement** : l'ennemi vise le centre de la case suivante (`TryGetNextWaypoint`) et y va en ligne droite, à vitesse constante (`MoveSpeed` de son type, en cases par seconde, avec `Time.deltaTime` : figé pendant la pause et le choix des cartes). Une fois la case atteinte (à moins de 0,05 case), il vise la suivante.
+- **Initialisation** : par `Enemy.Initialize(pathfinder)` (voir plus bas). Le champ Pathfinder de l'inspector ne sert que pour un ennemi posé à la main dans une scène de test.
+- **Déplacement** : l'ennemi vise le centre de la case suivante (`TryGetNextWaypoint`) et y va en ligne droite, à vitesse constante (`MoveSpeed`, celle de son type, en cases par seconde, avec `Time.deltaTime` : figé pendant la pause et le choix des cartes). Une fois la case atteinte (à moins de 0,05 case), il vise la suivante.
 - **Chemin modifié** : à chaque `PathsUpdated` (mur posé ou détruit), il redemande sa prochaine case depuis sa position.
 - **Aucun chemin** : il s'arrête et `IsBlocked` devient vrai (attaque du mur le plus proche : SCRUM-169).
-- **Arrivée** : sur la case de la tour, il s'arrête et `HasReachedTower` devient vrai. Dégâts à la tour et disparition de l'ennemi : SCRUM-42.
+- **Arrivée** : sur une case de destination, au pied de la tour, il s'arrête et `HasReachedTower` devient vrai. Il attaque alors la tour (`EnemyAttack`, voir plus bas).
 - **Orientation** : l'ennemi ne tourne pas (sprite incliné vers la caméra, Conventions §9) : son sprite est retourné (`flipX`) selon qu'il marche vers la gauche ou vers la droite. Les sprites d'ennemis sont dessinés tournés vers la droite.
-- **À lire** : `IsMoving`, `MoveDirection` (dernière direction de marche), `Data`.
-- **Prefab provisoire** : `Prefabs/Enemies/Enemy_Placeholder` (layer `Enemy`, Box Collider, `HealthComponent`, `EnemyMovement` réglé sur le gobelin, sprite provisoire `Sprites/Enemy_Placeholder`). À remplacer par les vrais prefabs d'ennemis (SCRUM-92).
-- **Exemple et test** : `EnemySpawnTester` (objet `EnemySpawner` de `Test_Tristan`). Les ennemis apparaissent sur un de ses points d'apparition, tiré au hasard (`Spawn Points`, dessinés en magenta) : dans `Test_Tristan`, trois points dans la bordure cachée, à gauche, à droite et en haut (pas en bas, côté caméra : Conventions §10). En mode Play, clic droit : « Faire apparaître le type choisi », « Faire apparaître un ennemi de chaque type » (tous sur le même point, pour comparer les vitesses), « Supprimer les ennemis de test ». Poser des murs pendant leur marche pour les voir changer de chemin. Les vrais points d'apparition des vagues seront décidés avec le level design (SCRUM-141).
+- **À lire** : `IsMoving`, `MoveDirection` (dernière direction de marche), `MoveSpeed`.
+- **Prefab provisoire** : `Prefabs/Enemies/Enemy_Placeholder` (layer `Enemy`, Box Collider, `Enemy` réglé sur le gobelin, `HealthComponent`, `EnemyMovement`, `AttackComponent`, `EnemyAttack`, sprite provisoire `Sprites/Enemy_Placeholder`). À remplacer par les vrais prefabs d'ennemis (SCRUM-92).
+- **Exemple et test** : `EnemySpawnTester` (objet `EnemySpawner` de `Test_Tristan`). Les ennemis apparaissent sur un de ses points d'apparition, tiré au hasard (`Spawn Points`, dessinés en magenta) : dans `Test_Tristan`, trois points dans la bordure cachée, à gauche, à droite et en haut (pas en bas, côté caméra : Conventions §10). En mode Play, clic droit : « Faire apparaître le type choisi », « Faire apparaître un ennemi de chaque type » (tous sur le même point, pour comparer les vitesses), « Tuer les ennemis de test » (ils meurent et disparaissent, SCRUM-128), « Supprimer les ennemis de test ». Poser des murs pendant leur marche pour les voir changer de chemin. Les vrais points d'apparition des vagues seront décidés avec le level design (SCRUM-141).
+
+### Ennemi, PV et mort (SCRUM-128)
+
+`Enemy` (code dans `Scripts/Enemies`), sur la racine du prefab de chaque ennemi, comme `Defense` pour les bâtiments. Réglage : le type d'ennemi (`Data`, un `EnemyData`).
+
+- **Application des données** : au démarrage (`Awake`), et à chaque `SetData(type)`, il applique le type aux composants de l'objet : PV max au `HealthComponent` (`SetMaxHealth`), vitesse à `EnemyMovement` (`SetMoveSpeed`), dégâts et délai entre deux attaques à l'`AttackComponent` (`SetDamage`, `SetCooldown`). Sans données, il écrit une erreur.
+- **Création d'un ennemi** : celui qui le crée (gestionnaire de vagues) fait l'`Instantiate` du prefab, appelle `SetData(type)` si le prefab sert à plusieurs types, puis `Initialize(pathfinder)`. `Initialize` donne le calcul du chemin à `EnemyMovement` et la tour (son `IDamageable`, lu sur `pathfinder.Tower`) à `EnemyAttack`.
+- **Mort** : les défenses et la sorcière lui infligent des dégâts par son `HealthComponent`. À 0 PV, `Died` part et `Enemy` détruit l'ennemi. Le gestionnaire de vagues, abonné au même `Died`, pourra relayer `EnemyKilled` (score) et compter les ennemis restants : la destruction n'a lieu qu'en fin de frame.
+- **À lire** : `Data`, `Health`, `Movement`.
+
+### Attaque de la tour (SCRUM-42, SCRUM-129)
+
+`EnemyAttack` (code dans `Scripts/Enemies`), sur la racine du prefab, avec un `AttackComponent` et `EnemyMovement` (ajoutés automatiquement, `RequireComponent`).
+
+- **Règle** : un ennemi arrivé au pied de la tour (`HasReachedTower`) l'attaque à chaque fin de délai, tant qu'il est en vie. Il ne disparaît pas après avoir frappé : il ne disparaît que s'il est tué.
+- **Enchaînement** : à chaque frame, si la cible est vivante, si l'ennemi est vivant et si `IsReady` est vrai, `TryAttack()` puis `DealDamage(tour)` (voir section 7). Dégâts et délai sont ceux de son type, appliqués par `Enemy`.
+- **N'attaquent pas** : les ennemis à 0 dégât (sapeur, nécromancienne). Le jeu figé (pause, choix des cartes) bloque aussi les attaques (`IsReady`).
+- **Cible** : la tour, donnée par `Enemy.Initialize` (`SetTarget`). Les murs, quand aucun chemin n'existe, viendront avec SCRUM-169.
+- **Test** : dans `Test_Tristan`, faire apparaître des ennemis avec `EnemySpawner` et regarder les PV de la tour (`HealthComponent` de `Tower`) baisser. « Tuer les ennemis de test » arrête leurs attaques. Dans `Test_Tristan`, la tour a 5 000 PV pour laisser le temps de tester (le prefab `Tower` garde 100 PV). À la mort de la tour, le GameManager passe en défaite et fige le jeu (`Time.timeScale` à 0) : sans écran de défaite, tout s'arrête.
 
 ## 13. Règles
 
