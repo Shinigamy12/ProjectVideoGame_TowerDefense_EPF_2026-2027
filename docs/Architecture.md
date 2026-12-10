@@ -64,6 +64,7 @@ Technique : events C# (`event Action<T>`). Les UnityEvent sont réservés aux bo
 | `BuildCancelled` | Mode construction, `BuildingPlacer` (`IBuildingPlacer`, SCRUM-18) | Liste des défenses (sortir de la sélection, la carte reste) | Rien | Global |
 | `OccupancyChanged` | Grille, `GridComponent` (SCRUM-14) | Calcul du chemin des ennemis, `EnemyPathfinder` (le recalculer quand un mur est posé ou détruit, SCRUM-40) | Rien : relire `IsWalkable` | Global |
 | `PathsUpdated` | Calcul du chemin, `EnemyPathfinder` (SCRUM-40) | Ennemis (relire leur chemin, détecter un blocage : SCRUM-41, SCRUM-169), testeur du chemin | Rien : relire `HasPath` / `TryGetNextWaypoint` | Global |
+| `Summoned` | `NecromancerSummoner` (SCRUM-165) | Gestionnaire de vagues (compter les ennemis invoqués et s'abonner à leur `Died` : la vague ne se termine qu'à la mort du dernier) | L'ennemi invoqué (`Enemy`) | Instance |
 
 Pas d'event dédié pour le début et la fin de vague, ni pour la victoire et la défaite : `PhaseChanged` les couvre (entrée et sortie de `WaveDefense`, phases `Victory` et `Defeat`).
 
@@ -263,7 +264,7 @@ La partie dure **20 manches** (une vague par manche). Deux **gros mobs** (vagues
 | Sapeur | 4 | 10 | — | 50 (explosion sur la tour) | Voir plus bas |
 | **Araignée géante** (gros mob, vague 5) | 4 | 300 | 1 | 15 | Version renforcée de l'araignée |
 | **Troll** (gros mob, vague 15) | 1,5 | 600 | 2 | 50 | Invoqué ensuite par l'ex de la sorcière |
-| **Nécromancienne** (boss, vague 10) | 2,5 | 3000 | — | — | N'attaque pas. Voir plus bas |
+| **Nécromancienne** (boss, vague 10) | 1 | 3000 | — | — | N'attaque pas, plus lente que ses squelettes (SCRUM-165). Voir plus bas |
 | **Ex de la sorcière** (boss, vague 20) | 1,5 | 6000 | 4 | 150 | Voir plus bas |
 
 Les valeurs sont des valeurs de départ, réglées dans les données des ennemis (SCRUM-137) et équilibrées plus tard (SCRUM-80).
@@ -275,7 +276,7 @@ Les valeurs sont des valeurs de départ, réglées dans les données des ennemis
 
 - **Murs** : par défaut, aucun ennemi n'attaque les murs, ils les contournent. Si aucun chemin ne mène à la tour centrale, tous les ennemis attaquent le mur le plus proche (SCRUM-169).
 - **Sapeur** : se dirige vers le mur le plus proche (vers la tour centrale s'il n'y a aucun mur). Au contact, il explose : le mur et les murs des **8 cases voisines** sont détruits instantanément, et le sapeur meurt. Sans mur, il explose sur la tour (50 dégâts) et meurt (SCRUM-170, voir « Sapeur » plus bas).
-- **Nécromancienne** : s'arrête à environ **20 cases** de la tour centrale et n'attaque pas. Toutes les 10 s, elle invoque **5 à 10 squelettes**.
+- **Nécromancienne** : s'arrête à environ **20 cases** de la tour centrale (à vol d'oiseau) et n'attaque pas. Toutes les 10 s dès son apparition, elle invoque **5 à 10 squelettes**, avec un court arrêt avant et après chaque invocation. Pas de plafond de squelettes par défaut (réglable). Voir « Nécromancienne » plus bas (SCRUM-165).
 - **Ex de la sorcière** : attaque la tour. Toutes les 10 s, elle invoque **5 trolls et 10 araignées**.
 - **Fin d'une vague de boss** : comme pour les autres vagues, la vague se termine quand il ne reste **plus aucun ennemi**, boss et invocations compris.
 
@@ -296,7 +297,7 @@ Les valeurs sont des valeurs de départ, réglées dans les données des ennemis
 
 ### Déplacement (SCRUM-41, SCRUM-43)
 
-`EnemyMovement` (code dans `Scripts/Enemies`), sur la racine du prefab de chaque ennemi. Réglages : la vitesse (remplacée au démarrage par celle du type, appliquée par `Enemy` avec `SetMoveSpeed`), le `Sprite Renderer` de l'enfant `Visual`, et la case « Is Sprite Facing Left » si le sprite est dessiné tourné vers la gauche. Case « Is Going To Walls First » : l'ennemi va d'abord vers le mur le plus proche, même si un chemin mène à la tour (cochée seulement sur le sapeur, SCRUM-170).
+`EnemyMovement` (code dans `Scripts/Enemies`), sur la racine du prefab de chaque ennemi. Réglages : la vitesse (remplacée au démarrage par celle du type, appliquée par `Enemy` avec `SetMoveSpeed`), le `Sprite Renderer` de l'enfant `Visual`, et la case « Is Sprite Facing Left » si le sprite est dessiné tourné vers la gauche. Case « Is Going To Walls First » : l'ennemi va d'abord vers le mur le plus proche, même si un chemin mène à la tour (cochée seulement sur le sapeur, SCRUM-170). « Stop Distance From Tower » : distance à la tour (à vol d'oiseau, en cases) à laquelle l'ennemi s'arrête, `HasReachedStopPoint` devient alors vrai (0 : jusqu'au pied de la tour ; 20 pour la nécromancienne, SCRUM-165). `SetHeld(true)` immobilise l'ennemi sans changer son chemin (invocations de la nécromancienne).
 
 - **Initialisation** : par `Enemy.Initialize(pathfinder)` (voir plus bas). Le champ Pathfinder de l'inspector ne sert que pour un ennemi posé à la main dans une scène de test.
 - **Déplacement** : l'ennemi vise le centre de la case suivante (`TryGetNextWaypoint`) et y va en ligne droite, à vitesse constante (`MoveSpeed`, celle de son type, en cases par seconde, avec `Time.deltaTime` : figé pendant la pause et le choix des cartes). Une fois la case atteinte (à moins de 0,05 case), il vise la suivante.
@@ -331,12 +332,24 @@ Prefab dédié `Prefabs/Enemies/Enemy_Sapper` : même base que `Enemy_Placeholde
 - **`Exploded`** : event d'instance émis à l'explosion, pour les sons et les effets (SCRUM-93, SCRUM-94).
 - **Test** : dans `Test_Tristan`, en mode Play : « Encercler la tour de murs » sur `WallRingTester`, puis sur `EnemySpawner`, *Selected Index* à 5 (sapeur) et « Faire apparaître le type choisi » : l'explosion ouvre un trou de 3 murs dans l'anneau. Sans mur, le sapeur explose sur la tour.
 
+### Nécromancienne (SCRUM-165)
+
+Boss de la vague 10. Prefab dédié `Prefabs/Enemies/Enemy_Necromancer` : même base que `Enemy_Placeholder` (sprite violet et plus grand, Box Collider agrandi), sans `AttackComponent`, `EnemyAttack` ni Ciblage (elle n'attaque jamais), avec `NecromancerSummoner` et « Stop Distance From Tower » à 20 sur `EnemyMovement`. Le type `Enemy_Necromancer` le désigne dans son champ `Prefab`.
+
+- **Déplacement** : elle marche vers la tour à 1 case/s, moins vite que ses squelettes (1,5 case/s), et s'arrête à 20 cases d'elle, à vol d'oiseau (`HasReachedStopPoint`).
+- **Invocation** (`NecromancerSummoner`) : dès son apparition, toutes les 10 s (Interval), elle invoque entre 5 et 10 ennemis (Min Count, Max Count) du type réglé (Summoned Type : `Enemy_Skeleton`), à des positions au hasard dans un rayon de 2,5 cases autour d'elle (Radius), sur des cases d'où l'on peut rejoindre la tour ou un mur. Chaque invoqué est créé comme un ennemi normal (`data.Prefab`, `SetData`, `Initialize`) et marche vers la tour.
+- **Arrêt pendant l'invocation** : elle s'immobilise 0,75 s avant et 0,75 s après chaque invocation (Pause Before, Pause After, via `SetHeld`). Le délai suivant repart après l'arrêt.
+- **Plafond** : Max Alive limite le nombre d'invoqués vivants en même temps ; 0 (par défaut) = pas de plafond. `AliveCount` donne le nombre d'invoqués vivants.
+- **Jeu figé** : le délai suit `Time.deltaTime`, il est figé pendant la pause et le choix des cartes.
+- **Fin de vague** : `Summoned` (event d'instance, l'ennemi invoqué) permet au gestionnaire de vagues (SCRUM-79, pas encore fait) de compter les squelettes et d'écouter leur `Died` : la vague se termine quand il ne reste plus personne, boss et invocations compris.
+- **Test** : dans `Test_Tristan`, en mode Play, sur `EnemySpawner`, *Selected Index* à 8 et « Faire apparaître le type choisi ». Elle apparaît dans la bordure, marche jusqu'à 20 cases de la tour et invoque des squelettes toutes les 10 s.
+
 ### Ennemi, PV et mort (SCRUM-128)
 
 `Enemy` (code dans `Scripts/Enemies`), sur la racine du prefab de chaque ennemi, comme `Defense` pour les bâtiments. Réglage : le type d'ennemi (`Data`, un `EnemyData`).
 
 - **Application des données** : au démarrage (`Awake`), et à chaque `SetData(type)`, il applique le type aux composants de l'objet : PV max au `HealthComponent` (`SetMaxHealth`), vitesse à `EnemyMovement` (`SetMoveSpeed`), dégâts et délai entre deux attaques à l'`AttackComponent` (`SetDamage`, `SetCooldown`). Sans données, il écrit une erreur.
-- **Création d'un ennemi** : celui qui le crée (gestionnaire de vagues) fait l'`Instantiate` du prefab du type (`data.Prefab`), appelle `SetData(type)` (le prefab ordinaire sert à plusieurs types), puis `Initialize(pathfinder)`. `Initialize` donne le calcul du chemin à `EnemyMovement` et la tour (son `IDamageable`, lu sur `pathfinder.Tower`) à `EnemyAttack` ou à `SapperExplosion` (`SetTower`).
+- **Création d'un ennemi** : celui qui le crée (gestionnaire de vagues) fait l'`Instantiate` du prefab du type (`data.Prefab`), appelle `SetData(type)` (le prefab ordinaire sert à plusieurs types), puis `Initialize(pathfinder)`. `Initialize` donne le calcul du chemin à `EnemyMovement` et la tour (son `IDamageable`, lu sur `pathfinder.Tower`) à `EnemyAttack` ou à `SapperExplosion` (`SetTower`), et le calcul du chemin à `NecromancerSummoner` (pour les ennemis qu'elle invoque).
 - **Mort** : les défenses et la sorcière lui infligent des dégâts par son `HealthComponent`. À 0 PV, `Died` part et `Enemy` détruit l'ennemi. Le gestionnaire de vagues, abonné au même `Died`, pourra relayer `EnemyKilled` (score) et compter les ennemis restants : la destruction n'a lieu qu'en fin de frame.
 - **À lire** : `Data`, `Health`, `Movement`.
 

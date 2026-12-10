@@ -16,6 +16,7 @@ namespace _Project.Scripts.Enemies
         private EnemyMovement _movement;
         private EnemyAttack _attack;
         private SapperExplosion _sapperExplosion;
+        private NecromancerSummoner _summoner;
 
         public EnemyData Data => _data;
         public HealthComponent Health => _health;
@@ -27,6 +28,7 @@ namespace _Project.Scripts.Enemies
             TryGetComponent(out _movement);
             TryGetComponent(out _attack);
             TryGetComponent(out _sapperExplosion);
+            TryGetComponent(out _summoner);
 
             if (_data == null)
             {
@@ -85,6 +87,11 @@ namespace _Project.Scripts.Enemies
             if (_movement != null)
             {
                 _movement.Initialize(pathfinder);
+            }
+
+            if (_summoner != null)
+            {
+                _summoner.Initialize(pathfinder);
             }
         }
 
