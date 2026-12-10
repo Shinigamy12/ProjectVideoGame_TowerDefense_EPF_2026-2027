@@ -1,0 +1,33 @@
+﻿using UnityEngine;
+
+namespace _Project.Scripts.Enemies
+{
+    [CreateAssetMenu(fileName = "Enemy_", menuName = "Enemies/Enemy Data")]
+    public class EnemyData : ScriptableObject
+    {
+        [Header("Identité")]
+        [Tooltip("Nom affiché en jeu (le nom du fichier reste en anglais)")]
+        [SerializeField] private string _displayName;
+
+        [Header("Déplacement")]
+        [Tooltip("Vitesse de déplacement, en cases par seconde")]
+        [SerializeField, Min(0.1f)] private float _moveSpeed = 1f;
+
+        [Header("Combat")]
+        [Tooltip("Points de vie à l'apparition")]
+        [SerializeField, Min(1f)] private float _maxHealth = 10f;
+
+        [Tooltip("Dégâts infligés à chaque attaque. 0 : l'ennemi n'attaque pas (sapeur, nécromancienne)")]
+        [SerializeField, Min(0f)] private float _damage;
+
+        [Tooltip("Délai entre deux attaques, en secondes")]
+        [SerializeField, Min(0.05f)] private float _cooldown = 1f;
+
+        public string DisplayName => _displayName;
+        public float MoveSpeed => _moveSpeed;
+        public float MaxHealth => _maxHealth;
+        public float Damage => _damage;
+        public float Cooldown => _cooldown;
+        public bool CanAttack => _damage > 0f;
+    }
+}
