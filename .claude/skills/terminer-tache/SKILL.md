@@ -16,7 +16,7 @@ S'arrêter et le dire si l'un de ces points n'est pas rempli :
 - La branche courante est la branche de la tâche, pas `main`.
 - L'utilisateur a confirmé que le projet compile dans Unity et que la console n'affiche pas d'erreur.
 - `git status` : tout est commité (y compris les `.meta` des nouveaux scripts). Sinon, proposer le commit d'abord.
-- Les docs sont à jour (skill `/maj-docs`), dans le dépôt et dans le Drive.
+- Les docs sont à jour dans `docs/` (skill `/maj-docs`).
 
 ## 2. Un seul commit sur la branche, puis pousser et ouvrir la PR
 

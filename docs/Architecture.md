@@ -62,7 +62,8 @@ Technique : events C# (`event Action<T>`). Les UnityEvent sont réservés aux bo
 | `Changed` | `DefenseInventory` (SCRUM-30) | Liste des défenses à droite (`DefenseInventoryView`) | Rien : relire `Cards` et `GetCount` | Global |
 | `DefenseBuilt` | Mode construction, `BuildingPlacer` (`IBuildingPlacer`, SCRUM-18) | Liste des défenses (retirer la carte en cours), son | La défense posée (`GameObject`) | Global |
 | `BuildCancelled` | Mode construction, `BuildingPlacer` (`IBuildingPlacer`, SCRUM-18) | Liste des défenses (sortir de la sélection, la carte reste) | Rien | Global |
-| `OccupancyChanged` | Grille, `GridComponent` (SCRUM-14) | Calcul du chemin des ennemis (le recalculer quand un mur est posé ou détruit) | Rien : relire `IsWalkable` | Global |
+| `OccupancyChanged` | Grille, `GridComponent` (SCRUM-14) | Calcul du chemin des ennemis, `EnemyPathfinder` (le recalculer quand un mur est posé ou détruit, SCRUM-40) | Rien : relire `IsWalkable` | Global |
+| `PathsUpdated` | Calcul du chemin, `EnemyPathfinder` (SCRUM-40) | Ennemis (relire leur chemin, détecter un blocage : SCRUM-41, SCRUM-169), testeur du chemin | Rien : relire `HasPath` / `TryGetNextWaypoint` | Global |
 
 Pas d'event dédié pour le début et la fin de vague, ni pour la victoire et la défaite : `PhaseChanged` les couvre (entrée et sortie de `WaveDefense`, phases `Victory` et `Defeat`).
 
@@ -270,13 +271,26 @@ Les valeurs sont des valeurs de départ, réglées dans les données des ennemis
 - **Types d'ennemis en données (SCRUM-137)** : `EnemyData` (ScriptableObject, menu Create > Enemies > Enemy Data, code dans `Scripts/Enemies`), un asset par type dans `ScriptableObjects/Enemies`. Champs : nom affiché (`DisplayName`), vitesse (`MoveSpeed`, en cases par seconde), PV max (`MaxHealth`), dégâts (`Damage`) et délai entre deux attaques (`Cooldown`, en secondes). Dégâts à 0 : l'ennemi n'attaque pas (`CanAttack` faux), c'est le cas du sapeur et de la nécromancienne. Assets : `Enemy_Goblin`, `Enemy_Snake`, `Enemy_Blob`, `Enemy_Skeleton`, `Enemy_Spider`, `Enemy_Sapper`, `Enemy_GiantSpider`, `Enemy_Troll`, `Enemy_Necromancer`, `Enemy_WitchEx`, avec les valeurs du tableau ci-dessus.
 - **Ce qui n'est pas dans les données** : les particularités (arrivée en groupe, invocations, explosion du sapeur, arrêt de la nécromancienne) viendront avec le comportement de chaque ennemi.
 - **Appliquer les données** : comme `Defense` pour les bâtiments, celui qui crée l'ennemi appelle `SetMaxHealth` sur son `HealthComponent`, et `SetDamage` / `SetCooldown` sur son `AttackComponent` (PV des ennemis : SCRUM-128). La vitesse est lue par le déplacement (SCRUM-41).
-- **Exemple et test** : `EnemyDataTester`. Clic droit sur le composant : « Créer les types manquants (Architecture §12) » crée les assets absents avec les valeurs de départ et remplit la liste du testeur (un asset existant n'est jamais modifié) ; « Afficher les types d'ennemis » écrit les stats dans la console ; « Appliquer le type choisi à la cible » (en mode Play) applique le type choisi au `HealthComponent` et à l'`AttackComponent` de l'ennemi de test.
+- **Exemple et test** : `EnemyDataTester` (liste des types à tester dans l'inspector). Clic droit sur le composant : « Afficher les types d'ennemis » écrit les stats dans la console ; « Appliquer le type choisi à la cible » (en mode Play) applique le type choisi au `HealthComponent` et à l'`AttackComponent` de l'ennemi de test. Un nouveau type se crée avec Create > Enemies > Enemy Data.
 
 - **Murs** : par défaut, aucun ennemi n'attaque les murs, ils les contournent. Si aucun chemin ne mène à la tour centrale, tous les ennemis attaquent le mur le plus proche (SCRUM-169).
 - **Sapeur** : se dirige vers le mur le plus proche (vers la tour centrale s'il n'y a aucun mur). Au contact, il explose : le mur et les murs des **8 cases voisines** sont détruits instantanément, et le sapeur meurt (SCRUM-170).
 - **Nécromancienne** : s'arrête à environ **20 cases** de la tour centrale et n'attaque pas. Toutes les 10 s, elle invoque **5 à 10 squelettes**.
 - **Ex de la sorcière** : attaque la tour. Toutes les 10 s, elle invoque **5 trolls et 10 araignées**.
 - **Fin d'une vague de boss** : comme pour les autres vagues, la vague se termine quand il ne reste **plus aucun ennemi**, boss et invocations compris.
+
+### Chemin vers la tour (SCRUM-40)
+
+`EnemyPathfinder` (code dans `Scripts/Enemies`), objet unique de la scène, sans Singleton. Réglages : la grille (`GridComponent`) et le `Transform` de la tour centrale. Les ennemis qui en ont besoin reçoivent une référence de leur créateur (gestionnaire de vagues).
+
+- **Carte des distances** : au lieu d'un calcul par ennemi, un seul calcul part de la case de la tour et donne à chaque case de la grille sa distance à la tour (algorithme de Dijkstra, 92 × 60 cases). Tout ennemi, où qu'il soit (bordure d'apparition, squelette invoqué en pleine map), lit son chemin sans nouveau calcul.
+- **Obstacles** : une case est un obstacle si `IsWalkable` est faux (zone infranchissable, ou défense dont `IsBlockingPath` est vrai : seul le mur). Canons et pièges ne bloquent pas.
+- **8 directions** : diagonales autorisées (coût 1,41, contre 1 en ligne droite), mais jamais entre deux cases bloquées qui se touchent par un coin : un ennemi ne passe pas entre deux murs posés en diagonale. Plusieurs chemins peuvent avoir la même longueur ; le calcul en choisit un.
+- **Recalcul** : au `Start`, puis à chaque `OccupancyChanged` de la grille (mur posé ou détruit). Après chaque calcul, l'event global `PathsUpdated` part.
+- **`HasPath(position)`** : faux si aucun chemin ne mène à la tour depuis cette position. C'est le signal de SCRUM-169 (les ennemis attaquent alors le mur le plus proche).
+- **`TryGetNextWaypoint(position, out waypoint)`** : centre de la case suivante vers la tour (sur la case de la tour : son centre). À appeler à chaque étape du déplacement (SCRUM-41). Faux s'il n'y a pas de chemin.
+- **`TryGetPath(position, liste)`** : remplit la liste avec les centres des cases jusqu'à la tour, case de départ comprise (debug et tests). Liste vide et faux s'il n'y a pas de chemin.
+- **Exemple et test** : `EnemyPathfinderTester`, sur un objet posé sur le plateau. En mode Play, clic droit « Calculer le chemin depuis ma position » écrit la longueur du chemin et le prochain point dans la console. Le chemin est dessiné dans la vue Scene (vert, ou croix rouge s'il n'y en a pas) et se met à jour à chaque `PathsUpdated` : poser des murs avec le mode construction pour le voir les contourner.
 
 ## 13. Règles
 

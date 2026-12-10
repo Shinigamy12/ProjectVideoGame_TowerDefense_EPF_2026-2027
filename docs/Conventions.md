@@ -249,7 +249,7 @@ Valeurs provisoires.
 
 ## 12. Documentation
 
-- Les documents de référence existent à deux endroits : dans le **Drive de l'équipe** (Google Docs « Conventions » et « Architecture ») et dans le **dépôt**, dossier `docs/` (`docs/Conventions.md`, `docs/Architecture.md`). Les deux versions doivent toujours être identiques.
-- **Un changement dans le code qui modifie ce que décrivent ces documents** (nouveau namespace, dossier, action d'Input, layer, event, composant commun, appel au GameManager…) **met à jour les documents dans la même branche que le code**, puis le même changement est reporté dans le Google Doc du Drive.
+- Les documents de référence sont dans le **dépôt**, dossier `docs/` (`docs/Conventions.md`, `docs/Architecture.md`).
+- **Un changement dans le code qui modifie ce que décrivent ces documents** (nouveau namespace, dossier, action d'Input, layer, event, composant commun, appel au GameManager…) **met à jour les documents dans la même branche que le code**.
 - Indiquer la clé Jira à côté de l'élément ajouté (ex. « (SCRUM-30) »).
 - Le fichier `CLAUDE.md` à la racine du dépôt donne ces règles à Claude Code, qui les applique automatiquement.

@@ -1,16 +1,11 @@
 ---
 name: maj-docs
-description: Met à jour les documents Conventions et Architecture après un changement dans le code, dans le dépôt (docs/) ET dans les Google Docs du Drive. À utiliser à la fin de chaque tâche qui ajoute un namespace, un dossier, une action d'Input, un layer, un event, un composant ou un système.
+description: Met à jour les documents Conventions et Architecture du dépôt (docs/) après un changement dans le code. À utiliser à la fin de chaque tâche qui ajoute un namespace, un dossier, une action d'Input, un layer, un event, un composant ou un système.
 ---
 
-# Mettre à jour la documentation (dépôt + Drive)
+# Mettre à jour la documentation
 
-Les documents existent en deux exemplaires qui doivent rester identiques :
-
-| Document | Dépôt | Drive (Google Doc) |
-|---|---|---|
-| Conventions | `docs/Conventions.md` | id `12Mekj68vOr1s88ArIs5I6NynjqIdE8TSy-mSbELVcd0` |
-| Architecture | `docs/Architecture.md` | id `1LKK0PcB6dSm_OvFr8AsEyFakltujG3maYjTqSmv_pHc` |
+Les documents de référence sont dans le dépôt : `docs/Conventions.md` et `docs/Architecture.md`.
 
 ## 1. Repérer ce qui doit changer
 
@@ -31,13 +26,6 @@ S'il n'y a rien à changer, le dire et s'arrêter.
 
 Modifier `docs/Conventions.md` et / ou `docs/Architecture.md` en gardant le style existant (phrases courtes, en français, clé Jira entre parenthèses à côté de l'ajout). Ne pas réécrire les sections non concernées.
 
-## 3. Reporter dans le Drive
+## 3. Récapituler
 
-1. Lire le Google Doc avec le connecteur Google Drive.
-2. S'il contient des changements absents de `docs/` (modifiés par un coéquipier), **ne pas les écraser** : les reporter d'abord dans `docs/` et le signaler.
-3. Appliquer exactement le même changement dans le Google Doc, au même endroit, sans toucher au reste du document.
-4. Si le connecteur n'est pas disponible ou refuse l'écriture, le dire clairement et donner le texte exact à copier à la main.
-
-## 4. Récapituler
-
-Lister les sections modifiées dans chaque document et confirmer que le dépôt et le Drive sont identiques. Les modifications de `docs/` sont commitées avec le code de la tâche (même branche, même clé Jira).
+Lister les sections modifiées dans chaque document. Les modifications de `docs/` sont commitées avec le code de la tâche (même branche, même clé Jira).
