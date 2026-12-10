@@ -292,6 +292,20 @@ Les valeurs sont des valeurs de départ, réglées dans les données des ennemis
 - **`TryGetPath(position, liste)`** : remplit la liste avec les centres des cases jusqu'à la tour, case de départ comprise (debug et tests). Liste vide et faux s'il n'y a pas de chemin.
 - **Exemple et test** : `EnemyPathfinderTester`, sur un objet posé sur le plateau. En mode Play, clic droit « Calculer le chemin depuis ma position » écrit la longueur du chemin et le prochain point dans la console. Le chemin est dessiné dans la vue Scene (vert, ou croix rouge s'il n'y en a pas) et se met à jour à chaque `PathsUpdated` : poser des murs avec le mode construction pour le voir les contourner.
 
+### Déplacement (SCRUM-41, SCRUM-43)
+
+`EnemyMovement` (code dans `Scripts/Enemies`), sur la racine du prefab de chaque ennemi. Réglages : le type d'ennemi (`Data`, un `EnemyData`), le `Sprite Renderer` de l'enfant `Visual`, et la case « Is Sprite Facing Left » si le sprite est dessiné tourné vers la gauche.
+
+- **Initialisation** : celui qui crée l'ennemi (gestionnaire de vagues) appelle `SetData(type)` si besoin, puis `Initialize(pathfinder)` juste après l'`Instantiate`. Le champ Pathfinder de l'inspector ne sert que pour un ennemi posé à la main dans une scène de test.
+- **Déplacement** : l'ennemi vise le centre de la case suivante (`TryGetNextWaypoint`) et y va en ligne droite, à vitesse constante (`MoveSpeed` de son type, en cases par seconde, avec `Time.deltaTime` : figé pendant la pause et le choix des cartes). Une fois la case atteinte (à moins de 0,05 case), il vise la suivante.
+- **Chemin modifié** : à chaque `PathsUpdated` (mur posé ou détruit), il redemande sa prochaine case depuis sa position.
+- **Aucun chemin** : il s'arrête et `IsBlocked` devient vrai (attaque du mur le plus proche : SCRUM-169).
+- **Arrivée** : sur la case de la tour, il s'arrête et `HasReachedTower` devient vrai. Dégâts à la tour et disparition de l'ennemi : SCRUM-42.
+- **Orientation** : l'ennemi ne tourne pas (sprite incliné vers la caméra, Conventions §9) : son sprite est retourné (`flipX`) selon qu'il marche vers la gauche ou vers la droite. Les sprites d'ennemis sont dessinés tournés vers la droite.
+- **À lire** : `IsMoving`, `MoveDirection` (dernière direction de marche), `Data`.
+- **Prefab provisoire** : `Prefabs/Enemies/Enemy_Placeholder` (layer `Enemy`, Box Collider, `HealthComponent`, `EnemyMovement` réglé sur le gobelin, sprite provisoire `Sprites/Enemy_Placeholder`). À remplacer par les vrais prefabs d'ennemis (SCRUM-92).
+- **Exemple et test** : `EnemySpawnTester` (objet `EnemySpawner` de `Test_Tristan`). Les ennemis apparaissent sur un de ses points d'apparition, tiré au hasard (`Spawn Points`, dessinés en magenta) : dans `Test_Tristan`, trois points dans la bordure cachée, à gauche, à droite et en haut (pas en bas, côté caméra : Conventions §10). En mode Play, clic droit : « Faire apparaître le type choisi », « Faire apparaître un ennemi de chaque type » (tous sur le même point, pour comparer les vitesses), « Supprimer les ennemis de test ». Poser des murs pendant leur marche pour les voir changer de chemin. Les vrais points d'apparition des vagues seront décidés avec le level design (SCRUM-141).
+
 ## 13. Règles
 
 - Le GameManager est le seul Singleton. Pour en ajouter un autre, on en discute en équipe.
