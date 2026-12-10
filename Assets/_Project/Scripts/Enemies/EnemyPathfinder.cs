@@ -7,6 +7,7 @@ namespace _Project.Scripts.Enemies
 {
     // Carte des distances vers la tour (SCRUM-40) : un seul calcul pour tous les ennemis, recalculé quand un mur
     // est posé ou détruit. Chaque ennemi lit son chemin depuis sa position, où qu'il soit sur la grille.
+    // Destination : les cases qui bordent la base de la tour, pour que les ennemis s'arrêtent à son pied (SCRUM-42).
     public class EnemyPathfinder : MonoBehaviour
     {
         private const float DiagonalCost = 1.41421356f;
@@ -21,12 +22,14 @@ namespace _Project.Scripts.Enemies
         [Tooltip("Grille du plateau : cases franchissables et event OccupancyChanged")]
         [SerializeField] private GridComponent _grid;
 
-        [Tooltip("Tour centrale : destination de tous les chemins")]
+        [Tooltip("Tour centrale : destination de tous les chemins. Sa base est lue dans son Collider")]
         [SerializeField] private Transform _tower;
 
         // Distance de chaque case à la tour, en cases. Infini : aucun chemin ne mène à la tour depuis cette case
         private float[,] _distances;
-        private Vector2Int _towerCell;
+        private bool[,] _isGoal;
+
+        public Transform Tower => _tower;
 
         public event Action PathsUpdated;
 
@@ -62,7 +65,7 @@ namespace _Project.Scripts.Enemies
             return IsReachable(_grid != null ? _grid.WorldToCell(position) : default);
         }
 
-        // Centre de la prochaine case vers la tour. Sur la case de la tour, renvoie son centre
+        // Centre de la prochaine case vers la tour. Sur une case d'arrivée (au pied de la tour), renvoie son centre
         public bool TryGetNextWaypoint(Vector3 position, out Vector3 waypoint)
         {
             waypoint = default;
@@ -71,7 +74,7 @@ namespace _Project.Scripts.Enemies
             Vector2Int cell = _grid.WorldToCell(position);
             if (!IsReachable(cell)) return false;
 
-            Vector2Int next = cell == _towerCell ? cell : GetNextCell(cell);
+            Vector2Int next = _isGoal[cell.x, cell.y] ? cell : GetNextCell(cell);
             waypoint = _grid.CellToWorld(next);
             return true;
         }
@@ -87,7 +90,7 @@ namespace _Project.Scripts.Enemies
 
             path.Add(_grid.CellToWorld(cell));
             int maxSteps = _grid.Width * _grid.Height;
-            while (cell != _towerCell && path.Count <= maxSteps)
+            while (!_isGoal[cell.x, cell.y] && path.Count <= maxSteps)
             {
                 cell = GetNextCell(cell);
                 path.Add(_grid.CellToWorld(cell));
@@ -119,7 +122,7 @@ namespace _Project.Scripts.Enemies
             return best;
         }
 
-        // Dijkstra lancé depuis la tour sur toute la grille, en 8 directions
+        // Dijkstra lancé depuis les cases au pied de la tour sur toute la grille, en 8 directions
         private void RecalculatePaths()
         {
             if (_grid == null || _tower == null)
@@ -139,17 +142,17 @@ namespace _Project.Scripts.Enemies
                 }
             }
 
-            _towerCell = _grid.WorldToCell(_tower.position);
-            if (!_grid.IsWalkable(_towerCell))
-            {
-                Debug.LogError($"{name} : la case de la tour {_towerCell} n'est pas franchissable, aucun chemin calculé", this);
-                PathsUpdated?.Invoke();
-                return;
-            }
-
             var queue = new CellQueue();
-            _distances[_towerCell.x, _towerCell.y] = 0f;
-            queue.Push(_towerCell, 0f);
+            _isGoal = FindGoalCells();
+            for (int x = 0; x < width; x++)
+            {
+                for (int z = 0; z < height; z++)
+                {
+                    if (!_isGoal[x, z]) continue;
+                    _distances[x, z] = 0f;
+                    queue.Push(new Vector2Int(x, z), 0f);
+                }
+            }
 
             while (queue.TryPop(out Vector2Int cell, out float distance))
             {
@@ -171,6 +174,58 @@ namespace _Project.Scripts.Enemies
             }
 
             PathsUpdated?.Invoke();
+        }
+
+        // Cases d'arrivée : franchissables, hors de la base de la tour, et voisines (8 directions) d'une case de la base.
+        // La base est l'emprise au sol du Collider de la tour ; sans Collider, la case de la tour elle-même
+        private bool[,] FindGoalCells()
+        {
+            int width = _grid.Width;
+            int height = _grid.Height;
+            var isGoal = new bool[width, height];
+
+            if (!_tower.TryGetComponent(out Collider towerCollider))
+            {
+                Debug.LogWarning($"{name} : la tour n'a pas de Collider, les ennemis visent sa case centrale", this);
+                Vector2Int towerCell = _grid.WorldToCell(_tower.position);
+                if (_grid.IsInside(towerCell))
+                {
+                    isGoal[towerCell.x, towerCell.y] = true;
+                }
+                return isGoal;
+            }
+
+            Bounds bounds = towerCollider.bounds;
+            var isBase = new bool[width, height];
+            for (int x = 0; x < width; x++)
+            {
+                for (int z = 0; z < height; z++)
+                {
+                    Vector3 center = _grid.CellToWorld(new Vector2Int(x, z));
+                    isBase[x, z] = center.x > bounds.min.x && center.x < bounds.max.x
+                                   && center.z > bounds.min.z && center.z < bounds.max.z;
+                }
+            }
+
+            for (int x = 0; x < width; x++)
+            {
+                for (int z = 0; z < height; z++)
+                {
+                    var cell = new Vector2Int(x, z);
+                    if (isBase[x, z] || !_grid.IsWalkable(cell)) continue;
+
+                    foreach (Vector2Int direction in Directions)
+                    {
+                        Vector2Int neighbour = cell + direction;
+                        if (_grid.IsInside(neighbour) && isBase[neighbour.x, neighbour.y])
+                        {
+                            isGoal[x, z] = true;
+                            break;
+                        }
+                    }
+                }
+            }
+            return isGoal;
         }
 
         // Une diagonale n'est permise que si les deux cases qu'elle longe sont franchissables :

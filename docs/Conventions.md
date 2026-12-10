@@ -138,7 +138,7 @@ Assets/
 - **Prefabs de défenses** : dans `Prefabs/Defenses`, nommés `Defense_<Nom>` en anglais (exemple : `Defense_Cannon`). La racine porte le composant `Defense` (SCRUM-15).
 - **Données des bâtiments** : un asset `BuildingData` par type dans `ScriptableObjects/Buildings`, nommé `Building_<Nom>` en anglais (exemple : `Building_Cannon`). Le prefab de la défense le reçoit dans le champ `Data` de son composant `Defense` (SCRUM-130).
 - **Données des ennemis** : un asset `EnemyData` par type dans `ScriptableObjects/Enemies`, nommé `Enemy_<Nom>` en anglais (exemple : `Enemy_Goblin`). Le menu Create > Enemies propose déjà le préfixe (SCRUM-137).
-- **Prefabs d'ennemis** : dans `Prefabs/Enemies`, nommés `Enemy_<Nom>` en anglais. La racine porte `EnemyMovement` (avec son `EnemyData`) et est sur le layer `Enemy` ; le sprite, tourné vers la droite, est sur l'enfant `Visual` (SCRUM-41).
+- **Prefabs d'ennemis** : dans `Prefabs/Enemies`, nommés `Enemy_<Nom>` en anglais. La racine est sur le layer `Enemy` et porte `Enemy` (avec son `EnemyData`), `HealthComponent`, `EnemyMovement`, `AttackComponent` et `EnemyAttack` ; le sprite, tourné vers la droite, est sur l'enfant `Visual` (SCRUM-41, SCRUM-42).
 
 ---
 
