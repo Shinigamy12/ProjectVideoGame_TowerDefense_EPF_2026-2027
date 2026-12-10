@@ -15,6 +15,7 @@ namespace _Project.Scripts.Enemies
         private HealthComponent _health;
         private EnemyMovement _movement;
         private EnemyAttack _attack;
+        private SapperExplosion _sapperExplosion;
 
         public EnemyData Data => _data;
         public HealthComponent Health => _health;
@@ -25,6 +26,7 @@ namespace _Project.Scripts.Enemies
             TryGetComponent(out _health);
             TryGetComponent(out _movement);
             TryGetComponent(out _attack);
+            TryGetComponent(out _sapperExplosion);
 
             if (_data == null)
             {
@@ -67,9 +69,17 @@ namespace _Project.Scripts.Enemies
                 return;
             }
 
-            if (_attack != null && pathfinder.Tower != null && pathfinder.Tower.TryGetComponent(out IDamageable tower))
+            if (pathfinder.Tower != null && pathfinder.Tower.TryGetComponent(out IDamageable tower))
             {
-                _attack.SetTower(tower);
+                if (_attack != null)
+                {
+                    _attack.SetTower(tower);
+                }
+
+                if (_sapperExplosion != null)
+                {
+                    _sapperExplosion.SetTower(tower);
+                }
             }
 
             if (_movement != null)

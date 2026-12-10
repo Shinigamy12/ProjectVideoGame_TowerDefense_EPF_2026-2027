@@ -8,7 +8,7 @@ namespace _Project.Scripts.Enemies
     public class EnemySpawnTester : MonoBehaviour
     {
         [Header("Références")]
-        [Tooltip("Prefab d'ennemi, avec Enemy sur sa racine (Prefabs/Enemies)")]
+        [Tooltip("Prefab utilisé pour les types qui n'indiquent pas le leur (champ Prefab de l'EnemyData)")]
         [SerializeField] private Enemy _enemyPrefab;
 
         [Tooltip("Calcul du chemin, donné à chaque ennemi créé")]
@@ -97,14 +97,15 @@ namespace _Project.Scripts.Enemies
                 return;
             }
 
-            if (_enemyPrefab == null || _pathfinder == null || data == null)
+            Enemy prefab = data != null && data.Prefab != null ? data.Prefab : _enemyPrefab;
+            if (prefab == null || _pathfinder == null || data == null)
             {
                 Debug.LogWarning($"{name} : prefab, pathfinder ou type d'ennemi manquant", this);
                 return;
             }
 
-            Enemy enemy = Instantiate(_enemyPrefab, position, Quaternion.identity);
-            enemy.name = $"{_enemyPrefab.name} ({data.DisplayName})";
+            Enemy enemy = Instantiate(prefab, position, Quaternion.identity);
+            enemy.name = $"{prefab.name} ({data.DisplayName})";
             enemy.SetData(data);
             enemy.Initialize(_pathfinder);
             _spawned.Add(enemy);
