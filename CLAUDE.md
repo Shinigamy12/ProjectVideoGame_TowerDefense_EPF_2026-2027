@@ -11,25 +11,20 @@ Les règles du projet sont dans deux documents, importés ci-dessous. **Ils font
 
 ## Où se trouve quoi
 
-Trois outils, chacun avec un rôle. Ne pas les confondre.
+Deux outils, chacun avec un rôle. Ne pas les confondre.
 
 | Outil | Rôle | Accès |
 |---|---|---|
 | **Jira** | Les tâches : quoi faire, pour qui, dans quel sprint | Site `project-epf-videogame-2026-2027.atlassian.net`, projet **SCRUM** (cloudId `f5005f7c-8ce8-4894-9c73-92cfa13a0a91`). Connecteur Atlassian. |
-| **Google Drive** | Les documents de l'équipe (référence partagée, lue par toute l'équipe et les enseignants) | Dossier https://drive.google.com/drive/folders/157xKyPQ0kwAiI93oAi9oHWXwe6V4NlgL. Google Doc « Conventions » (id `12Mekj68vOr1s88ArIs5I6NynjqIdE8TSy-mSbELVcd0`), Google Doc « Architecture » (id `1LKK0PcB6dSm_OvFr8AsEyFakltujG3maYjTqSmv_pHc`). Connecteur Google Drive. |
-| **Git / GitHub** | Le code, et une copie versionnée des documents dans `docs/` | https://github.com/Shinigamy12/ProjectVideoGame_TowerDefense_EPF_2026-2027, branche principale `main`. |
+| **Git / GitHub** | Le code, et les documents de référence dans `docs/` | https://github.com/Shinigamy12/ProjectVideoGame_TowerDefense_EPF_2026-2027, branche principale `main`. |
 
-Les connecteurs Jira et Google Drive viennent du compte claude.ai (vérifier avec `/mcp`). S'ils ne sont pas disponibles, le dire au lieu de deviner le contenu d'une tâche ou d'un document.
+Le connecteur Jira vient du compte claude.ai (vérifier avec `/mcp`). S'il n'est pas disponible, le dire au lieu de deviner le contenu d'une tâche ou d'un document.
 
 ### Jira
 
 - Epics : SCRUM-68 Fondations techniques (Bastien), SCRUM-7 Cartes (Bastien), SCRUM-6 Personnage (Valentine), SCRUM-9 Ennemis (Tristan), SCRUM-10 Grille & défenses (Jonah). Sans responsable : 57 Boucle de jeu, 69 Documentation, 72 Level design, 73 HUD, 58 Menus, 76 Tutoriel, 77 Build.
 - Sprints de 2 semaines (S1 Fondations → S5 GOLD, fin le 20/12/2026). Estimation : 1 point = 1 heure.
 - **Lire Jira librement, ne rien y modifier sans validation explicite** (statut, commentaire, création, lien). Exception : en fin de tâche, le skill `/terminer-tache` passe la tâche et ses sous-tâches en Terminé. **Ne jamais assigner** une tâche ou une epic à quelqu'un sans demande explicite.
-
-### Google Drive
-
-- **Lire librement. Modifier un document du Drive uniquement pour reporter un changement fait dans `docs/`** (voir « Garder la documentation à jour »), ou sur demande explicite.
 
 ### Git
 
@@ -57,7 +52,7 @@ Les connecteurs Jira et Google Drive viennent du compte claude.ai (vérifier ave
 
 ## Garder la documentation à jour (obligatoire)
 
-Le code et les documents ne doivent jamais se contredire. **Toute action dans le code qui change une règle ou un élément décrit dans les docs met à jour les documents, dans le dépôt ET dans le Drive.** Le skill `/maj-docs` détaille la procédure.
+Le code et les documents ne doivent jamais se contredire. **Toute action dans le code qui change une règle ou un élément décrit dans les docs met à jour les documents dans `docs/`.** Le skill `/maj-docs` détaille la procédure.
 
 Exemples de changements qui imposent une mise à jour :
 
@@ -76,8 +71,7 @@ Exemples de changements qui imposent une mise à jour :
 Procédure :
 
 1. Modifier `docs/Conventions.md` et / ou `docs/Architecture.md` dans la branche de la tâche, avec la clé Jira à côté de l'élément ajouté (ex. « (SCRUM-30) »).
-2. Reporter le **même** changement dans le Google Doc correspondant du Drive (ids ci-dessus), à l'endroit équivalent, sans toucher au reste du document.
-3. Le signaler dans le récapitulatif de fin de tâche. Si le Drive n'est pas accessible, le dire clairement pour que l'utilisateur le fasse à la main.
+2. Le signaler dans le récapitulatif de fin de tâche.
 
 Une **nouvelle règle d'équipe** (pas seulement la description d'un nouveau code) se décide en équipe : la proposer, l'écrire après validation.
 

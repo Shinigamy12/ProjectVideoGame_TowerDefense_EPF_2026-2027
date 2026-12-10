@@ -103,7 +103,7 @@ Règle : tout abonnement à un event dans `OnEnable` a son désabonnement dans `
 | `Scripts/Cards/Weapons` | `_Project.Scripts.Cards.Weapons` | Cartes d'arme et d'amélioration, faux inventaire d'armes de test |
 | `Scripts/Cards/Defenses` | `_Project.Scripts.Cards.Defenses` | Cartes de bâtiment, inventaire et liste des défenses |
 | `Scripts/Enemies` | `_Project.Scripts.Enemies` | Ennemis, vagues, déplacement |
-| `Scripts/Grid` | `_Project.Scripts.Grid` | Grille, pose et défenses, tir des défenses (SCRUM-131) |
+| `Scripts/Grid` | `_Project.Scripts.Grid` | Grille, pose et défenses |
 | `Scripts/Player` | `_Project.Scripts.Player` | Sorcière, déplacements |
 | `Scripts/Weapons` | `_Project.Scripts.Weapons` | Armes, inventaire d'armes |
 | `Scripts/UI` | `_Project.Scripts.UI` | HUD, menus, écrans |
@@ -139,6 +139,8 @@ Assets/
 - **Données des bâtiments** : un asset `BuildingData` par type dans `ScriptableObjects/Buildings`, nommé `Building_<Nom>` en anglais (exemple : `Building_Cannon`). Le prefab de la défense le reçoit dans le champ `Data` de son composant `Defense` (SCRUM-130).
 - **Projectiles des défenses** : dans `Prefabs/Defenses`, à côté de leur défense, nommés `Projectile_<Nom de la défense>` en anglais (exemple : `Projectile_Cannon`) (SCRUM-131).
 - **Objets de test** (fausses cibles…) : prefabs rangés dans `Scenes/Tests`, jamais dans `Prefabs` (exemple : `TestEnemy`, SCRUM-131).
+- **Données des ennemis** : un asset `EnemyData` par type dans `ScriptableObjects/Enemies`, nommé `Enemy_<Nom>` en anglais (exemple : `Enemy_Goblin`). Le menu Create > Enemies propose déjà le préfixe (SCRUM-137). Son champ `Prefab` désigne le prefab à faire apparaître (SCRUM-170).
+- **Prefabs d'ennemis** : dans `Prefabs/Enemies`, nommés `Enemy_<Nom>` en anglais. La racine est sur le layer `Enemy` et porte `Enemy` (avec son `EnemyData`), `HealthComponent`, `EnemyMovement`, `AttackComponent`, `EnemyAttack` et un `TargetingComponent` réglé sur le layer `Wall` (portée 1,5) ; le sprite, tourné vers la droite, est sur l'enfant `Visual` (SCRUM-41, SCRUM-42, SCRUM-169). Un ennemi spécial a son propre prefab : `Enemy_Sapper` remplace `AttackComponent` et `EnemyAttack` par `SapperExplosion` (SCRUM-170) ; `Enemy_Necromancer` n'a pas d'attaque et porte `NecromancerSummoner` (SCRUM-165).
 
 ---
 
@@ -253,7 +255,7 @@ Valeurs provisoires.
 
 ## 12. Documentation
 
-- Les documents de référence existent à deux endroits : dans le **Drive de l'équipe** (Google Docs « Conventions » et « Architecture ») et dans le **dépôt**, dossier `docs/` (`docs/Conventions.md`, `docs/Architecture.md`). Les deux versions doivent toujours être identiques.
-- **Un changement dans le code qui modifie ce que décrivent ces documents** (nouveau namespace, dossier, action d'Input, layer, event, composant commun, appel au GameManager…) **met à jour les documents dans la même branche que le code**, puis le même changement est reporté dans le Google Doc du Drive.
+- Les documents de référence sont dans le **dépôt**, dossier `docs/` (`docs/Conventions.md`, `docs/Architecture.md`).
+- **Un changement dans le code qui modifie ce que décrivent ces documents** (nouveau namespace, dossier, action d'Input, layer, event, composant commun, appel au GameManager…) **met à jour les documents dans la même branche que le code**.
 - Indiquer la clé Jira à côté de l'élément ajouté (ex. « (SCRUM-30) »).
 - Le fichier `CLAUDE.md` à la racine du dépôt donne ces règles à Claude Code, qui les applique automatiquement.

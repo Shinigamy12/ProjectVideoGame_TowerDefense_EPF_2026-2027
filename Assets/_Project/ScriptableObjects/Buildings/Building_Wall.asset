@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Building_Wall
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Grid.BuildingData
   _footprint: {x: 1, y: 1}
-  _isBlockingPath: 0
+  _isBlockingPath: 1
   _maxHealth: 100
   _damage: 0
   _cooldown: 1
