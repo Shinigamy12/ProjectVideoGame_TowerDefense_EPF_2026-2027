@@ -69,7 +69,7 @@ namespace _Project.Scripts.Enemies
 
             if (_attack != null && pathfinder.Tower != null && pathfinder.Tower.TryGetComponent(out IDamageable tower))
             {
-                _attack.SetTarget(tower);
+                _attack.SetTower(tower);
             }
 
             if (_movement != null)

@@ -27,12 +27,15 @@ namespace _Project.Scripts.Enemies
         private bool _hasTarget;
         private bool _isBlocked;
         private bool _hasReachedTower;
+        private bool _hasReachedWall;
         private bool _isMoving;
         private Vector3 _moveDirection;
 
         public float MoveSpeed => _moveSpeed;
+        // Aucun chemin ne mène à la tour : l'ennemi se dirige vers le mur le plus proche (SCRUM-169)
         public bool IsBlocked => _isBlocked;
         public bool HasReachedTower => _hasReachedTower;
+        public bool HasReachedWall => _hasReachedWall;
         public bool IsMoving => _isMoving;
 
         // Direction de marche dans le plan XZ (longueur 1), même à l'arrêt : la dernière direction suivie
@@ -113,7 +116,7 @@ namespace _Project.Scripts.Enemies
             if ((target - newPosition).sqrMagnitude <= ArrivalThreshold * ArrivalThreshold)
             {
                 RequestNextWaypoint();
-                if (_hasReachedTower || _isBlocked)
+                if (!_hasTarget)
                 {
                     _isMoving = false;
                 }
@@ -131,28 +134,42 @@ namespace _Project.Scripts.Enemies
         {
             if (_pathfinder == null || _hasReachedTower) return;
 
-            if (!_pathfinder.TryGetNextWaypoint(transform.position, out Vector3 waypoint))
+            if (_pathfinder.TryGetNextWaypoint(transform.position, out Vector3 waypoint))
             {
-                // Aucun chemin vers la tour : l'ennemi s'arrête (attaque du mur le plus proche : SCRUM-169)
-                _isBlocked = true;
-                _hasTarget = false;
+                _isBlocked = false;
+                _hasReachedWall = false;
+
+                // Seule une case d'arrivée, au pied de la tour, renvoie son propre centre : l'ennemi y est arrivé (attaque : EnemyAttack)
+                _hasReachedTower = IsOnWaypoint(waypoint);
+                SetTarget(waypoint, !_hasReachedTower);
                 return;
             }
 
-            _isBlocked = false;
+            // Aucun chemin vers la tour : l'ennemi rejoint le mur le plus proche pour le casser (SCRUM-169)
+            _isBlocked = true;
+            if (_pathfinder.TryGetNextWaypointToWall(transform.position, out waypoint))
+            {
+                _hasReachedWall = IsOnWaypoint(waypoint);
+                SetTarget(waypoint, !_hasReachedWall);
+                return;
+            }
 
-            // Seule une case d'arrivée, au pied de la tour, renvoie son propre centre : l'ennemi y est arrivé (attaque : EnemyAttack)
+            // Aucun mur atteignable non plus : l'ennemi reste sur place
+            _hasReachedWall = false;
+            SetTarget(default, false);
+        }
+
+        private bool IsOnWaypoint(Vector3 waypoint)
+        {
             Vector3 offset = waypoint - transform.position;
             offset.y = 0f;
-            if (offset.sqrMagnitude <= ArrivalThreshold * ArrivalThreshold)
-            {
-                _hasReachedTower = true;
-                _hasTarget = false;
-                return;
-            }
+            return offset.sqrMagnitude <= ArrivalThreshold * ArrivalThreshold;
+        }
 
-            _target = waypoint;
-            _hasTarget = true;
+        private void SetTarget(Vector3 target, bool hasTarget)
+        {
+            _target = target;
+            _hasTarget = hasTarget;
         }
 
         private void UpdateSpriteFacing()

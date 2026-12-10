@@ -107,6 +107,7 @@ GameObject:
   - component: {fileID: 4587369013466332587}
   - component: {fileID: 4933383961274369190}
   - component: {fileID: 7735543027681371523}
+  - component: {fileID: 8762950618460472428}
   m_Layer: 6
   m_Name: Enemy_Placeholder
   m_TagString: Untagged
@@ -219,3 +220,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0e04371f6ebec240a72e64bea5fe657, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Enemies.EnemyAttack
+--- !u!114 &8762950618460472428
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6870893328017222200}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f90c1aae84315e468671e92e7d0d5d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Core.Combat.TargetingComponent
+  _targetLayers:
+    serializedVersion: 2
+    m_Bits: 128
+  _targetRange: 1.5
