@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Enemy_Sapper
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Enemies.EnemyData
   _displayName: Sapeur
+  _prefab: {fileID: 2986244959974545616, guid: 4096ba8a4746ccc4ab11443faf7955c9, type: 3}
   _moveSpeed: 4
   _maxHealth: 10
-  _damage: 0
+  _damage: 50
   _cooldown: 1

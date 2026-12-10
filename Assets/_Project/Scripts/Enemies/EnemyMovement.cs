@@ -23,6 +23,11 @@ namespace _Project.Scripts.Enemies
         [Tooltip("Coché si le sprite est dessiné tourné vers la gauche (par défaut : vers la droite)")]
         [SerializeField] private bool _isSpriteFacingLeft;
 
+        [Header("Comportement")]
+        [Tooltip("Coché : l'ennemi va d'abord vers le mur le plus proche, même si un chemin mène à la tour, et vers la tour " +
+                 "seulement s'il n'y a aucun mur atteignable (sapeur, SCRUM-170)")]
+        [SerializeField] private bool _isGoingToWallsFirst;
+
         private Vector3 _target;
         private bool _hasTarget;
         private bool _isBlocked;
@@ -134,7 +139,16 @@ namespace _Project.Scripts.Enemies
         {
             if (_pathfinder == null || _hasReachedTower) return;
 
-            if (_pathfinder.TryGetNextWaypoint(transform.position, out Vector3 waypoint))
+            Vector3 waypoint;
+            if (_isGoingToWallsFirst && _pathfinder.TryGetNextWaypointToWall(transform.position, out waypoint))
+            {
+                _isBlocked = !_pathfinder.HasPath(transform.position);
+                _hasReachedWall = IsOnWaypoint(waypoint);
+                SetTarget(waypoint, !_hasReachedWall);
+                return;
+            }
+
+            if (_pathfinder.TryGetNextWaypoint(transform.position, out waypoint))
             {
                 _isBlocked = false;
                 _hasReachedWall = false;
