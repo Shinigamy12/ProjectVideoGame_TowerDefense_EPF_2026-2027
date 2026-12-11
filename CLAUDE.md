@@ -33,7 +33,7 @@ Le connecteur Jira vient du compte claude.ai (vérifier avec `/mcp`). S'il n'est
 - **Ne committer qu'une fois la tâche terminée**, pas à chaque étape. Ne pas proposer de commit intermédiaire.
 - **Commits au nom de l'utilisateur uniquement** : jamais de ligne `Co-Authored-By: Claude`, jamais de mention « généré par Claude / Claude Code » dans les commits, PR, reviews ou commentaires (réglé aussi dans `.claude/settings.json`).
 - **Demander avant de pousser** (`git push`) et avant d'ouvrir une PR.
-- **Fin de tâche** : quand la branche est terminée et validée, le skill `/terminer-tache SCRUM-XX` pousse, ouvre la PR si besoin, réunit les commits de la branche en un seul (`SCRUM-XX : …`), la merge sur `main` avec un commit de merge (`Merge pull request #… from …`), supprime la branche sur GitHub et en local, puis passe la tâche en Terminé dans Jira. Le lancer vaut validation pour toutes ces étapes.
+- **Fin de tâche** : quand la branche est terminée et validée, le skill `/terminer-tache SCRUM-XX` met la branche à jour avec `main` (rebase sur `main` ; un conflit se résout seulement après validation de l'utilisateur), réunit ses commits en un seul (`SCRUM-XX : …`), pousse, ouvre la PR si besoin, la merge sur `main` sans commit de merge (`gh pr merge --rebase`), supprime la branche sur GitHub et en local, puis passe la tâche en Terminé dans Jira. Le lancer vaut validation pour toutes ces étapes.
 - Le dépôt utilise **Git LFS** (`.gitattributes`) : vérifier que `git lfs` est installé avant de committer des binaires (images, sons, modèles).
 
 ---
