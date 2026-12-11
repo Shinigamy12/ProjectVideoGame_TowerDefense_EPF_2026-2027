@@ -612,8 +612,59 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 913491135672859132, guid: bb6de332f386379469c07910be5d2f04, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4462206590854835118}
+    - targetCorrespondingSourceObject: {fileID: 913491135672859132, guid: bb6de332f386379469c07910be5d2f04, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4462206590854835119}
   m_SourcePrefab: {fileID: 100100000, guid: bb6de332f386379469c07910be5d2f04, type: 3}
+--- !u!1 &4462206590854835117 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 913491135672859132, guid: bb6de332f386379469c07910be5d2f04, type: 3}
+  m_PrefabInstance: {fileID: 4462206590854835116}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &4462206590854835118
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4462206590854835117}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92ba681a7482cc94eb43fdb857231b0f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Weapons.WeaponInventory
+  _weaponPrefabs:
+  - {fileID: 2275238095738920674, guid: 0a3dff0866f17ff43998dbee94263740, type: 3}
+  - {fileID: 2889877601642060103, guid: a58fc006ae10f254892308a0e159c164, type: 3}
+  _weaponParent: {fileID: 0}
+--- !u!114 &4462206590854835119
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4462206590854835117}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 935dfa6ef03a7ff4ea821d0130c957c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Weapons.WeaponController
+  _inventory: {fileID: 4462206590854835118}
+  _camera: {fileID: 860961996}
+  _buildingPlacer: {fileID: 0}
+  _attackAction: {fileID: 1120369429361536294, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  _pointAction: {fileID: 8006459877425279140, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  _previousAction: {fileID: 2411907206095950430, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  _nextAction: {fileID: 7476244043514120974, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  _slotActions:
+  - {fileID: 8280905114677219448, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  - {fileID: -4320364272389693790, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  - {fileID: 2095466009637074944, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  - {fileID: 6386240893143550597, guid: 052faaac586de48259a63d0c4782560b, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
