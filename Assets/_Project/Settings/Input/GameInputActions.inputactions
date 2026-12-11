@@ -115,6 +115,16 @@
                     "interactions": "",
                     "initialStateCheck": false,
                     "priority": 0
+                },
+                {
+                    "name": "NextPhase",
+                    "type": "Button",
+                    "id": "62a56f6c-e854-4b7e-b5e3-e4c1aa227499",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
                 }
             ],
             "bindings": [
@@ -390,6 +400,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "BuildCancel",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "a3e778f1-9ff4-48d6-b186-f3499e42b8a2",
+                    "path": "<Keyboard>/f11",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Keyboard&Mouse",
+                    "action": "NextPhase",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

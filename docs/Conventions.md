@@ -140,6 +140,7 @@ Assets/
 - **Projectiles des défenses** : dans `Prefabs/Defenses`, à côté de leur défense, nommés `Projectile_<Nom de la défense>` en anglais (exemple : `Projectile_Cannon`) (SCRUM-131).
 - **Objets de test** (fausses cibles…) : prefabs rangés dans `Scenes/Tests`, jamais dans `Prefabs` (exemple : `TestEnemy`, SCRUM-131).
 - **Données des ennemis** : un asset `EnemyData` par type dans `ScriptableObjects/Enemies`, nommé `Enemy_<Nom>` en anglais (exemple : `Enemy_Goblin`). Le menu Create > Enemies propose déjà le préfixe (SCRUM-137). Son champ `Prefab` désigne le prefab à faire apparaître (SCRUM-170).
+- **Données des vagues** : un asset `WaveData` par vague dans `ScriptableObjects/Waves`, nommé `Wave_<numéro sur deux chiffres>` (exemple : `Wave_01`). Le menu Create > Enemies > Wave Data propose déjà le préfixe (SCRUM-140).
 - **Prefabs d'ennemis** : dans `Prefabs/Enemies`, nommés `Enemy_<Nom>` en anglais. La racine est sur le layer `Enemy` et porte `Enemy` (avec son `EnemyData`), `HealthComponent`, `EnemyMovement`, `AttackComponent`, `EnemyAttack` et un `TargetingComponent` réglé sur le layer `Wall` (portée 1,5) ; le sprite, tourné vers la droite, est sur l'enfant `Visual` (SCRUM-41, SCRUM-42, SCRUM-169). Un ennemi spécial a son propre prefab : `Enemy_Sapper` remplace `AttackComponent` et `EnemyAttack` par `SapperExplosion` (SCRUM-170) ; `Enemy_Necromancer` n'a pas d'attaque et porte `NecromancerSummoner` (SCRUM-165).
 
 ---
@@ -185,7 +186,7 @@ Le dépôt utilise le `.gitignore` Unity standard. Ne jamais versionner les doss
 
 - Tous les contrôles sont définis dans un seul fichier d'actions : `Settings/Input/GameInputActions`. Il est déclaré comme *Project-wide Actions* (Project Settings > Input System Package), donc ses actions sont activées automatiquement au lancement.
 - Deux maps :
-  - `Gameplay` : `Move`, `Attack`, `Interact`, `Previous`, `Next`, `Pause`, `InstantVictory`, `DebugDraw` (F9 : lance un tirage de cartes de test, temporaire en attendant la boucle de jeu, SCRUM-35), `Point` (position de la souris à l'écran, pour viser une case de la grille, SCRUM-13), `BuildConfirm` (clic gauche : poser la défense, SCRUM-18), `BuildCancel` (clic droit : annuler la pose, SCRUM-18). Le clic gauche est aussi lié à `Attack` : pendant une pose (`IsBuilding`), l'attaque de la sorcière devra l'ignorer..
+  - `Gameplay` : `Move`, `Attack`, `Interact`, `Previous`, `Next`, `Pause`, `InstantVictory`, `DebugDraw` (F9 : lance un tirage de cartes de test, temporaire en attendant la boucle de jeu, SCRUM-35), `NextPhase` (F11 : raccourci de test, passe à la phase suivante, SCRUM-140), `Point` (position de la souris à l'écran, pour viser une case de la grille, SCRUM-13), `BuildConfirm` (clic gauche : poser la défense, SCRUM-18), `BuildCancel` (clic droit : annuler la pose, SCRUM-18). Le clic gauche est aussi lié à `Attack` : pendant une pose (`IsBuilding`), l'attaque de la sorcière devra l'ignorer..
   - `UI` : utilisée par l'EventSystem pour les boutons et la souris. Ne pas la modifier.
 - L'ancien système (`Input.GetKey`, `Input.mousePosition`…) est désactivé dans le projet et provoque une erreur.
 - **Jamais de touche testée en dur dans un script.** Une nouvelle commande = une nouvelle action dans l'asset.
