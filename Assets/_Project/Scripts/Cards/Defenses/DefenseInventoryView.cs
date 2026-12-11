@@ -1,9 +1,11 @@
 using System.Collections.Generic;
+using _Project.Scripts.Core.Placement;
 using UnityEngine;
 
 namespace _Project.Scripts.Cards.Defenses
 {
-    // Liste des défenses à droite de l'écran : une ligne par type de bâtiment possédé, avec son compteur
+    // Liste des défenses à droite de l'écran : une ligne par type de bâtiment possédé, avec son compteur.
+    // Un clic sur une ligne lance le mode construction de la grille ; la carte est retirée une fois le bâtiment posé (SCRUM-125)
     public class DefenseInventoryView : MonoBehaviour
     {
         [Header("Références")]
@@ -13,21 +15,36 @@ namespace _Project.Scripts.Cards.Defenses
         [Tooltip("Parent des lignes, avec un Vertical Layout Group pour les empiler")]
         [SerializeField] private Transform _entryContainer;
 
+        // Unity n'affiche pas un champ typé interface : on garde un MonoBehaviour, vérifié dans OnValidate
+        [Tooltip("Composant qui implémente IBuildingPlacer (BuildingPlacer, sur l'objet de la grille)")]
+        [SerializeField] private MonoBehaviour _buildingPlacer;
+
         private readonly List<DefenseInventoryEntryView> _entries = new();
+        private BuildingCardData _selectedCard;
+
+        private IBuildingPlacer Placer => _buildingPlacer as IBuildingPlacer;
 
         private void OnEnable()
         {
             _inventory.Changed += OnInventoryChanged;
+            Placer.DefenseBuilt += OnDefenseBuilt;
+            Placer.BuildCancelled += OnBuildCancelled;
             OnInventoryChanged();
         }
 
-        private void OnDisable() => _inventory.Changed -= OnInventoryChanged;
+        private void OnDisable()
+        {
+            _inventory.Changed -= OnInventoryChanged;
+            Placer.DefenseBuilt -= OnDefenseBuilt;
+            Placer.BuildCancelled -= OnBuildCancelled;
+        }
 
         // Tout recréer suffit : il n'y a que quelques types de bâtiments
         private void OnInventoryChanged()
         {
             foreach (DefenseInventoryEntryView entry in _entries)
             {
+                entry.Clicked -= OnEntryClicked;
                 Destroy(entry.gameObject);
             }
             _entries.Clear();
@@ -36,7 +53,43 @@ namespace _Project.Scripts.Cards.Defenses
             {
                 DefenseInventoryEntryView entry = Instantiate(_entryPrefab, _entryContainer);
                 entry.Setup(card, _inventory.GetCount(card));
+                entry.Clicked += OnEntryClicked;
                 _entries.Add(entry);
+            }
+        }
+
+        // Cliquer une autre ligne pendant une pose change de défense : le placer remplace l'aperçu
+        private void OnEntryClicked(DefenseInventoryEntryView entry) => StartBuilding(entry.Card);
+
+        private void StartBuilding(BuildingCardData card)
+        {
+            _selectedCard = card;
+            Placer.StartBuilding(card.BuildingPrefab);
+            // Refusé hors de la phase de pose : le placer écrit pourquoi dans la console
+            if (!Placer.IsBuilding) _selectedCard = null;
+        }
+
+        private void OnDefenseBuilt(GameObject defense)
+        {
+            // Pose lancée par quelqu'un d'autre (testeur de la grille) : aucune carte à retirer
+            if (_selectedCard == null) return;
+
+            BuildingCardData card = _selectedCard;
+            _selectedCard = null;
+            _inventory.Remove(card);
+            // Il reste des bâtiments de ce type (une carte de murs) : on enchaîne la pose suivante
+            if (_inventory.GetCount(card) > 0) StartBuilding(card);
+        }
+
+        // Clic droit ou changement de phase : la carte reste dans l'inventaire
+        private void OnBuildCancelled() => _selectedCard = null;
+
+        private void OnValidate()
+        {
+            if (_buildingPlacer != null && _buildingPlacer is not IBuildingPlacer)
+            {
+                Debug.LogWarning($"{name} : {_buildingPlacer.GetType().Name} n'implémente pas IBuildingPlacer", this);
+                _buildingPlacer = null;
             }
         }
     }

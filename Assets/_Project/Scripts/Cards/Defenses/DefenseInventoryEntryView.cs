@@ -1,11 +1,14 @@
+using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace _Project.Scripts.Cards.Defenses
 {
-    // Une ligne de la liste des défenses : icône, nom et nombre de cartes possédées
-    public class DefenseInventoryEntryView : MonoBehaviour
+    // Une ligne de la liste des défenses : icône, nom et nombre de cartes possédées.
+    // Un clic sur la ligne lance la pose de ce bâtiment (SCRUM-125)
+    public class DefenseInventoryEntryView : MonoBehaviour, IPointerClickHandler
     {
         [Header("Références")]
         [SerializeField] private Image _iconImage;
@@ -15,6 +18,11 @@ namespace _Project.Scripts.Cards.Defenses
         private BuildingCardData _card;
 
         public BuildingCardData Card => _card;
+
+        // Seul le fond de la ligne reçoit les clics (Raycast Target), le texte et l'icône les laissent passer
+        public event Action<DefenseInventoryEntryView> Clicked;
+
+        public void OnPointerClick(PointerEventData eventData) => Clicked?.Invoke(this);
 
         public void Setup(BuildingCardData card, int count)
         {
