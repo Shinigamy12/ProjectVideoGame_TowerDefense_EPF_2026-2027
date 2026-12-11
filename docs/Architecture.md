@@ -28,7 +28,7 @@ La pause n'est pas une phase : pendant la pause, la phase ne change pas.
 
 - Système de cartes → EndDrawing(), quand les tirages sont finis.
 - Bouton « Lancer la vague » → StartWave().
-- Gestionnaire de vagues → EndWave(), quand la vague est finie.
+- Gestionnaire de vagues (`WaveManager`, SCRUM-79) → EndWave(), quand tous les ennemis de la vague sont apparus et qu'il n'en reste plus en vie, invocations comprises.
 - Tour détruite → TriggerDefeat() (à brancher dans SCRUM-25).
 - Menu pause → SetPaused(true) ou SetPaused(false).
 - Écran de choix des cartes → SetGameplayFrozen(true) à l'ouverture, SetGameplayFrozen(false) au choix (SCRUM-29). Ce n'est pas une pause : pas de `PauseChanged`, donc pas de menu pause ni de son coupé.
@@ -57,7 +57,8 @@ Technique : events C# (`event Action<T>`). Les UnityEvent sont réservés aux bo
 | `PauseChanged` | GameManager | Menu pause, sons, tout ce qui doit se figer | `bool` (en pause ou non) | Global |
 | `DamageTaken` | `HealthComponent` (SCRUM-171) | Tour → HUD (barre de PV), feedbacks de dégâts | Dégâts reçus + PV restants (`float`, `float`) | Instance |
 | `Died` | `HealthComponent` (SCRUM-171) | Tour → script de la tour, qui appelle `TriggerDefeat()`. Ennemi → `Enemy` (se détruit, SCRUM-128) et gestionnaire de vagues. Mur → `Defense` (se détruit) et grille (libérer ses cases, SCRUM-168) | Le `HealthComponent` qui est mort | Instance |
-| `EnemyKilled` | Gestionnaire de vagues (relais des `Died`) | Score, HUD | L'ennemi tué (ou son type, si le score en dépend) | Global |
+| `EnemyKilled` | Gestionnaire de vagues, `WaveManager` (relais des `Died`, SCRUM-79) | Score, HUD | L'ennemi tué (`Enemy`) | Global |
+| `WaveCleared` | Gestionnaire de vagues, `WaveManager` (SCRUM-79) | Sons, feedbacks de fin de vague (émis juste avant `EndWave()`) | Rien | Global |
 | `CardsDrawn` | `CardDrawer` (SCRUM-28) | Interface de choix (SCRUM-29, afficher les cartes proposées), testeur du tirage | Les cartes tirées (`IReadOnlyList<CardData>`) | Global |
 | `CardPicked` | `CardChoiceScreen` (SCRUM-29) | Son, feedbacks (l'effet est déjà appliqué par `CardChoiceScreen` avant l'event, SCRUM-124) | La `CardData` choisie | Global |
 | `Changed` | `DefenseInventory` (SCRUM-30) | Liste des défenses à droite (`DefenseInventoryView`) | Rien : relire `Cards` et `GetCount` | Global |
@@ -298,6 +299,19 @@ Les valeurs sont des valeurs de départ, réglées dans les données des ennemis
 - **Ex de la sorcière** : attaque la tour. Toutes les 10 s, elle invoque **5 trolls et 10 araignées**.
 - **Fin d'une vague de boss** : comme pour les autres vagues, la vague se termine quand il ne reste **plus aucun ennemi**, boss et invocations compris.
 
+### Gestionnaire de vagues (SCRUM-79)
+
+`WaveManager` (code dans `Scripts/Enemies`), objet unique de la scène, sans Singleton. Réglages : le calcul du chemin (`EnemyPathfinder`), les points d'apparition (`Transform`, un tiré au hasard pour chaque ennemi ; dans la bordure cachée, jamais en bas, côté caméra) et la liste des vagues (`WaveData`, l'élément 0 est la manche 1).
+
+- **Début** : à `PhaseChanged` vers `WaveDefense`, il lance la vague de `CurrentRound`, une image plus tard. Chaque groupe suit son `StartDelay` et son `SpawnInterval` avec le temps du jeu : la pause et le choix des cartes figent les apparitions.
+- **Manche sans vague** : une manche au-delà de la liste reprend la dernière vague, avec un avertissement (en attendant les 20 vagues, SCRUM-141). Liste vide : la vague se termine sans ennemi.
+- **Création d'un ennemi** : `Instantiate` du prefab du type (`data.Prefab`), `SetData`, puis `Initialize(pathfinder)` (voir « Ennemi, PV et mort »).
+- **Comptage** : il s'abonne au `Died` de chaque ennemi créé, et au `Summoned` de la nécromancienne pour compter aussi ses invocations. À chaque mort, il émet `EnemyKilled`.
+- **Fin** : quand tous les ennemis de la vague sont apparus et qu'aucun n'est plus en vie, il émet `WaveCleared` puis appelle `EndWave()`.
+- **Sortie de phase** (raccourci F11, défaite) : les apparitions s'arrêtent, les ennemis déjà là restent.
+- **À lire** : `IsWaveRunning`, `AliveCount`.
+- **Exemple et test** : dans `Test_Bastien` (objet `WaveManager`, avec `Wave_01` et trois points d'apparition), en mode Play : F11 jusqu'à la vague, les ennemis apparaissent ; clic droit sur le composant > « Test : tuer les ennemis en vie » termine la vague et passe à la manche suivante.
+
 ### Chemin vers la tour (SCRUM-40)
 
 `EnemyPathfinder` (code dans `Scripts/Enemies`), objet unique de la scène, sans Singleton. Réglages : la grille (`GridComponent`) et le `Transform` de la tour centrale (lisible avec `Tower`). Les ennemis qui en ont besoin reçoivent une référence de leur créateur (gestionnaire de vagues).
@@ -359,7 +373,7 @@ Boss de la vague 10. Prefab dédié `Prefabs/Enemies/Enemy_Necromancer` : même 
 - **Arrêt pendant l'invocation** : elle s'immobilise 0,75 s avant et 0,75 s après chaque invocation (Pause Before, Pause After, via `SetHeld`). Le délai suivant repart après l'arrêt.
 - **Plafond** : Max Alive limite le nombre d'invoqués vivants en même temps ; 0 (par défaut) = pas de plafond. `AliveCount` donne le nombre d'invoqués vivants.
 - **Jeu figé** : le délai suit `Time.deltaTime`, il est figé pendant la pause et le choix des cartes.
-- **Fin de vague** : `Summoned` (event d'instance, l'ennemi invoqué) permet au gestionnaire de vagues (SCRUM-79, pas encore fait) de compter les squelettes et d'écouter leur `Died` : la vague se termine quand il ne reste plus personne, boss et invocations compris.
+- **Fin de vague** : `Summoned` (event d'instance, l'ennemi invoqué) permet au gestionnaire de vagues (`WaveManager`, SCRUM-79) de compter les squelettes et d'écouter leur `Died` : la vague se termine quand il ne reste plus personne, boss et invocations compris.
 - **Test** : dans `Test_Tristan`, en mode Play, sur `EnemySpawner`, *Selected Index* à 8 et « Faire apparaître le type choisi ». Elle apparaît dans la bordure, marche jusqu'à 20 cases de la tour et invoque des squelettes toutes les 10 s.
 
 ### Ennemi, PV et mort (SCRUM-128)
