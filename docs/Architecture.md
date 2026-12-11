@@ -32,6 +32,7 @@ La pause n'est pas une phase : pendant la pause, la phase ne change pas.
 - Tour détruite → TriggerDefeat() (à brancher dans SCRUM-25).
 - Menu pause → SetPaused(true) ou SetPaused(false).
 - Écran de choix des cartes → SetGameplayFrozen(true) à l'ouverture, SetGameplayFrozen(false) au choix (SCRUM-29). Ce n'est pas une pause : pas de `PauseChanged`, donc pas de menu pause ni de son coupé.
+- Raccourci de test F11 (`NextPhaseCheat`, action `NextPhase`, dans `Scripts/Core/Cheats`) → selon la phase : EndDrawing(), StartWave() ou EndWave() (SCRUM-140). Ignoré pendant la pause, un choix de carte et après la fin de partie. Les ennemis encore en vie restent sur le plateau.
 
 Un appel au mauvais moment est ignoré : on ne peut pas lancer une vague pendant le tirage.
 
@@ -280,6 +281,16 @@ Les valeurs sont des valeurs de départ, réglées dans les données des ennemis
 - **Ce qui n'est pas dans les données** : les particularités (arrivée en groupe, invocations, explosion du sapeur, arrêt de la nécromancienne) viendront avec le comportement de chaque ennemi.
 - **Appliquer les données** : comme `Defense` pour les bâtiments, celui qui crée l'ennemi appelle `SetMaxHealth` sur son `HealthComponent`, et `SetDamage` / `SetCooldown` sur son `AttackComponent` (PV des ennemis : SCRUM-128). La vitesse est lue par le déplacement (SCRUM-41).
 - **Exemple et test** : `EnemyDataTester` (liste des types à tester dans l'inspector). Clic droit sur le composant : « Afficher les types d'ennemis » écrit les stats dans la console ; « Appliquer le type choisi à la cible » (en mode Play) applique le type choisi au `HealthComponent` et à l'`AttackComponent` de l'ennemi de test. Un nouveau type se crée avec Create > Enemies > Enemy Data.
+
+### Vagues en données (SCRUM-140)
+
+`WaveData` (ScriptableObject, menu Create > Enemies > Wave Data, code dans `Scripts/Enemies`), un asset par vague dans `ScriptableObjects/Waves`, nommé `Wave_<numéro>`. Il décrit la composition d'une vague sans rien faire apparaître : c'est le gestionnaire de vagues (SCRUM-79) qui le lit.
+
+- **Groupes** (`Groups`, liste de `WaveGroup`) : un groupe = des ennemis du même type. Champs : le type (`Enemy`, un `EnemyData`), le nombre (`Count`, au moins 1), le délai avant le premier ennemi depuis le début de la vague (`StartDelay`, en secondes) et le délai entre deux ennemis du groupe (`SpawnInterval`, en secondes ; 0 = tout le groupe arrive en même temps, comme les serpents). Les groupes démarrent chacun à leur délai : ils peuvent se chevaucher.
+- **À lire** : `TotalEnemyCount` (ennemis prévus, sans les invocations) ; `WaveGroup.LastSpawnTime` (moment où apparaît le dernier ennemi du groupe).
+- **Pas dans les données** : le point d'apparition, choisi par le gestionnaire de vagues (points à décider avec le level design, SCRUM-141), et la liste des vagues par manche (SCRUM-79).
+- **Vérification** : un groupe sans type d'ennemi écrit un avertissement dans la console.
+- **Exemple et test** : `Wave_01` (provisoire : 5 gobelins, un toutes les 2 s, puis 3 serpents ensemble à 10 s ; la vraie composition des 20 manches viendra avec SCRUM-141). Clic droit sur l'asset dans l'inspector > « Afficher la composition » écrit chaque groupe et le moment de la dernière apparition dans la console.
 
 - **Murs** : par défaut, aucun ennemi n'attaque les murs, ils les contournent. Si aucun chemin ne mène à la tour centrale, tous les ennemis attaquent le mur le plus proche (SCRUM-169).
 - **Sapeur** : se dirige vers le mur le plus proche (vers la tour centrale s'il n'y a aucun mur). Au contact, il explose : le mur et les murs des **8 cases voisines** sont détruits instantanément, et le sapeur meurt. Sans mur, il explose sur la tour (50 dégâts) et meurt (SCRUM-170, voir « Sapeur » plus bas).
