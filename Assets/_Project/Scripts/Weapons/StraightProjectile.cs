@@ -1,0 +1,76 @@
+using System.Collections.Generic;
+using _Project.Scripts.Core.Combat;
+using _Project.Scripts.Core.Health;
+using UnityEngine;
+
+namespace _Project.Scripts.Weapons
+{
+    // Tir en ligne droite des armes de la sorcière : direction fixe, vitesse constante, à plat (la hauteur ne change pas).
+    // L'impact est cherché par un SphereCast entre la position précédente et la nouvelle : un tir rapide ne traverse
+    // pas une cible entre deux images. Max Hits > 1 : le tir traverse les ennemis (Desert Eagle).
+    public class StraightProjectile : Projectile
+    {
+        [Header("Ligne droite")]
+        [Tooltip("Layers des cibles touchées (Enemy)")]
+        [SerializeField] private LayerMask _targetLayers;
+        [Tooltip("Rayon de la zone d'impact autour du tir, en unités")]
+        [SerializeField, Min(0.01f)] private float _hitRadius = 0.3f;
+        [Tooltip("Nombre de cibles touchées avant de disparaître (1 = s'arrête à la première)")]
+        [SerializeField, Min(1)] private int _maxHits = 1;
+
+        private readonly HashSet<IDamageable> _alreadyHit = new();
+        private readonly RaycastHit[] _hits = new RaycastHit[16];
+        private AttackComponent _attack;
+        private Vector3 _direction;
+        private float _speedMultiplier = 1f;
+        private int _hitCount;
+
+        // speedMultiplier : 1 + bonus de vitesse du tir (amélioration ProjectileSpeed de l'arme)
+        public void Launch(AttackComponent attack, Vector3 direction, float speedMultiplier = 1f)
+        {
+            Initialize(attack);
+            _attack = attack;
+            direction.y = 0f;
+            _direction = direction.sqrMagnitude > 0.0001f ? direction.normalized : Vector3.forward;
+            _speedMultiplier = Mathf.Max(0.1f, speedMultiplier);
+            _hitCount = 0;
+            _alreadyHit.Clear();
+        }
+
+        protected override void Move()
+        {
+            Vector3 start = transform.position;
+            float distance = Speed * _speedMultiplier * Time.deltaTime;
+            transform.position = start + _direction * distance;
+
+            int count = Physics.SphereCastNonAlloc(start, _hitRadius, _direction, _hits, distance, _targetLayers,
+                QueryTriggerInteraction.Ignore);
+            if (count == 0) return;
+
+            // SphereCastNonAlloc ne trie pas : on touche les cibles dans l'ordre où le tir les rencontre
+            System.Array.Sort(_hits, 0, count, HitDistanceComparer.Instance);
+
+            for (int i = 0; i < count; i++)
+            {
+                var target = _hits[i].collider.GetComponentInParent<IDamageable>();
+                if (target == null || !target.IsAlive || !_alreadyHit.Add(target)) continue;
+
+                _hitCount++;
+                if (_hitCount >= _maxHits)
+                {
+                    // Dernière cible : HitTarget inflige les dégâts et fait disparaître le tir
+                    HitTarget(target);
+                    return;
+                }
+
+                if (_attack != null) _attack.DealDamage(target);
+            }
+        }
+
+        private class HitDistanceComparer : IComparer<RaycastHit>
+        {
+            public static readonly HitDistanceComparer Instance = new();
+            public int Compare(RaycastHit a, RaycastHit b) => a.distance.CompareTo(b.distance);
+        }
+    }
+}

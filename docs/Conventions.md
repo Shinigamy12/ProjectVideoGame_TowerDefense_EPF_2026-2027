@@ -138,6 +138,7 @@ Assets/
 - **Prefabs de défenses** : dans `Prefabs/Defenses`, nommés `Defense_<Nom>` en anglais (exemple : `Defense_Cannon`). La racine porte le composant `Defense` (SCRUM-15).
 - **Données des bâtiments** : un asset `BuildingData` par type dans `ScriptableObjects/Buildings`, nommé `Building_<Nom>` en anglais (exemple : `Building_Cannon`). Le prefab de la défense le reçoit dans le champ `Data` de son composant `Defense` (SCRUM-130).
 - **Projectiles des défenses** : dans `Prefabs/Defenses`, à côté de leur défense, nommés `Projectile_<Nom de la défense>` en anglais (exemple : `Projectile_Cannon`) (SCRUM-131).
+- **Prefabs d'armes** : dans `Prefabs/Weapons`, nommés `Weapon_<Nom>` en anglais (exemple : `Weapon_MagicWand`). La racine porte la sous-classe de `Weapon` et son `AttackComponent`. Leurs tirs sont à côté, nommés `Projectile_<Nom de l'arme>` (exemple : `Projectile_MagicWand`) (SCRUM-183).
 - **Objets de test** (fausses cibles…) : prefabs rangés dans `Scenes/Tests`, jamais dans `Prefabs` (exemple : `TestEnemy`, SCRUM-131).
 - **Données des ennemis** : un asset `EnemyData` par type dans `ScriptableObjects/Enemies`, nommé `Enemy_<Nom>` en anglais (exemple : `Enemy_Goblin`). Le menu Create > Enemies propose déjà le préfixe (SCRUM-137). Son champ `Prefab` désigne le prefab à faire apparaître (SCRUM-170).
 - **Données des vagues** : un asset `WaveData` par vague dans `ScriptableObjects/Waves`, nommé `Wave_<numéro sur deux chiffres>` (exemple : `Wave_01`). Le menu Create > Enemies > Wave Data propose déjà le préfixe (SCRUM-140).
