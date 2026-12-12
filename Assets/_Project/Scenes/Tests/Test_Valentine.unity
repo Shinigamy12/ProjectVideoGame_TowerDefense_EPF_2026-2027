@@ -810,7 +810,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Weapons.WeaponInventory
   _weaponPrefabs:
   - {fileID: 4693622968643957817, guid: 2320c5612b0a28a4a8995398c3d5480d, type: 3}
-  - {fileID: 2889877601642060103, guid: a58fc006ae10f254892308a0e159c164, type: 3}
+  - {fileID: 3868600308446990466, guid: db67e623d27ac2c4b9a97d47a38e4e21, type: 3}
   _weaponParent: {fileID: 0}
 --- !u!114 &4462206590854835119
 MonoBehaviour:
