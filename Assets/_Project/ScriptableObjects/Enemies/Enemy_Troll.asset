@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: Enemy_Troll
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Enemies.EnemyData
   _displayName: Troll
-  _prefab: {fileID: 4587369013466332587, guid: b157378c88d23cb46945b98838ae4db7, type: 3}
+  _prefab: {fileID: 4587369013466332587, guid: f9a8eb22688e4d747837cd37f6abb355, type: 3}
   _moveSpeed: 1.5
-  _radius: 0.8
+  _radius: 1
   _maxHealth: 600
   _damage: 50
   _cooldown: 2
