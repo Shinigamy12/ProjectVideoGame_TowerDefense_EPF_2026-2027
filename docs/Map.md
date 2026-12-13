@@ -1,6 +1,6 @@
 # Map unique (SCRUM-138)
 
-Design de l'unique carte du jeu. Ce document sert de référence pour la construction dans Unity (SCRUM-139), le décor et le post-processing (SCRUM-81) et la composition des vagues (SCRUM-141).
+Design de l'unique carte du jeu. Ce document sert de référence pour la construction dans Unity (SCRUM-139), le décor (SCRUM-81) et la composition des vagues (SCRUM-141).
 
 ![Plan de la map](map_design.png)
 
@@ -63,6 +63,6 @@ Calculée avec la même règle que `EnemyPathfinder` (8 directions, diagonale à
 
 ## 5. Pour la suite
 
-- **SCRUM-139 (construction)** : fait dans `Test_Tristan` (la scène de jeu `SampleScene` est encore vide). Zones du §2 saisies dans la grille, points d'apparition du §3 placés sous `EnemySpawner`, et sol provisoire `MapGround` : le sprite `Sprites/Map_Ground` (le plan sans texte, 16 px par case, 1472 × 960 px), posé à plat sur le sol (rotation X 90°, Y = 0,02, *Order in Layer* −100, pour passer sous les ennemis et les défenses). À reporter dans la scène de jeu quand elle sera montée.
-- **SCRUM-81 (décor)** : peindre l'image du sol d'après le plan (Conventions §11 : décor peint sur le sol, le moins de sprites possible). Si un élément qui bloque bouge, mettre à jour le §2.
+- **SCRUM-139 (construction)** : fait dans `Test_Tristan` (la scène de jeu `SampleScene` est encore vide). Zones du §2 saisies dans la grille, points d'apparition du §3 placés sous `EnemySpawner`, et sol `MapGround` : le sprite `Sprites/Map_Ground` (le plan sans texte, 16 px par case, 1472 × 960 px), posé à plat sur le sol (rotation X 90°, Y = 0,02, *Order in Layer* −100, pour passer sous les ennemis et les défenses). À reporter dans la scène de jeu quand elle sera montée.
+- **SCRUM-81 (décor)** : le sol `Map_Ground` est le décor définitif de la map, peint d'après le plan (Conventions §11 : décor peint sur le sol, le moins de sprites possible). Pas de post-processing (abandonné). Si un élément qui bloque bouge, mettre à jour le §2 et l'image du sol ensemble.
 - **SCRUM-141 (vagues)** : les ennemis rapides (serpents, araignées, sapeurs) par l'ouest et l'est arrivent vite ; le nord sert à décaler une partie de la vague.
