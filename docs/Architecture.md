@@ -55,7 +55,7 @@ Technique : events C# (`event Action<T>`). Les UnityEvent sont réservés aux bo
 | `PhaseChanged` | GameManager | Cartes (lancer le tirage), grille (activer la pose), vagues (lancer le spawn), UI (bouton « Lancer la vague », écrans victoire / défaite), son | La nouvelle `GamePhase` | Global |
 | `RoundStarted` | GameManager | HUD (numéro de manche), vagues (choisir la vague de la manche) | Le numéro de manche (`int`) | Global |
 | `PauseChanged` | GameManager | Menu pause, sons, tout ce qui doit se figer | `bool` (en pause ou non) | Global |
-| `DamageTaken` | `HealthComponent` (SCRUM-171) | Tour → HUD (jauge des PV, `TowerHealthBar`, SCRUM-142), image de la tour (`TowerDamageVisual`, SCRUM-98), feedbacks de dégâts | Dégâts reçus + PV restants (`float`, `float`) | Instance |
+| `DamageTaken` | `HealthComponent` (SCRUM-171) | Tour → HUD (barre de PV), feedbacks de dégâts | Dégâts reçus + PV restants (`float`, `float`) | Instance |
 | `Died` | `HealthComponent` (SCRUM-171) | Tour → script de la tour, qui appelle `TriggerDefeat()`. Ennemi → `Enemy` (se détruit, SCRUM-128) et gestionnaire de vagues. Mur → `Defense` (se détruit) et grille (libérer ses cases, SCRUM-168) | Le `HealthComponent` qui est mort | Instance |
 | `EnemyKilled` | Gestionnaire de vagues, `WaveManager` (relais des `Died`, SCRUM-79) | Score, HUD | L'ennemi tué (`Enemy`) | Global |
 | `WaveCleared` | Gestionnaire de vagues, `WaveManager` (SCRUM-79) | Sons, feedbacks de fin de vague (émis juste avant `EndWave()`) | Rien | Global |
@@ -485,3 +485,13 @@ Le code est dans `Scripts/UI`, le prefab dans `Prefabs/UI/HUD`. Le HUD est un Ca
 - **EventSystem** : une scène avec le HUD a un EventSystem dont l'*Input System UI Input Module* pointe vers `GameInputActions` (Conventions, section 7).
 - **Test** : en mode Play, clic droit sur le `TowerDamageVisual` de la tour > « Test : retirer 35 % des PV » : la jauge passe à 65 / 100, puis 30 / 100, puis 0 / 100 (défaite).
 - **À venir** : manche, phase et bouton « Lancer la vague » (SCRUM-143), dans le même Canvas. `RoundPhaseDisplay` (SCRUM-108) est l'affichage de test de la manche et de la phase.
+
+---
+
+## 18. Visuel de la sorcière (SCRUM-104, SCRUM-179)
+
+Prefab `Witch` (déplacement : `PlayerMovement`, SCRUM-5). Sprite sur l'enfant `Visual` : `Sprites/Witch` (chapeau pointu, robe violette, bas rayés, mains libres : les armes s'affichent à part ; tournée vers la droite ; 66 × 134 px à 64 px par case, pivot en bas).
+
+- **`WitchAnimator`** (code dans `Scripts/Player`), sur la racine à côté de `PlayerMovement`. Marche : deux images (*Walk Frames* : `Witch` puis `Witch_Walk`, même cadre, trait redessiné et petit saut) jouées en boucle tant que `PlayerMovement.IsMoving` est vrai, toutes les *Walk Frame Duration* secondes (0,15 s) ; la première image à l'arrêt. Orientation : le sprite est retourné (`flipX`) quand la sorcière va vers la gauche (`MoveDirection.x`), et garde son côté à l'arrêt ou en déplacement purement vertical. Case *Is Sprite Facing Left* si un futur sprite est dessiné tourné vers la gauche.
+- **Test** : dans `Test_Valentine`, en mode Play, déplacer la sorcière (action `Move`) : elle marche et se tourne vers la gauche ou la droite.
+- **Pas changé** : les limites de déplacement de `PlayerMovement` (zone de 20 × 12 cases autour de la tour, d'avant la map de SCRUM-138).
