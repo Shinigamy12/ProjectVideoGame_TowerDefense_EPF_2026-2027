@@ -106,6 +106,7 @@ GameObject:
   - component: {fileID: 1777107596016014138}
   - component: {fileID: 935584507323030234}
   - component: {fileID: 6686675726368139141}
+  - component: {fileID: 7060859193292825720}
   m_Layer: 6
   m_Name: Enemy_Necromancer
   m_TagString: Untagged
@@ -216,3 +217,22 @@ MonoBehaviour:
   _maxAlive: 0
   _pauseBefore: 0.75
   _pauseAfter: 0.75
+--- !u!114 &7060859193292825720
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3803626955642367633}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d541f6a31465416f9c5dd88aaebf3b71, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Enemies.EnemyAnimator
+  _sprite: {fileID: 255586301553123370}
+  _walkFrames:
+  - {fileID: 21300000, guid: e81912a388f04fc3b0dabedc6d329e2f, type: 3}
+  - {fileID: 21300000, guid: 401a4cd963d34634944bb9a6c58771de, type: 3}
+  _walkFrameDuration: 0.3
+  _deathSprite: {fileID: 21300000, guid: 414e917f1c1d4922b673da43f6e8308a, type: 3}
+  _deathDuration: 0.7

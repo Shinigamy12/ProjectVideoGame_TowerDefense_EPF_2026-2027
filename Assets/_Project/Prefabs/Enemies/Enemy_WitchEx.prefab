@@ -109,6 +109,7 @@ GameObject:
   - component: {fileID: 7735543027681371523}
   - component: {fileID: 8762950618460472428}
   - component: {fileID: 8015723228785820979}
+  - component: {fileID: 6542339147607012676}
   m_Layer: 6
   m_Name: Enemy_WitchEx
   m_TagString: Untagged
@@ -264,3 +265,22 @@ MonoBehaviour:
   _maxAlive: 0
   _pauseBefore: 0.75
   _pauseAfter: 0.75
+--- !u!114 &6542339147607012676
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6870893328017222200}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d541f6a31465416f9c5dd88aaebf3b71, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Enemies.EnemyAnimator
+  _sprite: {fileID: 8238900274255504209}
+  _walkFrames:
+  - {fileID: 21300000, guid: b82f131a393148318ed3b22543895667, type: 3}
+  - {fileID: 21300000, guid: 4a45bea99f4c412caf182a5627cd8ffe, type: 3}
+  _walkFrameDuration: 0.25
+  _deathSprite: {fileID: 21300000, guid: fb523f6bfd5a4ccd83cc60092e860fb9, type: 3}
+  _deathDuration: 0.7

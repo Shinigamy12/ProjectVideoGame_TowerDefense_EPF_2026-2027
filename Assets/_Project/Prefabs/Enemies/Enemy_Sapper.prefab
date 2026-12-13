@@ -107,6 +107,7 @@ GameObject:
   - component: {fileID: 2986244959974545616}
   - component: {fileID: 1063542377110699819}
   - component: {fileID: 1494107376312564513}
+  - component: {fileID: 3631492103910984638}
   m_Layer: 6
   m_Name: Enemy_Sapper
   m_TagString: Untagged
@@ -226,3 +227,22 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 128
   _areaSize: 3
+--- !u!114 &3631492103910984638
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8970626158013898861}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d541f6a31465416f9c5dd88aaebf3b71, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Enemies.EnemyAnimator
+  _sprite: {fileID: 2513173612727863493}
+  _walkFrames:
+  - {fileID: 21300000, guid: c25eb499cf354ae790cf591b06a592b0, type: 3}
+  - {fileID: 21300000, guid: 272fd7bf9c8c413f941fa62b7311e43d, type: 3}
+  _walkFrameDuration: 0.12
+  _deathSprite: {fileID: 21300000, guid: 68c0b901260440278b1d41aa52982eb6, type: 3}
+  _deathDuration: 0.4
