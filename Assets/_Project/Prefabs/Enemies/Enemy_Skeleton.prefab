@@ -108,6 +108,7 @@ GameObject:
   - component: {fileID: 4933383961274369190}
   - component: {fileID: 7735543027681371523}
   - component: {fileID: 8762950618460472428}
+  - component: {fileID: 4417844368239581929}
   m_Layer: 6
   m_Name: Enemy_Skeleton
   m_TagString: Untagged
@@ -239,3 +240,22 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 128
   _targetRange: 1.5
+--- !u!114 &4417844368239581929
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6870893328017222200}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d541f6a31465416f9c5dd88aaebf3b71, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Enemies.EnemyAnimator
+  _sprite: {fileID: 8238900274255504209}
+  _walkFrames:
+  - {fileID: 21300000, guid: 1ccc98f2a49e4e9b9ed0c2e31310078c, type: 3}
+  - {fileID: 21300000, guid: 14c7a6fd3f354f3aa7ca3548b85bd3c2, type: 3}
+  _walkFrameDuration: 0.25
+  _deathSprite: {fileID: 21300000, guid: 6db9051934f6456092b019f1825052cb, type: 3}
+  _deathDuration: 0.7

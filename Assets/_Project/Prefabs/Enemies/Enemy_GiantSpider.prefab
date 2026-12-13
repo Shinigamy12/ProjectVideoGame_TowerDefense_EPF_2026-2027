@@ -108,6 +108,7 @@ GameObject:
   - component: {fileID: 4933383961274369190}
   - component: {fileID: 7735543027681371523}
   - component: {fileID: 8762950618460472428}
+  - component: {fileID: 7089677622921382688}
   m_Layer: 6
   m_Name: Enemy_GiantSpider
   m_TagString: Untagged
@@ -239,3 +240,22 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 128
   _targetRange: 1.5
+--- !u!114 &7089677622921382688
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6870893328017222200}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d541f6a31465416f9c5dd88aaebf3b71, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Enemies.EnemyAnimator
+  _sprite: {fileID: 8238900274255504209}
+  _walkFrames:
+  - {fileID: 21300000, guid: 3d362abe6ff6496f906eabb906638406, type: 3}
+  - {fileID: 21300000, guid: 42390e6160d448a9a96452bfb6e733bc, type: 3}
+  _walkFrameDuration: 0.12
+  _deathSprite: {fileID: 21300000, guid: cc5ccc1526fc4672995157426f061c19, type: 3}
+  _deathDuration: 0.7

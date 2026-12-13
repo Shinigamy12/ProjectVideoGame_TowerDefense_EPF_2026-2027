@@ -5,7 +5,7 @@ using UnityEngine;
 namespace _Project.Scripts.Enemies
 {
     // Racine de chaque ennemi : porte son type (EnemyData) et l'applique aux autres composants de l'objet,
-    // comme Defense pour les bâtiments. Détruit l'ennemi à sa mort (SCRUM-128).
+    // comme Defense pour les bâtiments. Détruit l'ennemi à sa mort (SCRUM-128), après son animation de mort s'il en a une (SCRUM-197).
     public class Enemy : MonoBehaviour
     {
         [Header("Données")]
@@ -17,6 +17,7 @@ namespace _Project.Scripts.Enemies
         private EnemyAttack _attack;
         private SapperExplosion _sapperExplosion;
         private EnemySummoner _summoner;
+        private EnemyAnimator _animator;
 
         public EnemyData Data => _data;
         public HealthComponent Health => _health;
@@ -29,6 +30,7 @@ namespace _Project.Scripts.Enemies
             TryGetComponent(out _attack);
             TryGetComponent(out _sapperExplosion);
             TryGetComponent(out _summoner);
+            TryGetComponent(out _animator);
 
             if (_data == null)
             {
@@ -44,6 +46,11 @@ namespace _Project.Scripts.Enemies
             {
                 _health.Died += OnDied;
             }
+
+            if (_animator != null)
+            {
+                _animator.DeathFinished += OnDeathFinished;
+            }
         }
 
         private void OnDisable()
@@ -51,6 +58,11 @@ namespace _Project.Scripts.Enemies
             if (_health != null)
             {
                 _health.Died -= OnDied;
+            }
+
+            if (_animator != null)
+            {
+                _animator.DeathFinished -= OnDeathFinished;
             }
         }
 
@@ -115,8 +127,25 @@ namespace _Project.Scripts.Enemies
             }
         }
 
-        // Le gestionnaire de vagues, abonné au même Died, compte l'ennemi tué avant sa destruction (fin de frame)
+        // Le gestionnaire de vagues, abonné au même Died, compte l'ennemi tué tout de suite, même si son corps reste
+        // affiché le temps de l'animation de mort. L'attaque, les invocations, le sapeur, le ciblage et les projectiles
+        // ignorent déjà une cible morte (IsAlive) : seul le déplacement est à couper.
         private void OnDied(HealthComponent health)
+        {
+            if (_movement != null)
+            {
+                _movement.enabled = false;
+            }
+
+            if (_animator != null && _animator.isActiveAndEnabled)
+            {
+                _animator.PlayDeath();
+                return;
+            }
+            Destroy(gameObject);
+        }
+
+        private void OnDeathFinished()
         {
             Destroy(gameObject);
         }
