@@ -8,6 +8,7 @@ namespace _Project.Scripts.Weapons
     // Tir en ligne droite des armes de la sorcière : direction fixe, vitesse constante, à plat (la hauteur ne change pas).
     // L'impact est cherché par un SphereCast entre la position précédente et la nouvelle : un tir rapide ne traverse
     // pas une cible entre deux images. Max Hits > 1 : le tir traverse les ennemis (Desert Eagle).
+    // Explosion Radius > 0 : au premier ennemi touché, le tir explose et touche tout ce qui est dans la zone (boule de feu).
     public class StraightProjectile : Projectile
     {
         [Header("Ligne droite")]
@@ -18,16 +19,28 @@ namespace _Project.Scripts.Weapons
         [Tooltip("Nombre de cibles touchées avant de disparaître (1 = s'arrête à la première)")]
         [SerializeField, Min(1)] private int _maxHits = 1;
 
+        [Header("Explosion")]
+        [Tooltip("Rayon de l'explosion au premier impact, en cases. 0 = pas d'explosion")]
+        [SerializeField, Min(0f)] private float _explosionRadius;
+        [Tooltip("Visuel de l'explosion (facultatif), d'une case de diamètre : il est agrandi au diamètre de l'explosion")]
+        [SerializeField] private GameObject _explosionEffect;
+        [Tooltip("Durée d'affichage du visuel de l'explosion, en secondes")]
+        [SerializeField, Min(0.05f)] private float _explosionEffectDuration = 0.3f;
+
         private readonly HashSet<IDamageable> _alreadyHit = new();
         private readonly RaycastHit[] _hits = new RaycastHit[16];
         private AttackComponent _attack;
         private Vector3 _direction;
         private float _speedMultiplier = 1f;
         private int _hitCount;
+        private float _explosionRadiusMultiplier = 1f;
 
         // speedMultiplier : 1 + bonus de vitesse du tir (amélioration ProjectileSpeed de l'arme)
-        public void Launch(AttackComponent attack, Vector3 direction, float speedMultiplier = 1f)
+        // explosionRadiusMultiplier : 1 + bonus de rayon d'explosion (amélioration ExplosionRadius)
+        public void Launch(AttackComponent attack, Vector3 direction, float speedMultiplier = 1f,
+            float explosionRadiusMultiplier = 1f)
         {
+            _explosionRadiusMultiplier = Mathf.Max(0f, explosionRadiusMultiplier);
             Initialize(attack);
             _attack = attack;
             direction.y = 0f;
@@ -55,6 +68,12 @@ namespace _Project.Scripts.Weapons
                 var target = _hits[i].collider.GetComponentInParent<IDamageable>();
                 if (target == null || !target.IsAlive || !_alreadyHit.Add(target)) continue;
 
+                if (_explosionRadius > 0f)
+                {
+                    Explode(start + _direction * _hits[i].distance);
+                    return;
+                }
+
                 _hitCount++;
                 if (_hitCount >= _maxHits)
                 {
@@ -65,6 +84,22 @@ namespace _Project.Scripts.Weapons
 
                 if (_attack != null) _attack.DealDamage(target);
             }
+        }
+
+        private void Explode(Vector3 center)
+        {
+            center.y = 0f;
+            float radius = _explosionRadius * _explosionRadiusMultiplier;
+            AreaDamage.DealInRadius(_attack, center, radius, _targetLayers);
+
+            if (_explosionEffect != null)
+            {
+                GameObject effect = Instantiate(_explosionEffect, center, _explosionEffect.transform.rotation);
+                effect.transform.localScale = _explosionEffect.transform.localScale * (radius * 2f);
+                Destroy(effect, _explosionEffectDuration);
+            }
+
+            Despawn();
         }
 
         private class HitDistanceComparer : IComparer<RaycastHit>

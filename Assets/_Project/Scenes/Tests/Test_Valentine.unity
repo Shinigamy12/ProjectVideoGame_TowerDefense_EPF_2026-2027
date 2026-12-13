@@ -256,7 +256,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 6899366022657548572, guid: a01e25beb3c10754080f06ef0d5db59c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 12
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 6899366022657548572, guid: a01e25beb3c10754080f06ef0d5db59c, type: 3}
       propertyPath: m_LocalPosition.y
@@ -264,7 +264,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6899366022657548572, guid: a01e25beb3c10754080f06ef0d5db59c, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 6899366022657548572, guid: a01e25beb3c10754080f06ef0d5db59c, type: 3}
       propertyPath: m_LocalRotation.w
@@ -811,6 +811,7 @@ MonoBehaviour:
   _weaponPrefabs:
   - {fileID: 4693622968643957817, guid: 2320c5612b0a28a4a8995398c3d5480d, type: 3}
   - {fileID: 3868600308446990466, guid: db67e623d27ac2c4b9a97d47a38e4e21, type: 3}
+  - {fileID: 3431165944132447204, guid: 50442ac8a19c161449c1c58a97b36f47, type: 3}
   _weaponParent: {fileID: 0}
 --- !u!114 &4462206590854835119
 MonoBehaviour:
