@@ -5,26 +5,21 @@ using UnityEngine;
 
 namespace _Project.Scripts.Enemies
 {
-    // Nécromancienne (SCRUM-165) : dès son apparition, elle invoque des squelettes autour d'elle à intervalle régulier.
-    // Elle s'arrête un peu avant et un peu après chaque invocation. Le gestionnaire de vagues compte les ennemis
+    // Invocation des boss (nécromancienne SCRUM-165, ex de la sorcière SCRUM-194) : dès l'apparition, le boss invoque
+    // des ennemis autour de lui à intervalle régulier, un ou plusieurs groupes de types différents à chaque fois.
+    // Il s'arrête un peu avant et un peu après chaque invocation. Le gestionnaire de vagues compte les ennemis
     // invoqués avec Summoned, puis leur Died : la vague se termine quand il ne reste plus personne.
     [RequireComponent(typeof(EnemyMovement))]
-    public class NecromancerSummoner : MonoBehaviour
+    public class EnemySummoner : MonoBehaviour
     {
         [Header("Invocation")]
-        [Tooltip("Type d'ennemi invoqué (ScriptableObjects/Enemies/Enemy_Skeleton). Son champ Prefab doit être rempli")]
-        [SerializeField] private EnemyData _summonedType;
+        [Tooltip("Ennemis invoqués à chaque fois : un groupe par type (nécromancienne : 5 à 10 squelettes ; ex de la sorcière : 5 trolls et 10 araignées)")]
+        [SerializeField] private List<SummonGroup> _groups = new();
 
         [Tooltip("Délai entre deux invocations, en secondes (la première a lieu ce délai après l'apparition)")]
         [SerializeField, Min(1f)] private float _interval = 10f;
 
-        [Tooltip("Nombre minimum d'ennemis invoqués à chaque fois")]
-        [SerializeField, Min(1)] private int _minCount = 5;
-
-        [Tooltip("Nombre maximum d'ennemis invoqués à chaque fois")]
-        [SerializeField, Min(1)] private int _maxCount = 10;
-
-        [Tooltip("Rayon autour de la nécromancienne où les ennemis apparaissent, en cases")]
+        [Tooltip("Rayon autour du boss où les ennemis apparaissent, en cases")]
         [SerializeField, Min(0.5f)] private float _radius = 2.5f;
 
         [Tooltip("Plafond d'ennemis invoqués vivants en même temps. 0 : pas de plafond")]
@@ -45,6 +40,8 @@ namespace _Project.Scripts.Enemies
         private float _pauseAfterLeft;
 
         public event Action<Enemy> Summoned;
+
+        public IReadOnlyList<SummonGroup> Groups => _groups;
 
         public int AliveCount
         {
@@ -69,7 +66,7 @@ namespace _Project.Scripts.Enemies
 
         private void Update()
         {
-            if (_pathfinder == null || _summonedType == null || (_health != null && !_health.IsAlive)) return;
+            if (_pathfinder == null || _groups.Count == 0 || (_health != null && !_health.IsAlive)) return;
 
             // Time.deltaTime : le délai est figé pendant la pause et le choix des cartes
             if (_pauseAfterLeft > 0f)
@@ -93,31 +90,34 @@ namespace _Project.Scripts.Enemies
 
         private void Summon()
         {
-            int count = UnityEngine.Random.Range(_minCount, Mathf.Max(_minCount, _maxCount) + 1);
-            if (_maxAlive > 0)
+            // Plafond commun à tous les groupes : les premiers groupes de la liste passent en priorité
+            int room = _maxAlive > 0 ? _maxAlive - AliveCount : int.MaxValue;
+            foreach (SummonGroup group in _groups)
             {
-                count = Mathf.Min(count, _maxAlive - AliveCount);
-            }
+                if (group == null || group.Type == null) continue;
 
-            for (int i = 0; i < count; i++)
-            {
-                Enemy prefab = _summonedType.Prefab;
+                Enemy prefab = group.Type.Prefab;
                 if (prefab == null)
                 {
-                    Debug.LogError($"{name} : le type invoqué {_summonedType.name} n'a pas de prefab", this);
-                    return;
+                    Debug.LogError($"{name} : le type invoqué {group.Type.name} n'a pas de prefab", this);
+                    continue;
                 }
 
-                Enemy enemy = Instantiate(prefab, FindSummonPosition(), Quaternion.identity);
-                enemy.SetData(_summonedType);
-                enemy.Initialize(_pathfinder);
-                _alive.Add(enemy);
-                Summoned?.Invoke(enemy);
+                int count = Mathf.Min(UnityEngine.Random.Range(group.MinCount, group.MaxCount + 1), room);
+                for (int i = 0; i < count; i++)
+                {
+                    Enemy enemy = Instantiate(prefab, FindSummonPosition(), Quaternion.identity);
+                    enemy.SetData(group.Type);
+                    enemy.Initialize(_pathfinder);
+                    _alive.Add(enemy);
+                    Summoned?.Invoke(enemy);
+                }
+                room -= count;
             }
         }
 
         // Une position au hasard dans le rayon, sur une case d'où l'on peut rejoindre la tour ou un mur ;
-        // sinon la position de la nécromancienne
+        // sinon la position du boss
         private Vector3 FindSummonPosition()
         {
             for (int attempt = 0; attempt < 10; attempt++)

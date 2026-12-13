@@ -16,7 +16,7 @@ namespace _Project.Scripts.Enemies
         private EnemyMovement _movement;
         private EnemyAttack _attack;
         private SapperExplosion _sapperExplosion;
-        private NecromancerSummoner _summoner;
+        private EnemySummoner _summoner;
 
         public EnemyData Data => _data;
         public HealthComponent Health => _health;

@@ -176,6 +176,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Enemies.EnemyMovement
   _moveSpeed: 1
+  _radius: 0.35
   _pathfinder: {fileID: 0}
   _sprite: {fileID: 255586301553123370}
   _isSpriteFacingLeft: 0
@@ -206,10 +207,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a31f78a5634b7e744899450f8bc29a6e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Enemies.NecromancerSummoner
-  _summonedType: {fileID: 11400000, guid: 92510d80879df1b45a4482ec0176d80a, type: 2}
+  _groups:
+  - _type: {fileID: 11400000, guid: 92510d80879df1b45a4482ec0176d80a, type: 2}
+    _minCount: 5
+    _maxCount: 10
   _interval: 10
-  _minCount: 5
-  _maxCount: 10
   _radius: 2.5
   _maxAlive: 0
   _pauseBefore: 0.75

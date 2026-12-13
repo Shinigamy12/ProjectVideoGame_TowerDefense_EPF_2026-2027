@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: Enemy_WitchEx
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Enemies.EnemyData
   _displayName: "Ex de la sorci\xE8re"
-  _prefab: {fileID: 4587369013466332587, guid: b157378c88d23cb46945b98838ae4db7, type: 3}
+  _prefab: {fileID: 4587369013466332587, guid: 46dc99e295f415a4e955ef7526aa557f, type: 3}
   _moveSpeed: 1.5
-  _radius: 0.8
+  _radius: 1.2
   _maxHealth: 6000
   _damage: 150
   _cooldown: 4
