@@ -235,7 +235,7 @@ Valeurs provisoires.
 - **Une seule carte.** La variété du jeu vient des vagues.
 - **Plateau** : 92 × 60 cases, avec **1 case = 1 unité**. Une bordure cachée hors de l'écran sert à l'apparition des ennemis et n'est pas constructible. Prefab `Ground`.
 - **Repère** : la tour est au centre, en (0, 0, 0). La surface du sol est à Y = 0.
-- **Tour** : prefab `Tower`, layer Tower. Sa base occupe **4 × 4 cases** (Box Collider de 4 × 8 × 4).
+- **Tour** : prefab `Tower`, layer Tower. Sa base occupe **4 × 4 cases** (Box Collider de 4 × 8 × 4). Son image change selon ses PV : `Tower`, `Tower_Damaged`, `Tower_Ruined`, `Tower_Destroyed` (SCRUM-98).
 - **Empreinte** : la place occupée au sol par un objet se mesure **à sa base**, pas à la taille de son sprite. Un sprite haut déborde visuellement sur les cases de derrière sans les occuper.
 - **Ancrage d'une empreinte** : dans le code, une empreinte est désignée par la case de son **coin bas-gauche** (les plus petits x et z), comme les zones bloquées. Elle couvre les cases de ce coin jusqu'à coin + taille − 1 sur chaque axe. Pour le joueur, le mode construction centre l'empreinte sous la souris : le coin est calculé à partir de la case visée (case visée − taille / 2).
 - **Caméra** : un objet `CameraRig` à l'origine, avec une Rotation X de 60°, ce qui donne une vue du dessus inclinée de 30°. `Main Camera` est son enfant, en position locale (0, 0, -50) et en rotation (0, 0, 0). Elle est orthographique, avec une *Size* d'environ 23,6 pour un écran en 16:9. Pour changer l'angle, on ne modifie que le rig.
