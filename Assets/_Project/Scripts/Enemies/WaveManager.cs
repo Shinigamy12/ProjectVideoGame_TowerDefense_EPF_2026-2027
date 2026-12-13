@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using _Project.Scripts.Core;
@@ -117,19 +117,19 @@ namespace _Project.Scripts.Enemies
             return point != null ? point.position : transform.position;
         }
 
-        // Relais (Architecture §4) : on écoute le Died de chaque ennemi, et les invocations de la nécromancienne
+        // Relais (Architecture §4) : on écoute le Died de chaque ennemi, et les invocations des boss (EnemySummoner)
         private void Track(Enemy enemy)
         {
             _aliveEnemies.Add(enemy);
             enemy.Health.Died += OnEnemyDied;
-            if (enemy.TryGetComponent(out NecromancerSummoner summoner)) summoner.Summoned += Track;
+            if (enemy.TryGetComponent(out EnemySummoner summoner)) summoner.Summoned += Track;
         }
 
         private void OnEnemyDied(HealthComponent health)
         {
             health.Died -= OnEnemyDied;
             Enemy enemy = health.GetComponent<Enemy>();
-            if (enemy.TryGetComponent(out NecromancerSummoner summoner)) summoner.Summoned -= Track;
+            if (enemy.TryGetComponent(out EnemySummoner summoner)) summoner.Summoned -= Track;
 
             _aliveEnemies.Remove(enemy);
             EnemyKilled?.Invoke(enemy);
