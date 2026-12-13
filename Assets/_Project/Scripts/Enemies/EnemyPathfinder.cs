@@ -30,6 +30,7 @@ namespace _Project.Scripts.Enemies
         // Distance de chaque case à la tour, en cases. Infini : aucun chemin ne mène à la tour depuis cette case
         private float[,] _distances;
         private bool[,] _isGoal;
+        private bool[,] _isTowerBase;
         private float[,] _wallDistances;
         private bool[,] _isWallGoal;
 
@@ -85,6 +86,42 @@ namespace _Project.Scripts.Enemies
         public bool TryGetNextWaypointToWall(Vector3 position, out Vector3 waypoint)
         {
             return TryGetNextWaypoint(_wallDistances, _isWallGoal, position, out waypoint);
+        }
+
+        // Vrai sur une case d'arrivée, au pied de la tour
+        public bool IsOnTowerGoal(Vector3 position)
+        {
+            return IsOnCell(_isGoal, position);
+        }
+
+        // Vrai sur une case collée à un mur
+        public bool IsOnWallGoal(Vector3 position)
+        {
+            return IsOnCell(_isWallGoal, position);
+        }
+
+        // Un ennemi peut-il se tenir ici ? Case franchissable (ni mur ni zone infranchissable) et hors de la base de la tour.
+        // Sert à l'écartement entre ennemis (SCRUM-196)
+        public bool CanStandOn(Vector3 position)
+        {
+            if (_grid == null) return false;
+
+            Vector2Int cell = _grid.WorldToCell(position);
+            return _grid.IsWalkable(cell) && (_isTowerBase == null || !_isTowerBase[cell.x, cell.y]);
+        }
+
+        // Vrai si les deux positions sont dans la même case
+        public bool IsInSameCell(Vector3 a, Vector3 b)
+        {
+            return _grid != null && _grid.WorldToCell(a) == _grid.WorldToCell(b);
+        }
+
+        private bool IsOnCell(bool[,] cells, Vector3 position)
+        {
+            if (_grid == null || cells == null) return false;
+
+            Vector2Int cell = _grid.WorldToCell(position);
+            return _grid.IsInside(cell) && cells[cell.x, cell.y];
         }
 
         // Remplit path avec les centres des cases jusqu'à la tour, case de départ comprise. Vide si aucun chemin
@@ -232,6 +269,7 @@ namespace _Project.Scripts.Enemies
             int width = _grid.Width;
             int height = _grid.Height;
             var isGoal = new bool[width, height];
+            _isTowerBase = new bool[width, height];
 
             if (!_tower.TryGetComponent(out Collider towerCollider))
             {
@@ -245,7 +283,7 @@ namespace _Project.Scripts.Enemies
             }
 
             Bounds bounds = towerCollider.bounds;
-            var isBase = new bool[width, height];
+            bool[,] isBase = _isTowerBase;
             for (int x = 0; x < width; x++)
             {
                 for (int z = 0; z < height; z++)

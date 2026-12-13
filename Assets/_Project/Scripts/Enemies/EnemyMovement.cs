@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System.Collections.Generic;
+using UnityEngine;
 
 namespace _Project.Scripts.Enemies
 {
@@ -9,9 +10,18 @@ namespace _Project.Scripts.Enemies
         // Distance (en cases) en dessous de laquelle la case visée est considérée comme atteinte
         private const float ArrivalThreshold = 0.05f;
 
+        // Écartement (SCRUM-196) : vitesse maximale de l'écartement, en cases par seconde
+        private const float MaxSeparationSpeed = 8f;
+
+        // Ennemis en jeu, dont chacun garde ses distances. Positions lues directement (pas de requête physique)
+        private static readonly List<EnemyMovement> ActiveEnemies = new List<EnemyMovement>();
+
         [Header("Déplacement")]
         [Tooltip("Vitesse, en cases par seconde. Remplacée au démarrage par celle du type d'ennemi (composant Enemy)")]
         [SerializeField, Min(0.1f)] private float _moveSpeed = 1f;
+
+        [Tooltip("Rayon au sol, en cases. Remplacé au démarrage par celui du type d'ennemi (composant Enemy)")]
+        [SerializeField, Min(0.05f)] private float _radius = 0.35f;
 
         [Header("Références")]
         [Tooltip("Calcul du chemin. Donné par celui qui crée l'ennemi (Initialize) : à remplir à la main seulement pour un ennemi posé dans une scène de test")]
@@ -33,6 +43,7 @@ namespace _Project.Scripts.Enemies
         [SerializeField, Min(0f)] private float _stopDistanceFromTower;
 
         private Vector3 _target;
+        private Vector3 _targetOrigin;
         private bool _hasTarget;
         private bool _isBlocked;
         private bool _hasReachedTower;
@@ -43,6 +54,7 @@ namespace _Project.Scripts.Enemies
         private Vector3 _moveDirection;
 
         public float MoveSpeed => _moveSpeed;
+        public float Radius => _radius;
         // Aucun chemin ne mène à la tour : l'ennemi se dirige vers le mur le plus proche (SCRUM-169)
         public bool IsBlocked => _isBlocked;
         public bool HasReachedTower => _hasReachedTower;
@@ -78,6 +90,12 @@ namespace _Project.Scripts.Enemies
             _isHeld = isHeld;
         }
 
+        public void SetRadius(float radius)
+        {
+            if (radius < 0.05f) return;
+            _radius = radius;
+        }
+
         public void SetMoveSpeed(float moveSpeed)
         {
             if (moveSpeed < 0.1f) return;
@@ -86,6 +104,7 @@ namespace _Project.Scripts.Enemies
 
         private void OnEnable()
         {
+            ActiveEnemies.Add(this);
             if (_pathfinder != null)
             {
                 _pathfinder.PathsUpdated += OnPathsUpdated;
@@ -94,6 +113,7 @@ namespace _Project.Scripts.Enemies
 
         private void OnDisable()
         {
+            ActiveEnemies.Remove(this);
             if (_pathfinder != null)
             {
                 _pathfinder.PathsUpdated -= OnPathsUpdated;
@@ -119,6 +139,14 @@ namespace _Project.Scripts.Enemies
             _isMoving = false;
             if (!_hasTarget || _isHeld) return;
 
+            // Poussé dans une autre case par ses voisins : repartir de cette case, pour suivre le chemin et ne pas couper
+            // un coin de mur (SCRUM-196)
+            if (!_pathfinder.IsInSameCell(transform.position, _targetOrigin))
+            {
+                RequestNextWaypoint();
+                if (!_hasTarget) return;
+            }
+
             Vector3 position = transform.position;
             Vector3 target = new Vector3(_target.x, position.y, _target.z);
             Vector3 toTarget = target - position;
@@ -140,7 +168,13 @@ namespace _Project.Scripts.Enemies
                 return;
             }
 
-            if ((target - newPosition).sqrMagnitude <= ArrivalThreshold * ArrivalThreshold)
+            // Case visée atteinte dès que l'ennemi y entre (pas besoin d'en atteindre le centre : dans un groupe, les
+            // ennemis visent les mêmes centres et s'en écartent les uns les autres), ou entrée dans une case d'arrivée
+            // (au pied de la tour, ou contre un mur quand l'ennemi va vers un mur) (SCRUM-196)
+            bool isGoingToWall = _isBlocked || _isGoingToWallsFirst;
+            bool hasEnteredGoal = isGoingToWall ? _pathfinder.IsOnWallGoal(newPosition) : _pathfinder.IsOnTowerGoal(newPosition);
+            bool hasEnteredTargetCell = _pathfinder.IsInSameCell(newPosition, target);
+            if (hasEnteredGoal || hasEnteredTargetCell || (target - newPosition).sqrMagnitude <= ArrivalThreshold * ArrivalThreshold)
             {
                 RequestNextWaypoint();
                 if (!_hasTarget)
@@ -173,7 +207,7 @@ namespace _Project.Scripts.Enemies
             if (_isGoingToWallsFirst && _pathfinder.TryGetNextWaypointToWall(transform.position, out waypoint))
             {
                 _isBlocked = !_pathfinder.HasPath(transform.position);
-                _hasReachedWall = IsOnWaypoint(waypoint);
+                _hasReachedWall = IsOnWaypoint(waypoint) || _pathfinder.IsOnWallGoal(transform.position);
                 SetTarget(waypoint, !_hasReachedWall);
                 return;
             }
@@ -184,7 +218,7 @@ namespace _Project.Scripts.Enemies
                 _hasReachedWall = false;
 
                 // Seule une case d'arrivée, au pied de la tour, renvoie son propre centre : l'ennemi y est arrivé (attaque : EnemyAttack)
-                _hasReachedTower = IsOnWaypoint(waypoint);
+                _hasReachedTower = IsOnWaypoint(waypoint) || _pathfinder.IsOnTowerGoal(transform.position);
                 SetTarget(waypoint, !_hasReachedTower);
                 return;
             }
@@ -193,7 +227,7 @@ namespace _Project.Scripts.Enemies
             _isBlocked = true;
             if (_pathfinder.TryGetNextWaypointToWall(transform.position, out waypoint))
             {
-                _hasReachedWall = IsOnWaypoint(waypoint);
+                _hasReachedWall = IsOnWaypoint(waypoint) || _pathfinder.IsOnWallGoal(transform.position);
                 SetTarget(waypoint, !_hasReachedWall);
                 return;
             }
@@ -201,6 +235,64 @@ namespace _Project.Scripts.Enemies
             // Aucun mur atteignable non plus : l'ennemi reste sur place
             _hasReachedWall = false;
             SetTarget(default, false);
+        }
+
+        // Écarte l'ennemi de ses voisins trop proches (somme des rayons), même à l'arrêt : en file, les ennemis s'espacent,
+        // au pied de la tour ils se répartissent. Chacun fait la moitié du chemin. Le décalage est refusé vers un mur,
+        // une zone infranchissable ou la base de la tour (SCRUM-196)
+        // Après le déplacement de tous les ennemis (Update), pour partir de leurs positions de cette frame
+        private void LateUpdate()
+        {
+            ApplySeparation();
+        }
+
+        private void ApplySeparation()
+        {
+            float deltaTime = Time.deltaTime;
+            if (_pathfinder == null || deltaTime <= 0f) return;
+
+            Vector3 position = transform.position;
+            Vector3 push = Vector3.zero;
+            for (int i = 0; i < ActiveEnemies.Count; i++)
+            {
+                EnemyMovement other = ActiveEnemies[i];
+                if (other == this) continue;
+
+                Vector3 offset = position - other.transform.position;
+                offset.y = 0f;
+                float minDistance = _radius + other._radius;
+                float distance = offset.magnitude;
+                if (distance >= minDistance) continue;
+
+                // Deux ennemis exactement au même endroit : une direction au hasard pour les séparer
+                Vector3 direction = distance > 0.001f ? offset / distance : GetFallbackDirection();
+                push += direction * ((minDistance - distance) * 0.5f);
+            }
+
+            if (push == Vector3.zero) return;
+
+            push = Vector3.ClampMagnitude(push, MaxSeparationSpeed * deltaTime);
+            if (TryMoveTo(position + push)) return;
+
+            // Bloqué par un obstacle : glisser le long sur un seul axe
+            if (!TryMoveTo(position + new Vector3(push.x, 0f, 0f)))
+            {
+                TryMoveTo(position + new Vector3(0f, 0f, push.z));
+            }
+        }
+
+        private bool TryMoveTo(Vector3 position)
+        {
+            if (!_pathfinder.CanStandOn(position)) return false;
+
+            transform.position = position;
+            return true;
+        }
+
+        private Vector3 GetFallbackDirection()
+        {
+            float angle = Random.Range(0f, Mathf.PI * 2f);
+            return new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle));
         }
 
         private bool IsWithinStopDistance()
@@ -222,6 +314,7 @@ namespace _Project.Scripts.Enemies
         private void SetTarget(Vector3 target, bool hasTarget)
         {
             _target = target;
+            _targetOrigin = transform.position;
             _hasTarget = hasTarget;
         }
 

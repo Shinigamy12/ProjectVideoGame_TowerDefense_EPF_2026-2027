@@ -17,6 +17,9 @@ namespace _Project.Scripts.Enemies
         [Tooltip("Vitesse de déplacement, en cases par seconde")]
         [SerializeField, Min(0.1f)] private float _moveSpeed = 1f;
 
+        [Tooltip("Rayon au sol, en cases : deux ennemis gardent au moins la somme de leurs rayons entre eux (SCRUM-196)")]
+        [SerializeField, Min(0.05f)] private float _radius = 0.35f;
+
         [Header("Combat")]
         [Tooltip("Points de vie à l'apparition")]
         [SerializeField, Min(1f)] private float _maxHealth = 10f;
@@ -30,6 +33,7 @@ namespace _Project.Scripts.Enemies
         public string DisplayName => _displayName;
         public Enemy Prefab => _prefab;
         public float MoveSpeed => _moveSpeed;
+        public float Radius => _radius;
         public float MaxHealth => _maxHealth;
         public float Damage => _damage;
         public float Cooldown => _cooldown;

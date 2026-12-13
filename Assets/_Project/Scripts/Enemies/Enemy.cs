@@ -105,6 +105,7 @@ namespace _Project.Scripts.Enemies
             if (_movement != null)
             {
                 _movement.SetMoveSpeed(_data.MoveSpeed);
+                _movement.SetRadius(_data.Radius);
             }
 
             if (TryGetComponent(out AttackComponent attack))
