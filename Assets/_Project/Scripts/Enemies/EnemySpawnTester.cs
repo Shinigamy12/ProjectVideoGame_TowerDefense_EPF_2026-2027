@@ -24,6 +24,9 @@ namespace _Project.Scripts.Enemies
         [Tooltip("Position dans la liste du type utilisé par « Faire apparaître le type choisi »")]
         [SerializeField, Min(0)] private int _selectedIndex;
 
+        [Tooltip("Nombre d'ennemis d'un groupe, tous sur le même point d'apparition (test de l'écart entre ennemis, SCRUM-196)")]
+        [SerializeField, Range(2, 100)] private int _groupSize = 40;
+
         private readonly List<Enemy> _spawned = new();
 
         [ContextMenu("Faire apparaître le type choisi")]
@@ -63,6 +66,30 @@ namespace _Project.Scripts.Enemies
                 }
             }
             _spawned.RemoveAll(enemy => enemy == null);
+        }
+
+        [ContextMenu("Faire apparaître un groupe (type choisi)")]
+        private void SpawnGroupOfSelected()
+        {
+            if (_enemyTypes == null || _selectedIndex >= _enemyTypes.Length) return;
+
+            Vector3 position = GetRandomSpawnPosition();
+            for (int i = 0; i < _groupSize; i++)
+            {
+                Spawn(_enemyTypes[_selectedIndex], position);
+            }
+        }
+
+        [ContextMenu("Faire apparaître un groupe (types au hasard)")]
+        private void SpawnGroupOfRandomTypes()
+        {
+            if (_enemyTypes == null || _enemyTypes.Length == 0) return;
+
+            Vector3 position = GetRandomSpawnPosition();
+            for (int i = 0; i < _groupSize; i++)
+            {
+                Spawn(_enemyTypes[Random.Range(0, _enemyTypes.Length)], position);
+            }
         }
 
         [ContextMenu("Supprimer les ennemis de test")]
