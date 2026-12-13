@@ -81,8 +81,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 4334010bf63eac147a7d166a923ce8b6, type: 3}
-  m_Color: {r: 1, g: 0.75, b: 0.1, a: 1}
+  m_Sprite: {fileID: 21300000, guid: c25eb499cf354ae790cf591b06a592b0, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -162,8 +162,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.8, y: 1, z: 0.8}
-  m_Center: {x: 0, y: 0.5, z: 0}
+  m_Size: {x: 0.825, y: 1.297, z: 0.825}
+  m_Center: {x: 0, y: 0.648, z: 0}
 --- !u!114 &7924083934972439161
 MonoBehaviour:
   m_ObjectHideFlags: 0
