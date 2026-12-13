@@ -474,3 +474,13 @@ Prefab `Tower` (layer Tower) : racine avec `HealthComponent`, `CentralTower` (d�
 - **Images** : `Sprites/Tower` (intacte), `Sprites/Tower_Damaged` (fissures, ardoises et briques manquantes, fenêtre cassée, fumée) `Sprites/Tower_Ruined` (toit cassé en feu, grande fissure, gravats) et `Sprites/Tower_Destroyed` (à 0 PV : tronçon de mur en feu, toit tombé au sol, gravats, grosse fumée). Tour de sorcière en briques, toit d'ardoise pointu, d'après le croquis de l'équipe.
 - **`TowerDamageVisual`** (code dans `Scripts/Core/Tower`) : écoute `DamageTaken` de la tour et choisit l'image selon la part des PV restants. À 0 PV, image détruite : elle reste affichée à la défaite (le jeu est figé, d'où une image fixe plutôt qu'une animation). Réglages : le `Sprite Renderer` du `Visual`, les quatre images, et les seuils *Damaged Threshold* (0,66 : abîmée en dessous) et *Ruined Threshold* (0,33 : en ruine en dessous). Lit aussi l'état au `Start`, car `SetMaxHealth` remet les PV au maximum sans event.
 - **Test** : en mode Play, clic droit sur `TowerDamageVisual` > « Test : retirer 35 % des PV » : 65 % (abîmée), puis 30 % (en ruine), puis la tour est détruite (défaite). Ou laisser les ennemis attaquer la tour dans `Test_Tristan`.
+
+---
+
+## 17. Visuel de la sorcière (SCRUM-104, SCRUM-179)
+
+Prefab `Witch` (déplacement : `PlayerMovement`, SCRUM-5). Sprite sur l'enfant `Visual` : `Sprites/Witch` (chapeau pointu, robe violette, bas rayés, mains libres : les armes s'affichent à part ; tournée vers la droite ; 66 × 134 px à 64 px par case, pivot en bas).
+
+- **`WitchAnimator`** (code dans `Scripts/Player`), sur la racine à côté de `PlayerMovement`. Marche : deux images (*Walk Frames* : `Witch` puis `Witch_Walk`, même cadre, trait redessiné et petit saut) jouées en boucle tant que `PlayerMovement.IsMoving` est vrai, toutes les *Walk Frame Duration* secondes (0,15 s) ; la première image à l'arrêt. Orientation : le sprite est retourné (`flipX`) quand la sorcière va vers la gauche (`MoveDirection.x`), et garde son côté à l'arrêt ou en déplacement purement vertical. Case *Is Sprite Facing Left* si un futur sprite est dessiné tourné vers la gauche.
+- **Test** : dans `Test_Valentine`, en mode Play, déplacer la sorcière (action `Move`) : elle marche et se tourne vers la gauche ou la droite.
+- **Pas changé** : les limites de déplacement de `PlayerMovement` (zone de 20 × 12 cases autour de la tour, d'avant la map de SCRUM-138).

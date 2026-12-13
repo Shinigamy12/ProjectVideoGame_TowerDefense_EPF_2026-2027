@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 5549328277170191597}
   - component: {fileID: 8715503196780960064}
   - component: {fileID: 6073293356400915706}
+  - component: {fileID: 2718281828459045235}
   m_Layer: 0
   m_Name: Witch
   m_TagString: Untagged
@@ -154,7 +155,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 9bcd0ead9d486954aab49c5b5984881b, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 35637549a7874300a19bde7dfc9d1bdf, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -165,3 +166,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &2718281828459045235
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 913491135672859132}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b353490544284a82afa2257a033c20dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Player.WitchAnimator
+  _sprite: {fileID: 7685506628930416195}
+  _walkFrames:
+  - {fileID: 21300000, guid: 35637549a7874300a19bde7dfc9d1bdf, type: 3}
+  - {fileID: 21300000, guid: 56e2be9292214f86a4abce98e9c36ba9, type: 3}
+  _walkFrameDuration: 0.15
+  _isSpriteFacingLeft: 0
