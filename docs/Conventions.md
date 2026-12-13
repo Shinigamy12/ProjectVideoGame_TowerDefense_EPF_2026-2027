@@ -212,7 +212,7 @@ Le dépôt utilise le `.gitignore` Unity standard. Ne jamais versionner les doss
 
 ## 9. Sprites
 
-- **Échelle : 1 case de la grille = 1 unité Unity = 64 pixels.** Tous les sprites sont importés avec *Pixels Per Unit* = 64.
+- **Échelle : 1 case de la grille = 1 unité Unity = 64 pixels.** Tous les sprites sont importés avec *Pixels Per Unit* = 64. Exception : l'image du sol de la map (`Map_Ground`), à 16 px par case (*Pixels Per Unit* = 16, pivot au centre) : à 64, elle ferait 5888 × 3840 px, au-delà de la taille maximale des textures (SCRUM-139).
 - **Import** : *Texture Type* = Sprite (2D and UI), *Sprite Mode* = Single, *Pivot* = Bottom, *Generate Mip Maps* coché (dans Advanced). Sans les mip maps, les traits fins se cassent quand le sprite est affiché en petit.
 - **Pivot en bas** pour tout ce qui est posé au sol (tour, défenses, ennemis, sorcière) : posé à Y = 0, l'objet touche le sol.
 - **Pivot au centre** pour ce qui vole (projectiles) : le sprite est centré sur la position de l'objet (SCRUM-131).
