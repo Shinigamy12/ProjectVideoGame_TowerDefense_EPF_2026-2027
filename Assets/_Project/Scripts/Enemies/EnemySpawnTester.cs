@@ -27,6 +27,13 @@ namespace _Project.Scripts.Enemies
         [Tooltip("Nombre d'ennemis d'un groupe, tous sur le même point d'apparition (test de l'écart entre ennemis, SCRUM-196)")]
         [SerializeField, Range(2, 100)] private int _groupSize = 40;
 
+        [Header("Galerie des sprites (SCRUM-92)")]
+        [Tooltip("Position du centre de la rangée : devant la tour, côté caméra")]
+        [SerializeField] private Vector3 _galleryCenter = new(0f, 0f, -9f);
+
+        [Tooltip("Écart entre deux ennemis de la rangée, en cases")]
+        [SerializeField, Range(1f, 10f)] private float _gallerySpacing = 4f;
+
         private readonly List<Enemy> _spawned = new();
 
         [ContextMenu("Faire apparaître le type choisi")]
@@ -51,6 +58,32 @@ namespace _Project.Scripts.Enemies
             foreach (EnemyData data in _enemyTypes)
             {
                 Spawn(data, position);
+            }
+        }
+
+        // Un ennemi de chaque type aligné devant la tour, immobile et sans invocation : pour comparer les sprites (SCRUM-92)
+        [ContextMenu("Galerie : aligner un ennemi de chaque type (immobiles)")]
+        private void SpawnGallery()
+        {
+            if (_enemyTypes == null || _enemyTypes.Length == 0) return;
+
+            float startX = _galleryCenter.x - (_enemyTypes.Length - 1) * _gallerySpacing / 2f;
+            for (int i = 0; i < _enemyTypes.Length; i++)
+            {
+                Vector3 position = new(startX + i * _gallerySpacing, _galleryCenter.y, _galleryCenter.z);
+                Enemy enemy = Spawn(_enemyTypes[i], position);
+                if (enemy == null) continue;
+
+                if (enemy.Movement != null)
+                {
+                    enemy.Movement.SetHeld(true);
+                }
+
+                // Sinon les boss invoquent toutes les 10 s et relâchent leur arrêt après l'invocation
+                if (enemy.TryGetComponent(out EnemySummoner summoner))
+                {
+                    summoner.enabled = false;
+                }
             }
         }
 
@@ -116,19 +149,19 @@ namespace _Project.Scripts.Enemies
             return point != null ? point.position : transform.position;
         }
 
-        private void Spawn(EnemyData data, Vector3 position)
+        private Enemy Spawn(EnemyData data, Vector3 position)
         {
             if (!Application.isPlaying)
             {
                 Debug.LogWarning($"{name} : à lancer en mode Play", this);
-                return;
+                return null;
             }
 
             Enemy prefab = data != null && data.Prefab != null ? data.Prefab : _enemyPrefab;
             if (prefab == null || _pathfinder == null || data == null)
             {
                 Debug.LogWarning($"{name} : prefab, pathfinder ou type d'ennemi manquant", this);
-                return;
+                return null;
             }
 
             Enemy enemy = Instantiate(prefab, position, Quaternion.identity);
@@ -139,6 +172,7 @@ namespace _Project.Scripts.Enemies
 
             string state = enemy.Movement != null && enemy.Movement.IsBlocked ? "aucun chemin vers la tour" : $"{data.MoveSpeed} cases/s";
             Debug.Log($"{enemy.name} apparaît en {position} : {state}", enemy);
+            return enemy;
         }
 
         private void OnDrawGizmos()
