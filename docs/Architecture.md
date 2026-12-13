@@ -55,7 +55,7 @@ Technique : events C# (`event Action<T>`). Les UnityEvent sont réservés aux bo
 | `PhaseChanged` | GameManager | Cartes (lancer le tirage), grille (activer la pose), vagues (lancer le spawn), UI (bouton « Lancer la vague », écrans victoire / défaite), son | La nouvelle `GamePhase` | Global |
 | `RoundStarted` | GameManager | HUD (numéro de manche), vagues (choisir la vague de la manche) | Le numéro de manche (`int`) | Global |
 | `PauseChanged` | GameManager | Menu pause, sons, tout ce qui doit se figer | `bool` (en pause ou non) | Global |
-| `DamageTaken` | `HealthComponent` (SCRUM-171) | Tour → HUD (barre de PV), feedbacks de dégâts | Dégâts reçus + PV restants (`float`, `float`) | Instance |
+| `DamageTaken` | `HealthComponent` (SCRUM-171) | Tour → HUD (jauge des PV, `TowerHealthBar`, SCRUM-142), image de la tour (`TowerDamageVisual`, SCRUM-98), feedbacks de dégâts | Dégâts reçus + PV restants (`float`, `float`) | Instance |
 | `Died` | `HealthComponent` (SCRUM-171) | Tour → script de la tour, qui appelle `TriggerDefeat()`. Ennemi → `Enemy` (se détruit, SCRUM-128) et gestionnaire de vagues. Mur → `Defense` (se détruit) et grille (libérer ses cases, SCRUM-168) | Le `HealthComponent` qui est mort | Instance |
 | `EnemyKilled` | Gestionnaire de vagues, `WaveManager` (relais des `Died`, SCRUM-79) | Score, HUD | L'ennemi tué (`Enemy`) | Global |
 | `WaveCleared` | Gestionnaire de vagues, `WaveManager` (SCRUM-79) | Sons, feedbacks de fin de vague (émis juste avant `EndWave()`) | Rien | Global |
@@ -472,3 +472,16 @@ Prefab `Tower` (layer Tower) : racine avec `HealthComponent`, `CentralTower` (d�
 - **Images** : `Sprites/Tower` (intacte), `Sprites/Tower_Damaged` (fissures, ardoises et briques manquantes, fenêtre cassée, fumée) `Sprites/Tower_Ruined` (toit cassé en feu, grande fissure, gravats) et `Sprites/Tower_Destroyed` (à 0 PV : tronçon de mur en feu, toit tombé au sol, gravats, grosse fumée). Tour de sorcière en briques, toit d'ardoise pointu, d'après le croquis de l'équipe.
 - **`TowerDamageVisual`** (code dans `Scripts/Core/Tower`) : écoute `DamageTaken` de la tour et choisit l'image selon la part des PV restants. À 0 PV, image détruite : elle reste affichée à la défaite (le jeu est figé, d'où une image fixe plutôt qu'une animation). Réglages : le `Sprite Renderer` du `Visual`, les quatre images, et les seuils *Damaged Threshold* (0,66 : abîmée en dessous) et *Ruined Threshold* (0,33 : en ruine en dessous). Lit aussi l'état au `Start`, car `SetMaxHealth` remet les PV au maximum sans event.
 - **Test** : en mode Play, clic droit sur `TowerDamageVisual` > « Test : retirer 35 % des PV » : 65 % (abîmée), puis 30 % (en ruine), puis la tour est détruite (défaite). Ou laisser les ennemis attaquer la tour dans `Test_Tristan`.
+
+---
+
+## 17. HUD (SCRUM-142)
+
+Le code est dans `Scripts/UI`, le prefab dans `Prefabs/UI/HUD`. Le HUD est un Canvas posé dans la scène (Screen Space - Overlay, Canvas Scaler en *Scale With Screen Size*, 1920 × 1080, Match 0,5) : il garde la même taille quelle que soit la résolution.
+
+- **Jauge des PV de la tour, `TowerHealthBar`** : sur un Slider en haut au centre, non interactif et sans poignée. Écoute `DamageTaken` du `HealthComponent` de la tour et affiche la part des PV restants (`normalizedValue` : indépendant du Min et du Max réglés sur le Slider), avec le texte « PV / PV max » arrondi au supérieur (section 5). Lit aussi l'état au `Start`, car `SetMaxHealth` remet les PV au maximum sans event (même piège que `TowerDamageVisual`, section 16).
+- **Réglages** : Tower Health (le `HealthComponent` de la tour), Bar (le Slider), Health Text (facultatif : vide, la jauge s'affiche sans texte).
+- **Référence à la tour** : la tour est un objet de la scène, le prefab `HUD` ne peut donc pas la garder. Dans chaque scène, glisser la `Tower` de la **Hierarchy** dans Tower Health (pas le prefab `Tower` du dossier Project : la jauge écouterait une tour qui n'est pas en jeu). Ne pas appliquer ce champ au prefab (Overrides > Apply All) : il reste propre à la scène.
+- **EventSystem** : une scène avec le HUD a un EventSystem dont l'*Input System UI Input Module* pointe vers `GameInputActions` (Conventions, section 7).
+- **Test** : en mode Play, clic droit sur le `TowerDamageVisual` de la tour > « Test : retirer 35 % des PV » : la jauge passe à 65 / 100, puis 30 / 100, puis 0 / 100 (défaite).
+- **À venir** : manche, phase et bouton « Lancer la vague » (SCRUM-143), dans le même Canvas. `RoundPhaseDisplay` (SCRUM-108) est l'affichage de test de la manche et de la phase.
