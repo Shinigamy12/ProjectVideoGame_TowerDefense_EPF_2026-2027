@@ -17,4 +17,4 @@ MonoBehaviour:
   _maxHealth: 0
   _damage: 20
   _cooldown: 1.5
-  _range: 0
+  _range: 8
