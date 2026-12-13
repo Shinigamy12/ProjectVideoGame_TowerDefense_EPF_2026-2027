@@ -17,6 +17,11 @@ namespace _Project.Scripts.Grid
         private Defense _defense;
         private TargetingComponent _targeting;
         private AttackComponent _attack;
+        private IDamageable _currentTarget;
+
+        // Cible de cette image (ennemi le plus proche de la tour centrale dans la portée), null s'il n'y en a pas.
+        // Cherchée à chaque image, même entre deux tirs : DefenseAim l'utilise pour orienter le fût (SCRUM-95)
+        public IDamageable CurrentTarget => _currentTarget;
 
         private void Awake()
         {
@@ -33,20 +38,15 @@ namespace _Project.Scripts.Grid
 
         private void Update()
         {
-            if (!_attack.IsReady)
-            {
-                return;
-            }
-
-            IDamageable target = FindTarget();
-            if (target == null || !_attack.TryAttack())
+            _currentTarget = FindTarget();
+            if (!_attack.IsReady || _currentTarget == null || !_attack.TryAttack())
             {
                 return;
             }
 
             Vector3 origin = _firePoint != null ? _firePoint.position : transform.position;
             HomingProjectile projectile = Instantiate(_projectilePrefab, origin, Quaternion.identity);
-            projectile.Launch(_attack, target);
+            projectile.Launch(_attack, _currentTarget);
         }
 
         private IDamageable FindTarget()

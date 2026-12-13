@@ -32,10 +32,18 @@ namespace _Project.Scripts.Grid
         [Tooltip("Couleur de l'aperçu quand la pose est impossible")]
         [SerializeField] private Color _invalidColor = new Color(1f, 0.3f, 0.3f, 0.6f);
 
+        [Tooltip("Image d'une case de l'empreinte, posée à plat sous l'aperçu et teintée case par case (Sprites/Grid_Cell). Vide : pas de cases affichées")]
+        [SerializeField] private Sprite _cellSprite;
+
+        // Au-dessus du sol de la map (-100), sous les défenses et les ennemis (0)
+        private const int CellSortingOrder = -50;
+        private const float CellHeight = 0.03f;
+
         private GameObject _defensePrefab;
         private Vector2Int _footprint;
         private GameObject _preview;
         private SpriteRenderer[] _previewRenderers;
+        private SpriteRenderer[] _footprintCells;
         private Vector2Int _currentAnchor;
         private bool _canPlaceCurrent;
         private int _startFrame;
@@ -127,6 +135,7 @@ namespace _Project.Scripts.Grid
             if (!_pointer.HasHoveredCell)
             {
                 _preview.SetActive(false);
+                UpdateFootprintCells(false);
                 _canPlaceCurrent = false;
                 return;
             }
@@ -142,6 +151,8 @@ namespace _Project.Scripts.Grid
             {
                 spriteRenderer.color = color;
             }
+
+            UpdateFootprintCells(true);
         }
 
         private void OnConfirmPerformed(InputAction.CallbackContext context)
@@ -209,6 +220,55 @@ namespace _Project.Scripts.Grid
 
             _previewRenderers = _preview.GetComponentsInChildren<SpriteRenderer>();
             _preview.SetActive(false);
+            CreateFootprintCells();
+        }
+
+        // Cases de l'empreinte (SCRUM-95) : hors de l'aperçu, pour que la teinte de l'aperçu ne les recolore pas
+        private void CreateFootprintCells()
+        {
+            if (_cellSprite == null)
+            {
+                _footprintCells = null;
+                return;
+            }
+
+            _footprintCells = new SpriteRenderer[_footprint.x * _footprint.y];
+            for (int i = 0; i < _footprintCells.Length; i++)
+            {
+                GameObject cell = new GameObject("Case de pose (aperçu)");
+                cell.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
+                SpriteRenderer cellRenderer = cell.AddComponent<SpriteRenderer>();
+                cellRenderer.sprite = _cellSprite;
+                cellRenderer.sortingOrder = CellSortingOrder;
+                cell.SetActive(false);
+                _footprintCells[i] = cellRenderer;
+            }
+        }
+
+        // Verte si la case est constructible et libre, rouge sinon : on voit quelle case empêche la pose
+        private void UpdateFootprintCells(bool isVisible)
+        {
+            if (_footprintCells == null)
+            {
+                return;
+            }
+
+            for (int x = 0; x < _footprint.x; x++)
+            {
+                for (int z = 0; z < _footprint.y; z++)
+                {
+                    SpriteRenderer cellRenderer = _footprintCells[x * _footprint.y + z];
+                    cellRenderer.gameObject.SetActive(isVisible);
+                    if (!isVisible)
+                    {
+                        continue;
+                    }
+
+                    Vector2Int cell = _currentAnchor + new Vector2Int(x, z);
+                    cellRenderer.transform.position = _grid.CellToWorld(cell) + Vector3.up * CellHeight;
+                    cellRenderer.color = _grid.IsBuildable(cell) ? _validColor : _invalidColor;
+                }
+            }
         }
 
         private void EndBuilding()
@@ -218,8 +278,17 @@ namespace _Project.Scripts.Grid
                 Destroy(_preview);
             }
 
+            if (_footprintCells != null)
+            {
+                foreach (SpriteRenderer cellRenderer in _footprintCells)
+                {
+                    Destroy(cellRenderer.gameObject);
+                }
+            }
+
             _preview = null;
             _previewRenderers = null;
+            _footprintCells = null;
             _defensePrefab = null;
             _canPlaceCurrent = false;
         }
