@@ -246,7 +246,7 @@ Valeurs provisoires.
 
 ## 11. Zones bloquées
 
-- Les cases bloquées par le décor (rivière, rochers…) sont **définies à la main** dans l'Inspector de la grille (SCRUM-180), sous forme de zones rectangulaires. Chaque zone a une position et une taille en cases.
+- Les cases bloquées par le décor (rivière, rochers…) sont **définies à la main** dans l'Inspector de la grille (SCRUM-180), sous forme de zones rectangulaires. Chaque zone a une position et une taille en cases. La liste des zones de la map, avec le plan, est dans `docs/Map.md` (SCRUM-138).
 - **Deux catégories** :
   - **non constructible** : on ne peut pas y poser de défense, mais les ennemis au sol peuvent y passer (cailloux, chemin…) ;
   - **non constructible et infranchissable** : ni défense, ni ennemi (rivière…).
