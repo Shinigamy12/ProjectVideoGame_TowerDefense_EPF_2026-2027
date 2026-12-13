@@ -462,3 +462,13 @@ Le code est dans `Scripts/Weapons`. La sorcière a 4 emplacements d'arme : le 1 
 - **Dégâts de zone, `AreaDamage` (SCRUM-190)** : classe statique de `Scripts/Weapons`, pour les armes à effet de zone. `DealInRadius(attaque, centre, rayon, layers)` inflige les dégâts de l'attaque à chaque cible vivante du cercle (distance mesurée au sol, jusqu'au bord du collider ; une cible n'est touchée qu'une fois) et renvoie leur nombre. `FindTargetsInRadius` remplit une liste sans infliger de dégâts, pour les zones qui filtrent ensuite (cône). Ne consomme pas le cooldown : l'arme a déjà fait son `TryAttack`.
 - **Boule de feu, `Fireball` (SCRUM-190)** : tir `StraightProjectile` vers la souris qui explose au premier ennemi touché (Explosion Radius du prefab : 2 cases) et touche tous les ennemis de la zone. Sans impact, il file au loin et disparaît. Dégâts et cadence moyens. Stats améliorables : dégâts, cadence, rayon d'explosion (`ExplosionRadius`) et vitesse du tir. Prefabs : `Weapon_Fireball`, `Projectile_Fireball` et le visuel `Explosion_Fireball`.
 - **Test d'une arme réelle** : glisser son prefab `Weapon_<Nom>` dans la liste de `WeaponInventory` à la place du `WeaponTest_<Nom>`, poser des `TestEnemy` (`Scenes/Tests`, 100 PV) sur le plateau, puis tirer dessus en mode Play et regarder leurs PV baisser dans l'inspector (`HealthComponent`).
+
+---
+
+## 16. Tour centrale (SCRUM-98)
+
+Prefab `Tower` (layer Tower) : racine avec `HealthComponent`, `CentralTower` (défaite à `Died`) et `TowerDamageVisual` ; sprite sur l'enfant `Visual` (4 × 8 cases, 256 × 512 px à 64 px par case, pivot en bas).
+
+- **Images** : `Sprites/Tower` (intacte), `Sprites/Tower_Damaged` (fissures, ardoises et briques manquantes, fenêtre cassée, fumée) `Sprites/Tower_Ruined` (toit cassé en feu, grande fissure, gravats) et `Sprites/Tower_Destroyed` (à 0 PV : tronçon de mur en feu, toit tombé au sol, gravats, grosse fumée). Tour de sorcière en briques, toit d'ardoise pointu, d'après le croquis de l'équipe.
+- **`TowerDamageVisual`** (code dans `Scripts/Core/Tower`) : écoute `DamageTaken` de la tour et choisit l'image selon la part des PV restants. À 0 PV, image détruite : elle reste affichée à la défaite (le jeu est figé, d'où une image fixe plutôt qu'une animation). Réglages : le `Sprite Renderer` du `Visual`, les quatre images, et les seuils *Damaged Threshold* (0,66 : abîmée en dessous) et *Ruined Threshold* (0,33 : en ruine en dessous). Lit aussi l'état au `Start`, car `SetMaxHealth` remet les PV au maximum sans event.
+- **Test** : en mode Play, clic droit sur `TowerDamageVisual` > « Test : retirer 35 % des PV » : 65 % (abîmée), puis 30 % (en ruine), puis la tour est détruite (défaite). Ou laisser les ennemis attaquer la tour dans `Test_Tristan`.
