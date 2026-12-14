@@ -343,7 +343,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Grid.BuildingPlacerTester
   _placer: {fileID: 1856014505}
   _firstPrefab: {fileID: 5604636690499845874, guid: 1fc65e6e5aa5bd84ea5f78b47463d0f7, type: 3}
-  _secondPrefab: {fileID: 8854834658620907585, guid: 9ed149118d7b24f4c9a56be0904aca9e, type: 3}
+  _secondPrefab: {fileID: 5986663753166953561, guid: b76b9456ff2d22d4f8ae5ae20162e032, type: 3}
 --- !u!4 &371349355
 Transform:
   m_ObjectHideFlags: 0
