@@ -138,6 +138,7 @@ Assets/
 - **Prefabs de défenses** : dans `Prefabs/Defenses`, nommés `Defense_<Nom>` en anglais (exemple : `Defense_Cannon`). La racine porte le composant `Defense` (SCRUM-15).
 - **Données des bâtiments** : un asset `BuildingData` par type dans `ScriptableObjects/Buildings`, nommé `Building_<Nom>` en anglais (exemple : `Building_Cannon`). Le prefab de la défense le reçoit dans le champ `Data` de son composant `Defense` (SCRUM-130).
 - **Projectiles des défenses** : dans `Prefabs/Defenses`, à côté de leur défense, nommés `Projectile_<Nom de la défense>` en anglais (exemple : `Projectile_Cannon`) (SCRUM-131).
+- **Visuels d'effet des défenses** : dans `Prefabs/Defenses`, nommés `Explosion_<Nom de la défense>` (exemple : `Explosion_Wizard`) ou d'après l'effet (`Laser_Beam`) (SCRUM-198). Copie indépendante (Ctrl + D) plutôt que réutiliser celui d'une arme : changer l'un ne change pas l'autre.
 - **Prefabs d'armes** : dans `Prefabs/Weapons`, nommés `Weapon_<Nom>` en anglais (exemple : `Weapon_MagicWand`). La racine porte la sous-classe de `Weapon` et son `AttackComponent`. Leurs tirs sont à côté, nommés `Projectile_<Nom de l'arme>` (exemple : `Projectile_MagicWand`) (SCRUM-183).
 - **Objets de test** (fausses cibles…) : prefabs rangés dans `Scenes/Tests`, jamais dans `Prefabs` (exemple : `TestEnemy`, SCRUM-131).
 - **Prefabs d'interface** : dans `Prefabs/UI` (exemple : `HUD`, SCRUM-142). Un champ qui désigne un objet de la scène (la tour…) n'est pas enregistré dans le prefab : il se remplit dans chaque scène.
@@ -217,6 +218,7 @@ Le dépôt utilise le `.gitignore` Unity standard. Ne jamais versionner les doss
 - **Import** : *Texture Type* = Sprite (2D and UI), *Sprite Mode* = Single, *Pivot* = Bottom, *Generate Mip Maps* coché (dans Advanced). Sans les mip maps, les traits fins se cassent quand le sprite est affiché en petit.
 - **Pivot en bas** pour tout ce qui est posé au sol (tour, défenses, ennemis, sorcière) : posé à Y = 0, l'objet touche le sol.
 - **Pivot au centre** pour ce qui vole (projectiles) : le sprite est centré sur la position de l'objet (SCRUM-131).
+- **Posé à plat au sol** (pièges) : le `Visual` a une **Rotation X de 90°**, comme une dalle, et non l'angle de la caméra ; légèrement au-dessus du sol (Y ≈ 0,02 à 0,2) pour ne pas disparaître dedans. Un objet debout posé sur le piège (la bombe) garde la rotation de la caméra (SCRUM-201, SCRUM-202).
 - **Rendu en sprite, même sans visuel définitif** : les visuels provisoires sont des sprites, jamais des formes 3D (cube, sphère). Un sprite provisoire peut être généré par Unity (clic droit > Create > 2D > Sprites > Circle ou Square) et se nomme `<Objet>_Placeholder` (exemple : `Projectile_Placeholder`), à remplacer (SCRUM-95).
 - **Collider ou pas** : le collider sert de hitbox et n'est jamais visible. Il est sur la racine quand l'objet doit être trouvé par la physique (cibles des tours et des ennemis : `Physics.OverlapSphere`). Un projectile guidé n'en a pas : il touche par distance (SCRUM-131).
 - **Format** : PNG à fond transparent, rangé dans `Assets/_Project/Sprites/`. Prévoir des traits épais : les sprites sont affichés petits à l'écran.
