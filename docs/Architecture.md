@@ -18,7 +18,7 @@ DrawCard → PlacementDefense → WaveDefense
     ↑                                  │
     └──── manche suivante ←────────────┤
                                        └→ Victory (après la dernière manche)
-
+ 
 Tour détruite → Defeat
 ```
 
@@ -27,7 +27,7 @@ La pause n'est pas une phase : pendant la pause, la phase ne change pas.
 ## 3. Qui prévient le GameManager
 
 - Système de cartes → EndDrawing(), quand les tirages sont finis.
-- Bouton « Lancer la vague » → StartWave().
+- Bouton « Lancer la vague » du HUD (`RoundPhaseHud`, SCRUM-143) → StartWave().
 - Gestionnaire de vagues (`WaveManager`, SCRUM-79) → EndWave(), quand tous les ennemis de la vague sont apparus et qu'il n'en reste plus en vie, invocations comprises.
 - Tour détruite → TriggerDefeat() (à brancher dans SCRUM-25).
 - Menu pause → SetPaused(true) ou SetPaused(false).
@@ -52,9 +52,9 @@ Technique : events C# (`event Action<T>`). Les UnityEvent sont réservés aux bo
 
 | Event | Émetteur | Abonnés | Données transmises | Instance ou global |
 |---|---|---|---|---|
-| `PhaseChanged` | GameManager | Cartes (lancer le tirage), grille (activer la pose), vagues (lancer le spawn), UI (bouton « Lancer la vague », écrans victoire / défaite), son | La nouvelle `GamePhase` | Global |
-| `RoundStarted` | GameManager | HUD (numéro de manche), vagues (choisir la vague de la manche) | Le numéro de manche (`int`) | Global |
-| `PauseChanged` | GameManager | Menu pause, sons, tout ce qui doit se figer | `bool` (en pause ou non) | Global |
+| `PhaseChanged` | GameManager | Cartes (lancer le tirage), grille (activer la pose), vagues (lancer le spawn), UI (texte de la phase et bouton « Lancer la vague », `RoundPhaseHud`, SCRUM-143 ; écrans victoire / défaite), son | La nouvelle `GamePhase` | Global |
+| `RoundStarted` | GameManager | HUD (numéro de manche, `RoundPhaseHud`, SCRUM-143), vagues (choisir la vague de la manche) | Le numéro de manche (`int`) | Global |
+| `PauseChanged` | GameManager | Menu pause, sons, tout ce qui doit se figer, HUD (bouton « Lancer la vague » grisé, SCRUM-143) | `bool` (en pause ou non) | Global |
 | `DamageTaken` | `HealthComponent` (SCRUM-171) | Tour → HUD (barre de PV), feedbacks de dégâts | Dégâts reçus + PV restants (`float`, `float`) | Instance |
 | `Died` | `HealthComponent` (SCRUM-171) | Tour → script de la tour, qui appelle `TriggerDefeat()`. Ennemi → `Enemy` (se détruit, SCRUM-128) et gestionnaire de vagues. Mur → `Defense` (se détruit) et grille (libérer ses cases, SCRUM-168) | Le `HealthComponent` qui est mort | Instance |
 | `EnemyKilled` | Gestionnaire de vagues, `WaveManager` (relais des `Died`, SCRUM-79) | Score, HUD | L'ennemi tué (`Enemy`) | Global |
@@ -172,7 +172,7 @@ Le code est dans `Scripts/Grid`, et l'interface dans `Scripts/Core/Placement`. L
 - **Types de bâtiments en données (SCRUM-130)** : `BuildingData` (ScriptableObject, menu Create > Buildings > Building Data), un asset par type dans `ScriptableObjects/Buildings`. Grille : empreinte (au moins 1 × 1), bloque le chemin. Combat : PV max (0 = pas de PV, ne peut pas être attaqué), dégâts (0 = ne tire pas), cadence (délai entre deux tirs, en secondes), portée (en cases). Assets actuels (SCRUM-198) :
 
   | Asset | Empreinte | Dégâts | Cadence | Portée | Autre |
-  |---|---|---|---|---|---|
+    |---|---|---|---|---|---|
   | `Building_Cannon` | 3 × 3 | 20 | 1,5 s | 8 | |
   | `Building_Archer` | 3 × 3 | 8 | 0,6 s | 12 | |
   | `Building_Wizard` | 3 × 3 | 12 | 1,5 s | 8 | explosion de 1,5 case (sur `Projectile_Wizard`) |
@@ -506,7 +506,7 @@ Prefab `Tower` (layer Tower) : racine avec `HealthComponent`, `CentralTower` (d�
 
 ---
 
-## 17. HUD (SCRUM-142)
+## 17. HUD (SCRUM-142, SCRUM-143)
 
 Le code est dans `Scripts/UI`, le prefab dans `Prefabs/UI/HUD`. Le HUD est un Canvas posé dans la scène (Screen Space - Overlay, Canvas Scaler en *Scale With Screen Size*, 1920 × 1080, Match 0,5) : il garde la même taille quelle que soit la résolution.
 
@@ -515,7 +515,11 @@ Le code est dans `Scripts/UI`, le prefab dans `Prefabs/UI/HUD`. Le HUD est un Ca
 - **Référence à la tour** : la tour est un objet de la scène, le prefab `HUD` ne peut donc pas la garder. Dans chaque scène, glisser la `Tower` de la **Hierarchy** dans Tower Health (pas le prefab `Tower` du dossier Project : la jauge écouterait une tour qui n'est pas en jeu). Ne pas appliquer ce champ au prefab (Overrides > Apply All) : il reste propre à la scène.
 - **EventSystem** : une scène avec le HUD a un EventSystem dont l'*Input System UI Input Module* pointe vers `GameInputActions` (Conventions, section 7).
 - **Test** : en mode Play, clic droit sur le `TowerDamageVisual` de la tour > « Test : retirer 35 % des PV » : la jauge passe à 65 / 100, puis 30 / 100, puis 0 / 100 (défaite).
-- **À venir** : manche, phase et bouton « Lancer la vague » (SCRUM-143), dans le même Canvas. `RoundPhaseDisplay` (SCRUM-108) est l'affichage de test de la manche et de la phase.
+- **Manche, phase et bouton « Lancer la vague », `RoundPhaseHud` (SCRUM-143)** : sur la racine du prefab `HUD` (pas sur le bouton : caché par `SetActive(false)`, le script s'arrêterait avec lui). En haut à gauche, « Manche 3 / 20 » (`RoundText`) et la phase en français (`PhaseText` : Tirage des cartes, Pose des défenses, Vague en cours, Victoire !, Défaite). En bas à droite, `StartWaveButton`, affiché seulement en phase de pose et grisé pendant la pause ; son clic, branché dans le code (`onClick.AddListener`), appelle `GameManager.StartWave()`.
+- **Pas de référence à régler** : `RoundPhaseHud` passe par `GameManager.Instance` (le prefab ne peut pas garder le `GameManager` de la scène). Les trois champs pointent vers des enfants du prefab : rien à rebrancher par scène. S'abonne à `RoundStarted`, `PhaseChanged` et `PauseChanged`, et affiche l'état actuel dès son activation. Sans `GameManager` dans la scène, il l'écrit dans la console.
+- **Clic sur le bouton pendant la pose d'une défense** : `BuildingPlacer` ignore les clics sur l'interface (aucune défense posée sous le bouton) et annule la pose au changement de phase.
+- **Test** : en mode Play, clic droit sur le `GameManager` (ou F11 si `NextPhaseCheat` est dans la scène) : « Tirages terminés » fait apparaître le bouton ; un clic lance la vague et le cache ; « Vague terminée » passe à la manche suivante ; « Pause / reprise » grise le bouton.
+- **Affichage de test** : `RoundPhaseDisplay` (SCRUM-108, scène `Test_Bastien`) affiche la manche et le nom technique de la phase pour les tests ; le HUD le remplace dans le jeu.
 
 ---
 
