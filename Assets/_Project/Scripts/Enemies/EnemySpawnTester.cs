@@ -24,8 +24,9 @@ namespace _Project.Scripts.Enemies
         [Tooltip("Position dans la liste du type utilisé par « Faire apparaître le type choisi »")]
         [SerializeField, Min(0)] private int _selectedIndex;
 
-        [Tooltip("Nombre d'ennemis d'un groupe, tous sur le même point d'apparition (test de l'écart entre ennemis, SCRUM-196)")]
-        [SerializeField, Range(2, 100)] private int _groupSize = 40;
+        [Tooltip("Nombre d'ennemis d'un groupe, tous sur le même point d'apparition (test de l'écart entre ennemis, SCRUM-196 ; " +
+                 "test de charge jusqu'à 1000, SCRUM-205)")]
+        [SerializeField, Range(2, 1000)] private int _groupSize = 40;
 
         [Header("Galerie des sprites (SCRUM-92)")]
         [Tooltip("Position du centre de la rangée : devant la tour, côté caméra")]
@@ -109,8 +110,9 @@ namespace _Project.Scripts.Enemies
             Vector3 position = GetRandomSpawnPosition();
             for (int i = 0; i < _groupSize; i++)
             {
-                Spawn(_enemyTypes[_selectedIndex], position);
+                Spawn(_enemyTypes[_selectedIndex], position, false);
             }
+            LogGroup(position);
         }
 
         [ContextMenu("Faire apparaître un groupe (types au hasard)")]
@@ -121,8 +123,9 @@ namespace _Project.Scripts.Enemies
             Vector3 position = GetRandomSpawnPosition();
             for (int i = 0; i < _groupSize; i++)
             {
-                Spawn(_enemyTypes[Random.Range(0, _enemyTypes.Length)], position);
+                Spawn(_enemyTypes[Random.Range(0, _enemyTypes.Length)], position, false);
             }
+            LogGroup(position);
         }
 
         [ContextMenu("Supprimer les ennemis de test")]
@@ -138,6 +141,12 @@ namespace _Project.Scripts.Enemies
             _spawned.Clear();
         }
 
+        // Une seule ligne par groupe : 400 Debug.Log d'un coup fausseraient la mesure au profiler (SCRUM-205)
+        private void LogGroup(Vector3 position)
+        {
+            Debug.Log($"{name} : groupe de {_groupSize} ennemis en {position} ({_spawned.Count} ennemis de test en jeu)", this);
+        }
+
         private Vector3 GetRandomSpawnPosition()
         {
             if (_spawnPoints == null || _spawnPoints.Length == 0)
@@ -149,7 +158,7 @@ namespace _Project.Scripts.Enemies
             return point != null ? point.position : transform.position;
         }
 
-        private Enemy Spawn(EnemyData data, Vector3 position)
+        private Enemy Spawn(EnemyData data, Vector3 position, bool isLogged = true)
         {
             if (!Application.isPlaying)
             {
@@ -170,8 +179,11 @@ namespace _Project.Scripts.Enemies
             enemy.Initialize(_pathfinder);
             _spawned.Add(enemy);
 
-            string state = enemy.Movement != null && enemy.Movement.IsBlocked ? "aucun chemin vers la tour" : $"{data.MoveSpeed} cases/s";
-            Debug.Log($"{enemy.name} apparaît en {position} : {state}", enemy);
+            if (isLogged)
+            {
+                string state = enemy.Movement != null && enemy.Movement.IsBlocked ? "aucun chemin vers la tour" : $"{data.MoveSpeed} cases/s";
+                Debug.Log($"{enemy.name} apparaît en {position} : {state}", enemy);
+            }
             return enemy;
         }
 

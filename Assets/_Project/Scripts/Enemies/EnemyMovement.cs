@@ -16,6 +16,18 @@ namespace _Project.Scripts.Enemies
         // Ennemis en jeu, dont chacun garde ses distances. Positions lues directement (pas de requête physique)
         private static readonly List<EnemyMovement> ActiveEnemies = new List<EnemyMovement>();
 
+        // Grille de voisinage de l'écartement (SCRUM-205), reconstruite une fois par image par le premier ennemi traité.
+        // Chaque ennemi ne se compare qu'aux ennemis des 9 cellules autour de lui, au lieu de tous les ennemis :
+        // à 500 ennemis, quelques milliers de comparaisons par image au lieu de 250 000.
+        // Cellule de 2 × le plus grand rayon : deux ennemis qui se chevauchent sont toujours dans des cellules voisines.
+        // Listes chaînées dans des tableaux réutilisés : rien n'est alloué à chaque image.
+        private static readonly Dictionary<int, int> SeparationCellHeads = new Dictionary<int, int>();
+        private static Vector3[] _separationPositions = new Vector3[256];
+        private static float[] _separationRadii = new float[256];
+        private static int[] _separationNext = new int[256];
+        private static float _separationCellSize = 1f;
+        private static int _separationGridFrame = -1;
+
         [Header("Déplacement")]
         [Tooltip("Vitesse, en cases par seconde. Remplacée au démarrage par celle du type d'ennemi (composant Enemy)")]
         [SerializeField, Min(0.1f)] private float _moveSpeed = 1f;
@@ -50,6 +62,7 @@ namespace _Project.Scripts.Enemies
         private bool _hasReachedWall;
         private bool _hasReachedStopPoint;
         private bool _isHeld;
+        private int _separationIndex = -1;
         private bool _isMoving;
         private Vector3 _moveDirection;
 
@@ -105,6 +118,7 @@ namespace _Project.Scripts.Enemies
         private void OnEnable()
         {
             ActiveEnemies.Add(this);
+            _separationIndex = -1;
             if (_pathfinder != null)
             {
                 _pathfinder.PathsUpdated += OnPathsUpdated;
@@ -114,6 +128,7 @@ namespace _Project.Scripts.Enemies
         private void OnDisable()
         {
             ActiveEnemies.Remove(this);
+            _separationIndex = -1;
             if (_pathfinder != null)
             {
                 _pathfinder.PathsUpdated -= OnPathsUpdated;
@@ -251,22 +266,39 @@ namespace _Project.Scripts.Enemies
             float deltaTime = Time.deltaTime;
             if (_pathfinder == null || deltaTime <= 0f) return;
 
+            if (_separationGridFrame != Time.frameCount)
+            {
+                BuildSeparationGrid();
+                _separationGridFrame = Time.frameCount;
+            }
+
             Vector3 position = transform.position;
             Vector3 push = Vector3.zero;
-            for (int i = 0; i < ActiveEnemies.Count; i++)
+            int cellX = Mathf.FloorToInt(position.x / _separationCellSize);
+            int cellZ = Mathf.FloorToInt(position.z / _separationCellSize);
+            for (int dx = -1; dx <= 1; dx++)
             {
-                EnemyMovement other = ActiveEnemies[i];
-                if (other == this) continue;
+                for (int dz = -1; dz <= 1; dz++)
+                {
+                    if (!SeparationCellHeads.TryGetValue(GetSeparationCellKey(cellX + dx, cellZ + dz), out int other)) continue;
 
-                Vector3 offset = position - other.transform.position;
-                offset.y = 0f;
-                float minDistance = _radius + other._radius;
-                float distance = offset.magnitude;
-                if (distance >= minDistance) continue;
+                    for (; other != -1; other = _separationNext[other])
+                    {
+                        if (other == _separationIndex) continue;
 
-                // Deux ennemis exactement au même endroit : une direction au hasard pour les séparer
-                Vector3 direction = distance > 0.001f ? offset / distance : GetFallbackDirection();
-                push += direction * ((minDistance - distance) * 0.5f);
+                        Vector3 offset = position - _separationPositions[other];
+                        offset.y = 0f;
+                        float minDistance = _radius + _separationRadii[other];
+                        float sqrDistance = offset.sqrMagnitude;
+                        if (sqrDistance >= minDistance * minDistance) continue;
+
+                        // Racine carrée seulement pour les paires qui se chevauchent vraiment.
+                        // Deux ennemis exactement au même endroit : une direction au hasard pour les séparer
+                        float distance = Mathf.Sqrt(sqrDistance);
+                        Vector3 direction = distance > 0.001f ? offset / distance : GetFallbackDirection();
+                        push += direction * ((minDistance - distance) * 0.5f);
+                    }
+                }
             }
 
             if (push == Vector3.zero) return;
@@ -279,6 +311,56 @@ namespace _Project.Scripts.Enemies
             {
                 TryMoveTo(position + new Vector3(0f, 0f, push.z));
             }
+        }
+
+        // Positions de l'image (une seule lecture de transform.position par ennemi), rangées par cellule.
+        // Un ennemi créé ou écarté plus tard dans la même image n'y est pas : il est pris en compte à l'image suivante
+        private static void BuildSeparationGrid()
+        {
+            int count = ActiveEnemies.Count;
+            if (_separationPositions.Length < count)
+            {
+                int capacity = Mathf.NextPowerOfTwo(count);
+                _separationPositions = new Vector3[capacity];
+                _separationRadii = new float[capacity];
+                _separationNext = new int[capacity];
+            }
+
+            float maxRadius = 0.05f;
+            for (int i = 0; i < count; i++)
+            {
+                EnemyMovement enemy = ActiveEnemies[i];
+                enemy._separationIndex = i;
+                _separationPositions[i] = enemy.transform.position;
+                _separationRadii[i] = enemy._radius;
+                maxRadius = Mathf.Max(maxRadius, enemy._radius);
+            }
+
+            _separationCellSize = 2f * maxRadius;
+            SeparationCellHeads.Clear();
+            for (int i = 0; i < count; i++)
+            {
+                int key = GetSeparationCellKey(
+                    Mathf.FloorToInt(_separationPositions[i].x / _separationCellSize),
+                    Mathf.FloorToInt(_separationPositions[i].z / _separationCellSize));
+                _separationNext[i] = SeparationCellHeads.TryGetValue(key, out int head) ? head : -1;
+                SeparationCellHeads[key] = i;
+            }
+        }
+
+        // Le mode Play démarre sans recharger les scripts (Enter Play Mode Options) : les variables statiques
+        // survivraient d'une partie à l'autre. On repart de zéro à chaque lancement
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetSeparationGrid()
+        {
+            SeparationCellHeads.Clear();
+            _separationGridFrame = -1;
+        }
+
+        // Plateau de 92 × 60 cases : les numéros de cellule restent très loin de ±32 000
+        private static int GetSeparationCellKey(int cellX, int cellZ)
+        {
+            return (cellX << 16) ^ (cellZ & 0xFFFF);
         }
 
         private bool TryMoveTo(Vector3 position)
