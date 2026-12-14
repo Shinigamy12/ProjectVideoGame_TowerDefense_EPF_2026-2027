@@ -1,0 +1,179 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: UI_fr
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: fr
+  m_SharedData: {fileID: 11400000, guid: d4511daad11dd4a42a9382af430e2238, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 1130295296
+    m_Localized: Nouvelle partie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1172238336
+    m_Localized: "Param\xE8tres"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1172238337
+    m_Localized: Quitter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1172238338
+    m_Localized: Pause
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1172238339
+    m_Localized: Reprendre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1172238340
+    m_Localized: Retour au menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1172238341
+    m_Localized: "Param\xE8tres"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1172238342
+    m_Localized: Graphismes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1172238343
+    m_Localized: Commandes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1172238344
+    m_Localized: Langue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1172238345
+    m_Localized: Son
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1172238346
+    m_Localized: "R\xE9solution"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1172238347
+    m_Localized: "Plein \xE9cran"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1172238348
+    m_Localized: "Qualit\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1172238349
+    m_Localized: Synchro verticale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1172238350
+    m_Localized: Langue du jeu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1172238351
+    m_Localized: "Volume g\xE9n\xE9ral"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1172238352
+    m_Localized: Musique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1172238353
+    m_Localized: Effets
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1172238354
+    m_Localized: Retour
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1172238355
+    m_Localized: Action
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1172238356
+    m_Localized: Clavier / souris
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1172238357
+    m_Localized: Manette
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1172238358
+    m_Localized: "R\xE9initialiser"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1172238359
+    m_Localized: Avancer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1172238360
+    m_Localized: Reculer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1172238361
+    m_Localized: "Aller \xE0 gauche"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1172238362
+    m_Localized: "Aller \xE0 droite"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1172238363
+    m_Localized: Attaquer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1172238364
+    m_Localized: Interagir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1172238365
+    m_Localized: "Arme pr\xE9c\xE9dente"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1172238366
+    m_Localized: Arme suivante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1172238367
+    m_Localized: Arme 1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1172238368
+    m_Localized: Arme 2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1172238369
+    m_Localized: Arme 3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1172238370
+    m_Localized: Arme 4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1172238371
+    m_Localized: Pause
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1172238372
+    m_Localized: "Poser la d\xE9fense"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1172238373
+    m_Localized: Annuler la pose
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

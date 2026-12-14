@@ -6,7 +6,15 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/_Project/Scenes/MainMenu.unity
+    guid: c7e46fe04570e5a418e14d5830adb073
+  - enabled: 1
+    path: Assets/_Project/Scenes/Tests/GameTest_Tristan.unity
+    guid: 37c9785565b5c104db4ff95bb6f449a3
+  - enabled: 1
     path: Assets/_Project/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
   m_configObjects:
+    com.unity.addressableassets: {fileID: 11400000, guid: a5ec5c5414349334fba23bddf45ec966, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+    com.unity.localization.settings: {fileID: 11400000, guid: 211928d9102b0764c87bbc737602a8e7, type: 2}

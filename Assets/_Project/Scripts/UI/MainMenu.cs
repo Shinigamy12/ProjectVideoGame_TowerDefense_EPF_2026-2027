@@ -1,0 +1,89 @@
+﻿using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+namespace _Project.Scripts.UI
+{
+    // Menu principal (SCRUM-206), sur le Canvas de la scène MainMenu : Nouvelle partie, Paramètres, Quitter.
+    public class MainMenu : MonoBehaviour
+    {
+        [Header("Références")]
+        [SerializeField] private Button _newGameButton;
+        [SerializeField] private Button _settingsButton;
+        [SerializeField] private Button _quitButton;
+
+        [Tooltip("Boutons du menu, cachés pendant les paramètres")]
+        [SerializeField] private GameObject _buttons;
+
+        [SerializeField] private SettingsMenu _settingsMenu;
+
+        [Header("Réglages")]
+        [Tooltip("Nom de la scène de jeu lancée par « Nouvelle partie » (dans les Build Settings)")]
+        [SerializeField] private string _gameScene = "GameTest_Tristan";
+
+        private void OnEnable()
+        {
+            _newGameButton.onClick.AddListener(StartNewGame);
+            _settingsButton.onClick.AddListener(OpenSettings);
+            _quitButton.onClick.AddListener(Quit);
+            _settingsMenu.Closed += OnSettingsClosed;
+        }
+
+        private void OnDisable()
+        {
+            _newGameButton.onClick.RemoveListener(StartNewGame);
+            _settingsButton.onClick.RemoveListener(OpenSettings);
+            _quitButton.onClick.RemoveListener(Quit);
+            _settingsMenu.Closed -= OnSettingsClosed;
+        }
+
+        private void Start()
+        {
+            _settingsMenu.gameObject.SetActive(false);
+            Select(_newGameButton);
+        }
+
+        // Une nouvelle partie repart toujours de la manche 1 : la scène est rechargée de zéro
+        private void StartNewGame()
+        {
+            if (!Application.CanStreamedLevelBeLoaded(_gameScene))
+            {
+                Debug.LogError($"{name} : la scène « {_gameScene} » n'est pas dans les Build Settings", this);
+                return;
+            }
+
+            SceneManager.LoadScene(_gameScene);
+        }
+
+        private void OpenSettings()
+        {
+            _buttons.SetActive(false);
+            _settingsMenu.Open();
+        }
+
+        private void OnSettingsClosed()
+        {
+            _buttons.SetActive(true);
+            Select(_settingsButton);
+        }
+
+        private static void Quit()
+        {
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+#else
+            Application.Quit();
+#endif
+        }
+
+        // Pour la manette
+        private static void Select(Selectable selectable)
+        {
+            if (EventSystem.current != null)
+            {
+                EventSystem.current.SetSelectedGameObject(selectable.gameObject);
+            }
+        }
+    }
+}
