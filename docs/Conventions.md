@@ -1,7 +1,7 @@
 # Conventions du projet
 
 Ce document fixe les règles communes à toute l'équipe pour écrire le code et travailler sur le dépôt. En cas de doute, c'est la référence. Toute modification de ces règles se décide en équipe.
-
+ 
 ---
 
 ## 1. Langue
@@ -13,7 +13,7 @@ Ce document fixe les règles communes à toute l'équipe pour écrire le code et
 | Messages de commit | Français |
 
 **Commentaires : seulement quand ils sont vraiment utiles.** Un commentaire explique ce que le code ne dit pas : pourquoi un choix a été fait, un piège, une contrainte. Pas de commentaire qui répète ce que disent déjà les noms (`// Nombre total de manches` au-dessus de `_maxRounds`). Si un commentaire semble nécessaire pour comprendre ce que fait le code, renommer d'abord.
-
+ 
 ---
 
 ## 2. Nommage
@@ -40,7 +40,7 @@ Exception : la propriété `transform` de `IDamageable` reste en minuscule, car 
 ```csharp
 using System;
 using UnityEngine;
-
+ 
 namespace _Project.Scripts.Core
 {
     public class RoundCounter : MonoBehaviour
@@ -48,14 +48,14 @@ namespace _Project.Scripts.Core
         [Header("Réglages")]
         [Tooltip("Nombre de manches à tenir pour gagner")]
         [SerializeField, Range(1, 20)] private int _maxRounds = 10;
-
+ 
         private int _currentRound;
-
+ 
         public int CurrentRound => _currentRound;
         public bool IsLastRound => _currentRound >= _maxRounds;
-
+ 
         public event Action<int> RoundStarted;
-
+ 
         public void StartNextRound()
         {
             _currentRound++;
@@ -70,7 +70,7 @@ Et côté script qui écoute l'event :
 ```csharp
 private void OnEnable()  => _roundCounter.RoundStarted += OnRoundStarted;
 private void OnDisable() => _roundCounter.RoundStarted -= OnRoundStarted;
-
+ 
 private void OnRoundStarted(int round)
 {
     // Réaction au début de la manche
@@ -78,7 +78,7 @@ private void OnRoundStarted(int round)
 ```
 
 Règle : tout abonnement à un event dans `OnEnable` a son désabonnement dans `OnDisable`.
-
+ 
 ---
 
 ## 3. Fichiers et namespaces
@@ -98,6 +98,7 @@ Règle : tout abonnement à un event dans `OnEnable` a son désabonnement dans `
 | `Scripts/Core/Combat` | `_Project.Scripts.Core.Combat` | Composants Ciblage, Attaque, Projectile (SCRUM-172 à 174) |
 | `Scripts/Core/Input` | `_Project.Scripts.Core.Input` | Exemple de lecture des contrôles (InputTester), voir section 7 |
 | `Scripts/Core/Settings` | `_Project.Scripts.Core.Settings` | Réglages du joueur enregistrés (GameSettings : graphismes, touches, SCRUM-206) |
+| `Scripts/Core/Score` | `_Project.Scripts.Core.Score` | Score de la partie et meilleurs scores enregistrés (ScoreManager, ScoreSave, SCRUM-135, SCRUM-136) |
 | `Scripts/Cards` | `_Project.Scripts.Cards` | Base commune des cartes (CardData, CardContext, CardRarity) |
 | `Scripts/Cards/Draw` | `_Project.Scripts.Cards.Draw` | Tirage pondéré des cartes (SCRUM-28) |
 | `Scripts/Cards/Choice` | `_Project.Scripts.Cards.Choice` | Écran de choix et affichage d'une carte (CardChoiceScreen, CardView) |
@@ -111,7 +112,7 @@ Règle : tout abonnement à un event dans `OnEnable` a son désabonnement dans `
 | `Scripts/Audio` | `_Project.Scripts.Audio` | AudioManager, canaux de volume (SCRUM-85) |
 
 Un nouveau système = un nouveau dossier et un nouveau namespace, à ajouter dans ce tableau. Dans Core, les fichiers sont rangés dans des sous-dossiers par thème, et non par sorte de fichier : pas de dossier Interfaces ni Enums.
-
+ 
 ---
 
 ## 4. Arborescence des dossiers
@@ -184,7 +185,7 @@ Assets/
 ### `.gitignore`
 
 Le dépôt utilise le `.gitignore` Unity standard. Ne jamais versionner les dossiers `Library/`, `Temp/`, `Logs/`, `obj/`, `Build/` ni `UserSettings/`.
-
+ 
 ---
 
 ## 7. Contrôles (Input System)

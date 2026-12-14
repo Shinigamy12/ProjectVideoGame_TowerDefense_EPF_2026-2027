@@ -174,7 +174,7 @@ Le code est dans `Scripts/Grid`, et l'interface dans `Scripts/Core/Placement`. L
 - **Types de bâtiments en données (SCRUM-130)** : `BuildingData` (ScriptableObject, menu Create > Buildings > Building Data), un asset par type dans `ScriptableObjects/Buildings`. Grille : empreinte (au moins 1 × 1), bloque le chemin. Combat : PV max (0 = pas de PV, ne peut pas être attaqué), dégâts (0 = ne tire pas), cadence (délai entre deux tirs, en secondes), portée (en cases). Assets actuels (SCRUM-198) :
 
   | Asset | Empreinte | Dégâts | Cadence | Portée | Autre |
-    |---|---|---|---|---|---|
+      |---|---|---|---|---|---|
   | `Building_Cannon` | 3 × 3 | 20 | 1,5 s | 8 | |
   | `Building_Archer` | 3 × 3 | 8 | 0,6 s | 12 | |
   | `Building_Wizard` | 3 × 3 | 12 | 1,5 s | 8 | explosion de 1,5 case (sur `Projectile_Wizard`) |
@@ -504,7 +504,6 @@ Boss de la vague 20. Prefab dédié `Prefabs/Enemies/Enemy_WitchEx` : même base
 ## 14. Reste à faire
 
 - Brancher la mort de la tour sur TriggerDefeat (SCRUM-25).
-- Décider en équipe du calcul du score.
 - Remplacer `WeaponInventoryTester` par `WeaponInventory` dans les scènes (SCRUM-56) : voir la section 11, « Passage à l'inventaire d'armes final ».
 
 ## 15. Armes de la sorcière (SCRUM-26)
@@ -543,7 +542,7 @@ Prefab `Tower` (layer Tower) : racine avec `HealthComponent`, `CentralTower` (d�
 
 ---
 
-## 17. HUD (SCRUM-142, SCRUM-143)
+## 17. HUD (SCRUM-142, SCRUM-143, SCRUM-144)
 
 Le code est dans `Scripts/UI`, le prefab dans `Prefabs/UI/HUD`. Le HUD est un Canvas posé dans la scène (Screen Space - Overlay, Canvas Scaler en *Scale With Screen Size*, 1920 × 1080, Match 0,5) : il garde la même taille quelle que soit la résolution.
 
@@ -557,6 +556,8 @@ Le code est dans `Scripts/UI`, le prefab dans `Prefabs/UI/HUD`. Le HUD est un Ca
 - **Clic sur le bouton pendant la pose d'une défense** : `BuildingPlacer` ignore les clics sur l'interface (aucune défense posée sous le bouton) et annule la pose au changement de phase.
 - **Test** : en mode Play, clic droit sur le `GameManager` (ou F11 si `NextPhaseCheat` est dans la scène) : « Tirages terminés » fait apparaître le bouton ; un clic lance la vague et le cache ; « Vague terminée » passe à la manche suivante ; « Pause / reprise » grise le bouton.
 - **Affichage de test** : `RoundPhaseDisplay` (SCRUM-108, scène `Test_Bastien`) affiche la manche et le nom technique de la phase pour les tests ; le HUD le remplace dans le jeu.
+- **Score et record, `ScoreHud` (SCRUM-144)** : sur la racine du prefab `HUD`, en haut à droite (`ScoreText`, `HighscoreText`). Passe par `ScoreManager.Instance` (section 21) et écoute `ScoreChanged`. Textes traduits par la table `UI` : champs `LocalizedString` Score Label (`hud.score`, « Score : {0} ») et Highscore Label (`hud.highscore`, « Record : {0} ») ; le nombre est passé dans `Arguments`, et l'event `StringChanged` du package écrit le texte (aussi au changement de langue). Le record affiché est le plus grand entre le record enregistré et le score en cours : il monte en direct quand on le bat.
+- **Textes encore en dur** : la manche, la phase et le bouton de `RoundPhaseHud` (SCRUM-143) sont écrits en français dans le code : à passer dans la table `UI` (Conventions, section 13).
 
 ---
 
@@ -598,3 +599,23 @@ Scène `Scenes/MainMenu`, première des Build Settings, puis `Scenes/Tests/GameT
 - **Build** : le package range les tables dans les Addressables. Avant un build, Window > Asset Management > Addressables > Groups > Build > New Build > Default Build Script (sinon les textes restent ceux de l'aperçu).
 - **Graphismes de l'interface** : `UI_PausePanel` (papier), `UI_Button` (bois), `UI_Field` (fond des listes et des cases), `UI_Check` (coche), `UI_Knob` (poignée), `UI_SliderFill` (remplissage violet), même style crayonné, en mode *Sliced* pour ceux qui s'étirent.
 - **Test** : ouvrir `MainMenu`, mode Play : Paramètres (changer chaque réglage, la langue change tous les textes), Retour, Nouvelle partie, Échap, Paramètres depuis la pause, Retour au menu, Quitter. Relancer le mode Play : les réglages sont gardés.
+
+---
+
+## 21. Score et meilleurs scores (SCRUM-135, SCRUM-136)
+
+Code dans `Scripts/Core/Score`. Décision d'équipe (14/12) : le score se gagne **à chaque vague gagnée**, pour que deux joueurs arrivés à la même manche soient départagés par leur rapidité.
+
+- **Formule d'une vague gagnée** : `100 × numéro de la manche` (score fixe du niveau) + **bonus de rapidité**, de 100 points (vague finie instantanément) à 0 (vague de 60 s ou plus), jamais négatif. Exemple : manche 3 finie en 15 s = 300 + 75 = 375. Les trois nombres sont réglables sur le `ScoreManager` (Points Per Round, Max Time Bonus, Reference Wave Duration), à équilibrer (SCRUM-80).
+- **Temps mesuré** : seulement la phase de vague (`WaveDefense`), du clic sur « Lancer la vague » à la fin de la vague. Le temps de pose ne compte pas. Le chronomètre additionne `Time.deltaTime` : il s'arrête pendant la pause et le choix des cartes.
+- **Défaite** : la vague en cours ne rapporte rien ; le total des vagues gagnées est gardé. **Partie abandonnée** (retour au menu) : rien n'est enregistré.
+- **`ScoreManager`** : objet unique de la scène de jeu (à ajouter dans chaque scène qui joue une partie, comme le `GameManager`), singleton `ScoreManager.Instance`. `[DefaultExecutionOrder(-90)]` : passe juste après le `GameManager` (-100) et avant les autres scripts. Écoute `PhaseChanged` : en entrant en vague, note la manche et remet le chrono à 0 (la manche est notée au départ car `EndWave` l'augmente avant de changer de phase) ; en sortant d'une vague autrement que par une défaite, ajoute les points ; en victoire ou défaite, enregistre le total une seule fois (un score de 0 n'est pas enregistré).
+  - Lecture : `Score` (partie en cours), `Highscore` (le plus grand entre le record enregistré et le score en cours).
+  - Event global `ScoreChanged` (le nouveau score, `int`) : HUD (SCRUM-144), écran de fin.
+  - Menus de test (clic droit sur le composant) : « Test : afficher les meilleurs scores », « Test : effacer les meilleurs scores ».
+- **`ScoreSave`** (classe statique, utilisable sans partie en cours, par exemple depuis l'écran titre, SCRUM-147) : les 5 meilleurs scores (`MaxEntries`), dans les PlayerPrefs `Score.Best0` (le record) à `Score.Best4`.
+  - `Highscore` : le meilleur score (0 s'il n'y en a pas).
+  - `GetBestScores()` : la liste, du meilleur au moins bon (seulement les cases remplies).
+  - `Submit(score)` : range le score à sa place et renvoie son rang (0 = nouveau record), ou -1 s'il n'entre pas dans les 5.
+  - `Clear()` : efface le tableau (tests).
+- **Test** : dans `Test_Jonah` (objet `ScoreManager`, HUD), « Test : effacer les meilleurs scores », puis en mode Play avec le `GameManager` (clic droit ou F11) : « Tirages terminés », « Lancer la vague », attendre, « Vague terminée » ; le score monte de 100 × manche + bonus. « Tour détruite » enregistre le total ; relancer le mode Play : le record est gardé.
