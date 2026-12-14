@@ -17,10 +17,14 @@ namespace _Project.Scripts.Enemies
         [Tooltip("Délai entre deux ennemis du groupe, en secondes. 0 : tout le groupe arrive en même temps")]
         [SerializeField, Min(0f)] private float _spawnInterval = 1f;
 
+        [Tooltip("Coché : tout le groupe arrive du même endroit du bord (serpents). Décoché : chaque ennemi arrive d'un endroit différent (gobelins)")]
+        [SerializeField] private bool _isGrouped = true;
+
         public EnemyData Enemy => _enemy;
         public int Count => _count;
         public float StartDelay => _startDelay;
         public float SpawnInterval => _spawnInterval;
+        public bool IsGrouped => _isGrouped;
 
         // Moment où apparaît le dernier ennemi du groupe, depuis le début de la vague
         public float LastSpawnTime => _startDelay + (_count - 1) * _spawnInterval;
