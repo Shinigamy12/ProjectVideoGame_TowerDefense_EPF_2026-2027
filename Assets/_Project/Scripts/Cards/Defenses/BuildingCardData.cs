@@ -9,6 +9,10 @@ namespace _Project.Scripts.Cards.Defenses
         [Header("Bâtiment")]
         [Tooltip("Prefab posé sur la grille. Sa racine doit avoir un composant qui implémente IGridOccupant")]
         [SerializeField] private GameObject _buildingPrefab;
+        [Tooltip("Nombre de bâtiments donnés par la carte : 1 pour les tours, 2 pour les pièges, 10 pour le mur")]
+        [SerializeField, Min(1)] private int _buildingCount = 1;
+
+        public int BuildingCount => _buildingCount;
 
         public GameObject BuildingPrefab => _buildingPrefab;
 
@@ -21,7 +25,10 @@ namespace _Project.Scripts.Cards.Defenses
                 Debug.LogWarning($"Carte {DisplayName} : pas d'inventaire des défenses dans le contexte", this);
                 return;
             }
-            context.DefenseInventory.Add(this);
+            for (int i = 0; i < _buildingCount; i++)
+            {
+                context.DefenseInventory.Add(this);
+            }
         }
 
         // Unity ne sait pas afficher un champ typé interface dans l'inspector : on garde un GameObject
