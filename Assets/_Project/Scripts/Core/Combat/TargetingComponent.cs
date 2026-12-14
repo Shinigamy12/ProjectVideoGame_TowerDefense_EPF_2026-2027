@@ -1,4 +1,5 @@
 using _Project.Scripts.Core.Health;
+using System.Collections.Generic;
 using UnityEngine;
 
 #if UNITY_EDITOR
@@ -51,6 +52,38 @@ namespace _Project.Scripts.Core.Combat
                 }
             }
             return bestTarget;
+        }
+        
+        public void FindTargetsClosestTo(Vector3 point, int maxCount, List<IDamageable> results)
+        {
+            results.Clear();
+            if (maxCount <= 0)
+            {
+                return;
+            }
+
+            var colliders = Physics.OverlapSphere(transform.position, _targetRange, _targetLayers);
+            foreach (var hit in colliders)
+            {
+                var target = hit.GetComponentInParent<IDamageable>();
+                if (target is { IsAlive: true } && !results.Contains(target))
+                {
+                    results.Add(target);
+                }
+            }
+
+            results.Sort((a, b) => GroundSqrDistance(a, point).CompareTo(GroundSqrDistance(b, point)));
+            if (results.Count > maxCount)
+            {
+                results.RemoveRange(maxCount, results.Count - maxCount);
+            }
+        }
+
+        private static float GroundSqrDistance(IDamageable target, Vector3 point)
+        {
+            var offset = target.transform.position - point;
+            offset.y = 0f;
+            return offset.sqrMagnitude;
         }
         
         // Sert à afficher la portée uniquement dans l'éditeur
