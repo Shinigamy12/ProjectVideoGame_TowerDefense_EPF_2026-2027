@@ -530,3 +530,15 @@ Prefab `Witch` (déplacement : `PlayerMovement`, SCRUM-5). Sprite sur l'enfant `
 - **`WitchAnimator`** (code dans `Scripts/Player`), sur la racine à côté de `PlayerMovement`. Marche : deux images (*Walk Frames* : `Witch` puis `Witch_Walk`, même cadre, trait redessiné et petit saut) jouées en boucle tant que `PlayerMovement.IsMoving` est vrai, toutes les *Walk Frame Duration* secondes (0,15 s) ; la première image à l'arrêt. Orientation : le sprite est retourné (`flipX`) quand la sorcière va vers la gauche (`MoveDirection.x`), et garde son côté à l'arrêt ou en déplacement purement vertical. Case *Is Sprite Facing Left* si un futur sprite est dessiné tourné vers la gauche.
 - **Test** : dans `Test_Valentine`, en mode Play, déplacer la sorcière (action `Move`) : elle marche et se tourne vers la gauche ou la droite.
 - **Pas changé** : les limites de déplacement de `PlayerMovement` (zone de 20 × 12 cases autour de la tour, d'avant la map de SCRUM-138).
+
+## 19. Menu pause (SCRUM-148)
+
+Prefab `Prefabs/UI/PauseMenu`, code `Scripts/UI/PauseMenu.cs`. Un Canvas à part, posé dans la scène à côté du HUD : Screen Space - Overlay, Sort Order 100 (au-dessus du HUD et de l'écran de choix des cartes), Canvas Scaler comme le HUD (1920 × 1080, Match 0,5).
+
+- **Ouvrir / fermer** : l'action `Pause` (Échap, Start) appelle `GameManager.TogglePause()`. Après la fin de partie, `SetPaused` ne fait rien : le menu ne s'ouvre pas.
+- **Affichage** : `PauseMenu` écoute `PauseChanged` et affiche ou cache l'enfant `Panel` (fond sombre plein écran qui bloque les clics vers le jeu, et la fenêtre). Il suit donc aussi une pause lancée ailleurs (clic droit « Pause / reprise » sur le `GameManager`). À l'ouverture, « Reprendre » est sélectionné pour la manette.
+- **Reprendre** : `SetPaused(false)`. Pendant un tirage de cartes, le jeu reste figé jusqu'au choix (section 1).
+- **Retour au menu** : charge la scène *Main Menu Scene* (nom, à mettre dans les Build Settings). Champ vide : le bouton est caché ; c'est le cas tant que le menu principal n'existe pas (SCRUM-102). Le `GameManager` remet `Time.timeScale` à 1 quand la scène est déchargée.
+- **Graphismes** : `Sprites/UI_PausePanel` (papier) et `Sprites/UI_Button` (bois clair), même style crayonné que les sprites du jeu, 100 pixels par unité, bordures réglées pour le mode *Sliced* (le centre s'étire, les coins non). Textes en TextMeshPro, couleur de l'encre des dessins (#2A211E).
+- **Dans une scène** : glisser le prefab dans la Hierarchy. Il faut un EventSystem dont l'*Input System UI Input Module* pointe vers `GameInputActions` (Conventions, section 7) ; `Test_Tristan` en a un.
+- **Test** : dans `Test_Tristan`, en mode Play, Échap ouvre le menu (ennemis, tirs et sons figés), Échap ou « Reprendre » le ferme.
