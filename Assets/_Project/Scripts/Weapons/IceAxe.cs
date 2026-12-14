@@ -4,7 +4,7 @@ using UnityEngine;
 namespace _Project.Scripts.Weapons
 {
     // Hache de glace : chaque coup touche tous les ennemis dans un cercle autour de la sorcière.
-    // La souris ne sert pas à viser. Sans ennemi dans le cercle, pas de coup : le cooldown n'est pas consommé.
+    // La souris ne sert pas à viser. Le coup part même sans ennemi dans le cercle.
     public class IceAxe : Weapon
     {
         [Header("Zone")]
@@ -23,14 +23,13 @@ namespace _Project.Scripts.Weapons
 
         public override bool TryUse(Vector3 aimPoint)
         {
+            // IsReady vérifie aussi que le jeu n'est pas figé (pause, choix de carte) : TryAttack ne regarde que le délai
             if (!Attack.IsReady) return false;
 
             Vector3 center = transform.position;
             center.y = 0f;
             float radius = Radius;
 
-            // La cible se cherche avant TryAttack : sans ennemi, le délai n'est pas consommé (Architecture §7)
-            if (!AreaDamage.HasTargetInRadius(center, radius, _targetLayers)) return false;
             if (!Attack.TryAttack()) return false;
 
             AreaDamage.DealInRadius(Attack, center, radius, _targetLayers);

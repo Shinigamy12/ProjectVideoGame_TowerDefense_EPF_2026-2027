@@ -4,7 +4,7 @@ using UnityEngine;
 namespace _Project.Scripts.Weapons
 {
     // Masse électrique : un coup lourd qui frappe une zone ronde à côté de la sorcière, du côté de la souris.
-    // Sans ennemi dans la zone, pas de coup : le cooldown n'est pas consommé.
+    // Le coup part même sans ennemi dans la zone.
     public class ElectricMace : Weapon
     {
         [Header("Zone")]
@@ -28,6 +28,7 @@ namespace _Project.Scripts.Weapons
 
         public override bool TryUse(Vector3 aimPoint)
         {
+            // IsReady vérifie aussi que le jeu n'est pas figé (pause, choix de carte) : TryAttack ne regarde que le délai
             if (!Attack.IsReady) return false;
 
             Vector3 origin = transform.position;
@@ -39,7 +40,6 @@ namespace _Project.Scripts.Weapons
             Vector3 center = origin + _lastDirection * _reach;
             float radius = Radius;
 
-            if (!AreaDamage.HasTargetInRadius(center, radius, _targetLayers)) return false;
             if (!Attack.TryAttack()) return false;
 
             AreaDamage.DealInRadius(Attack, center, radius, _targetLayers);
