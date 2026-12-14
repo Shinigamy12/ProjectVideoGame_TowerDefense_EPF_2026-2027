@@ -179,6 +179,42 @@ MonoBehaviour:
     m_Key: hud.highscore
     m_Metadata:
       m_Items: []
+  - m_Id: 44390671179776
+    m_Key: weapon.magic_wand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44520598134784
+    m_Key: weapon.desert_eagle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44639980609536
+    m_Key: weapon.magic_staff
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44825565978624
+    m_Key: weapon.magic_book
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44936505319424
+    m_Key: weapon.tornado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45018604625920
+    m_Key: weapon.ice_axe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45199144247296
+    m_Key: weapon.fireball
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45294300422144
+    m_Key: weapon.electric_mace
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45645120397312
+    m_Key: weapon.infinity_gauntlet
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -182,6 +182,42 @@ MonoBehaviour:
     m_Localized: 'Best: {0}'
     m_Metadata:
       m_Items: []
+  - m_Id: 44390671179776
+    m_Localized: Magic wand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44520598134784
+    m_Localized: Desert eagle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44639980609536
+    m_Localized: Magic staff
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44825565978624
+    m_Localized: Magic book
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44936505319424
+    m_Localized: Tornado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45018604625920
+    m_Localized: Ice axe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45199144247296
+    m_Localized: Fireball
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45294300422144
+    m_Localized: Electric mace
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45645120397312
+    m_Localized: Infinity gauntlet
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
