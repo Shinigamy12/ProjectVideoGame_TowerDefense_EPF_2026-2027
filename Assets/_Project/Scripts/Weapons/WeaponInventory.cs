@@ -19,6 +19,12 @@ namespace _Project.Scripts.Weapons
         [Tooltip("Objet sous lequel les armes sont créées. Vide : cet objet")]
         [SerializeField] private Transform _weaponParent;
 
+        [Header("Test")]
+        [Tooltip("Arme ajoutée par le menu « Test : ajouter l'arme choisie »")]
+        [SerializeField] private WeaponType _testWeaponType;
+        [Tooltip("Stat améliorée de +50 % par le menu « Test : améliorer la stat choisie » (+1 pour les projectiles)")]
+        [SerializeField] private WeaponStat _testStat;
+
         private readonly Weapon[] _slots = new Weapon[SlotCount];
         private int _activeSlot = WandSlot;
 
@@ -155,6 +161,22 @@ namespace _Project.Scripts.Weapons
             }
             AddWeapon(candidates[UnityEngine.Random.Range(0, candidates.Count)]);
             LogInventoryForTest();
+        }
+
+        [ContextMenu("Test : ajouter l'arme choisie")]
+        private void AddChosenWeaponForTest()
+        {
+            AddWeapon(_testWeaponType);
+            LogInventoryForTest();
+        }
+
+        [ContextMenu("Test : améliorer la stat choisie de l'arme active")]
+        private void UpgradeChosenStatForTest()
+        {
+            if (ActiveWeapon == null) return;
+            float amount = _testStat == WeaponStat.ProjectileCount ? 1f : 0.5f;
+            UpgradeWeapon(ActiveWeapon.Type, _testStat, amount);
+            Debug.Log($"[Armes] {ActiveWeapon.Type} : bonus {_testStat} = {ActiveWeapon.GetBonus(_testStat)}");
         }
 
         [ContextMenu("Test : améliorer l'arme active (+10 % dégâts et cadence)")]
