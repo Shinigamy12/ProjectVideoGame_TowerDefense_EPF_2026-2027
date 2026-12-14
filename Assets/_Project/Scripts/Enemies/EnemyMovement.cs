@@ -103,6 +103,29 @@ namespace _Project.Scripts.Enemies
             _isHeld = isHeld;
         }
 
+        // Déplacement imposé de l'extérieur (tornade, SCRUM-188) : rapproche l'ennemi du point d'au plus maxDistance,
+        // sans entrer dans un mur, une zone infranchissable ni la base de la tour, puis le remet sur son chemin.
+        // Un ennemi qui attaquait la tour ou un mur l'arrête : il repart depuis sa nouvelle position
+        public void PullTowards(Vector3 point, float maxDistance)
+        {
+            if (_pathfinder == null || maxDistance <= 0f) return;
+
+            Vector3 position = transform.position;
+            point.y = position.y;
+            Vector3 step = Vector3.MoveTowards(position, point, maxDistance) - position;
+            if (step == Vector3.zero) return;
+
+            if (!TryMoveTo(position + step) && !TryMoveTo(position + new Vector3(step.x, 0f, 0f)))
+            {
+                TryMoveTo(position + new Vector3(0f, 0f, step.z));
+            }
+
+            _hasReachedTower = false;
+            _hasReachedWall = false;
+            _hasReachedStopPoint = false;
+            RequestNextWaypoint();
+        }
+
         public void SetRadius(float radius)
         {
             if (radius < 0.05f) return;
