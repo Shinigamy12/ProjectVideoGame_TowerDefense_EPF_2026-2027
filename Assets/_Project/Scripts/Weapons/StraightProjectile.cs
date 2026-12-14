@@ -29,7 +29,7 @@ namespace _Project.Scripts.Weapons
 
         private readonly HashSet<IDamageable> _alreadyHit = new();
         private readonly RaycastHit[] _hits = new RaycastHit[16];
-        private AttackComponent _attack;
+        private AttackComponent _shooterAttack;
         private Vector3 _direction;
         private float _speedMultiplier = 1f;
         private int _hitCount;
@@ -42,7 +42,7 @@ namespace _Project.Scripts.Weapons
         {
             _explosionRadiusMultiplier = Mathf.Max(0f, explosionRadiusMultiplier);
             Initialize(attack);
-            _attack = attack;
+            _shooterAttack = attack;
             direction.y = 0f;
             _direction = direction.sqrMagnitude > 0.0001f ? direction.normalized : Vector3.forward;
             _speedMultiplier = Mathf.Max(0.1f, speedMultiplier);
@@ -82,7 +82,7 @@ namespace _Project.Scripts.Weapons
                     return;
                 }
 
-                if (_attack != null) _attack.DealDamage(target);
+                if (_shooterAttack != null) _shooterAttack.DealDamage(target);
             }
         }
 
@@ -90,7 +90,7 @@ namespace _Project.Scripts.Weapons
         {
             center.y = 0f;
             float radius = _explosionRadius * _explosionRadiusMultiplier;
-            AreaDamage.DealInRadius(_attack, center, radius, _targetLayers);
+            AreaDamage.DealInRadius(_shooterAttack, center, radius, _targetLayers);
 
             if (_explosionEffect != null)
             {
