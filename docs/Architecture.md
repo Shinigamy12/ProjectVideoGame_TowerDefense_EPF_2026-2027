@@ -95,6 +95,7 @@ Le code est dans `Scripts/Core/Health`. La tour, les ennemis et les murs utilise
 - **`SetMaxHealth(float)`** : remplace les PV max et remet les PV au maximum. Appelé par celui qui crée l'objet, par exemple le gestionnaire de vagues avec les données de l'ennemi. À n'appeler que sur un objet neuf : sur une cible morte, il la ramène à la vie.
 - **Events** : `DamageTaken` (dégâts reçus, PV restants) à chaque coup, puis `Died` (le `HealthComponent`) quand les PV atteignent 0. Voir le tableau de la section 4.
 - **PV et dégâts en `float`** : pas d'arrondi des dégâts. À l'affichage, arrondir les PV au supérieur (`Mathf.CeilToInt`) : une cible à 0,3 PV est vivante et doit afficher 1.
+- **Invincible (test, SCRUM-208)** : case *Is Invincible* dans l'inspector (lisible avec `IsInvincible`). Cochée, `TakeDamage` ignore tous les coups : pas de `DamageTaken`, pas de `Died`. Sert à garder la tour en vie pour regarder une vague entière ; se coche et se décoche en mode Play. Vaut pour tout `HealthComponent` (un mur invincible résiste aussi au sapeur). Ne jamais la laisser cochée sur un prefab.
 - **Armure** : prévue plus tard, dans `TakeDamage`, avec un minimum de 1 dégât.
 - **Exemple et test** : `HealthTester` (clic droit sur le composant dans l'inspector pendant le jeu).
 
