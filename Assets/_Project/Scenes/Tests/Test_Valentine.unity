@@ -816,8 +816,9 @@ MonoBehaviour:
   - {fileID: 8463526956550868049, guid: d49ea2090e35de84f8cb7c9f4d3a1551, type: 3}
   - {fileID: 75918537008613342, guid: 8b32306ab82f9514f97f81073eb51fbb, type: 3}
   - {fileID: 6414431072346961300, guid: 40f39ce6a4a99c046a598b4921b5155a, type: 3}
+  - {fileID: 2476553387543400437, guid: 8f6007806a80c684091934b8ab74da92, type: 3}
   _weaponParent: {fileID: 0}
-  _testWeaponType: 2
+  _testWeaponType: 3
   _testStat: 2
 --- !u!114 &4462206590854835119
 MonoBehaviour:
