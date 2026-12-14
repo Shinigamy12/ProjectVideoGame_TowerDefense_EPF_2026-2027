@@ -215,6 +215,10 @@ MonoBehaviour:
     m_Key: weapon.infinity_gauntlet
     m_Metadata:
       m_Items: []
+  - m_Id: 61545085132800
+    m_Key: weapon.magic_sword
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
