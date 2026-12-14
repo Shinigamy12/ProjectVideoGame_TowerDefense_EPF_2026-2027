@@ -175,7 +175,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 34006253953024
-    m_Localized: 'Score : {0}'
+    m_Localized: 'Score: {0}'
     m_Metadata:
       m_Items: []
   - m_Id: 34157492166656
