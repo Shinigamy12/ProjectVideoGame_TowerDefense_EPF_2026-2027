@@ -26,6 +26,11 @@ namespace _Project.Scripts.Cards.Defenses
 
         private void OnEnable()
         {
+            if (_inventory == null || Placer == null)
+            {
+                Debug.LogError($"{name} : DefenseInventoryView n'a pas l'inventaire des défenses ou le BuildingPlacer de la scène", this);
+                return;
+            }
             _inventory.Changed += OnInventoryChanged;
             Placer.DefenseBuilt += OnDefenseBuilt;
             Placer.BuildCancelled += OnBuildCancelled;
@@ -34,6 +39,10 @@ namespace _Project.Scripts.Cards.Defenses
 
         private void OnDisable()
         {
+            if (_inventory == null || Placer == null)
+            {
+                return;
+            }
             _inventory.Changed -= OnInventoryChanged;
             Placer.DefenseBuilt -= OnDefenseBuilt;
             Placer.BuildCancelled -= OnBuildCancelled;

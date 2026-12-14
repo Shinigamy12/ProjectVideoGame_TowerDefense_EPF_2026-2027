@@ -174,7 +174,7 @@ Le code est dans `Scripts/Grid`, et l'interface dans `Scripts/Core/Placement`. L
 - **Types de bâtiments en données (SCRUM-130)** : `BuildingData` (ScriptableObject, menu Create > Buildings > Building Data), un asset par type dans `ScriptableObjects/Buildings`. Grille : empreinte (au moins 1 × 1), bloque le chemin. Combat : PV max (0 = pas de PV, ne peut pas être attaqué), dégâts (0 = ne tire pas), cadence (délai entre deux tirs, en secondes), portée (en cases). Assets actuels (SCRUM-198) :
 
   | Asset | Empreinte | Dégâts | Cadence | Portée | Autre |
-    |---|---|---|---|---|---|
+        |---|---|---|---|---|---|
   | `Building_Cannon` | 3 × 3 | 20 | 1,5 s | 8 | |
   | `Building_Archer` | 3 × 3 | 8 | 0,6 s | 12 | |
   | `Building_Wizard` | 3 × 3 | 12 | 1,5 s | 8 | explosion de 1,5 case (sur `Projectile_Wizard`) |
@@ -286,7 +286,7 @@ Le code est dans `Scripts/Cards`, rangé par thème : la base commune à la raci
   - stats des améliorations : valider avec Valentine le tableau « Stats améliorables » de `Card_Upgrade_Weapon`. Dégâts et cadence sont appliqués par la base `Weapon` ; les autres stats (portée, rayon, projectiles…) par chaque arme dans `ApplyStat`.
   - `SetWandVariation(WandVariation)` (SCRUM-182) enregistre la variation (`WeaponInventory.WandVariation`, définitive) ; les effets des 4 variations restent à définir. Les améliorations de la baguette sont comptées côté cartes par `WandVariationDraw` : l'inventaire n'a pas à le faire (SCRUM-160).
 - **Inventaire des défenses (SCRUM-30)** : `DefenseInventory`, objet unique de la scène. Une carte de bâtiment = un bâtiment à poser : il garde un compteur par `BuildingCardData`. `Add(card)`, `Remove(card)` (renvoie `false` si la carte n'y est pas), `GetCount(card)` et `Cards` (types possédés, dans l'ordre d'obtention ; un type disparaît quand son compteur tombe à 0). Event global `Changed` à chaque ajout ou retrait. Les cartes y arrivent par `BuildingCardData.Apply` (SCRUM-124) et en sortent à la pose (SCRUM-125).
-- **Liste des défenses (SCRUM-30)** : `DefenseInventoryView` affiche à droite une ligne par type possédé (prefab `DefenseInventoryEntry`, script `DefenseInventoryEntryView` : icône, nom, « ×2 »). Il écoute `Changed` et reconstruit la liste.
+- **Liste des défenses (SCRUM-30)** : `DefenseInventoryView` affiche à droite une ligne par type possédé (prefab `DefenseInventoryEntry`, script `DefenseInventoryEntryView` : icône, nom, « ×2 »). Il écoute `Changed` et reconstruit la liste. Depuis SCRUM-145, le panneau (`DefenseInventoryPanel`) fait partie du prefab `HUD` (section 17) ; sans Inventory ou Building Placer branchés, `OnEnable` l'écrit dans la console au lieu de planter.
 - **Pose depuis la liste des défenses (SCRUM-125)** : un clic sur une ligne (`DefenseInventoryEntryView` émet `Clicked`) lance le mode construction de la grille avec le prefab de la carte (`StartBuilding`). Champ Building Placer de `DefenseInventoryView` : un composant qui implémente `IBuildingPlacer` (`BuildingPlacer`, sur l'objet de la grille). Refusé hors de la phase `PlacementDefense`. Bâtiment posé (`DefenseBuilt`) : la carte est retirée de l'inventaire et, s'il reste des bâtiments du même type, la pose suivante démarre tout de suite (murs). Clic droit ou changement de phase (`BuildCancelled`) : la carte reste. Cliquer une autre ligne pendant une pose change de défense. Une pose lancée par un autre script ne retire aucune carte.
 - **Test de l'inventaire** : F9, puis choisir une carte de bâtiment : elle est ajoutée à l'inventaire. Menu ⋮ du `DefenseInventory` > « Test : retirer une carte de chaque type ». Pose (SCRUM-125) : dans `Test_Bastien`, F9 et choisir une carte de bâtiment, clic droit sur le composant `GameManager` > « Tirages terminés » (passe en phase de pose, en attendant la boucle de jeu, SCRUM-118), puis clic sur la ligne de la défense et clic sur le plateau.
 
@@ -505,7 +505,6 @@ Boss de la vague 20. Prefab dédié `Prefabs/Enemies/Enemy_WitchEx` : même base
 ## 14. Reste à faire
 
 - Brancher la mort de la tour sur TriggerDefeat (SCRUM-25).
-- Décider en équipe du calcul du score.
 - Remplacer `WeaponInventoryTester` par `WeaponInventory` dans les scènes (SCRUM-56) : voir la section 11, « Passage à l'inventaire d'armes final ».
 
 ## 15. Armes de la sorcière (SCRUM-26)
@@ -546,7 +545,7 @@ Prefab `Tower` (layer Tower) : racine avec `HealthComponent`, `CentralTower` (d�
 
 ---
 
-## 17. HUD (SCRUM-142, SCRUM-143)
+## 17. HUD (SCRUM-142 à SCRUM-145)
 
 Le code est dans `Scripts/UI`, le prefab dans `Prefabs/UI/HUD`. Le HUD est un Canvas posé dans la scène (Screen Space - Overlay, Canvas Scaler en *Scale With Screen Size*, 1920 × 1080, Match 0,5) : il garde la même taille quelle que soit la résolution.
 
@@ -560,6 +559,12 @@ Le code est dans `Scripts/UI`, le prefab dans `Prefabs/UI/HUD`. Le HUD est un Ca
 - **Clic sur le bouton pendant la pose d'une défense** : `BuildingPlacer` ignore les clics sur l'interface (aucune défense posée sous le bouton) et annule la pose au changement de phase.
 - **Test** : en mode Play, clic droit sur le `GameManager` (ou F11 si `NextPhaseCheat` est dans la scène) : « Tirages terminés » fait apparaître le bouton ; un clic lance la vague et le cache ; « Vague terminée » passe à la manche suivante ; « Pause / reprise » grise le bouton.
 - **Affichage de test** : `RoundPhaseDisplay` (SCRUM-108, scène `Test_Bastien`) affiche la manche et le nom technique de la phase pour les tests ; le HUD le remplace dans le jeu.
+- **Score et record, `ScoreHud` (SCRUM-144)** : sur la racine du prefab `HUD`, en haut à droite (`ScoreText`, `HighscoreText`). Passe par `ScoreManager.Instance` (section 21) et écoute `ScoreChanged`. Textes traduits par la table `UI` : champs `LocalizedString` Score Label (`hud.score`, « Score : {0} ») et Highscore Label (`hud.highscore`, « Record : {0} ») ; le nombre est passé dans `Arguments`, et l'event `StringChanged` du package écrit le texte (aussi au changement de langue). Le record affiché est le plus grand entre le record enregistré et le score en cours : il monte en direct quand on le bat.
+- **Barre d'armes, `WeaponBar` (SCRUM-145)** : objet `WeaponBar` en bas au centre (Horizontal Layout Group), 4 cases `Slot1` à `Slot4` dans l'ordre des emplacements (1 = baguette). Chaque case a un `WeaponSlotView` (fond `Image` et texte `Name`, couleurs Active Color violet pour l'arme en main, Idle Color noir transparent sinon) et un texte `Number` fixe (1 à 4, la touche). `WeaponBar` écoute `WeaponAdded` et `ActiveWeaponChanged` de `WeaponInventory`, ainsi que `LocalizationSettings.SelectedLocaleChanged`, et relit tout au `Start` (la baguette est ajoutée dans l'`Awake` de l'inventaire, parfois avant l'abonnement). Noms traduits : clé `weapon.<type>` de la table `UI`, construite depuis `WeaponType` (`MagicWand` → `weapon.magic_wand`) ; une arme ajoutée à l'enum doit avoir sa clé, sinon la case affiche « No translation found ».
+- **Liste des défenses dans le HUD (SCRUM-145)** : `DefenseInventoryPanel` (`DefenseInventoryView`, section 11), en haut à droite sous le score (ancre top-right).
+- **Références à brancher dans chaque scène** (objets de la scène, que le prefab ne peut pas garder) : `TowerHealthBar` > Tower Health (la `Tower`), `WeaponBar` > Inventory (le `WeaponInventory` de la sorcière), `DefenseInventoryPanel` > Inventory (le `DefenseInventory`) et Building Placer (le composant `BuildingPlacer` de `Grid` : champ typé `MonoBehaviour`, glisser le titre du composant depuis un second Inspector, pas l'objet `Grid`, sinon Unity prend le premier script de l'objet). Un champ oublié est signalé dans la console au lancement.
+- **Test du HUD, `HudTester`** (`Scripts/UI`) : clic droit > « Test : ajouter les cartes de défense » applique l'effet de chaque carte de la liste Test Cards (`Apply`, donc 10 murs et 2 pièges par carte) à l'inventaire des défenses. Dans `Test_Jonah` : objets `WeaponInventory` (prefabs d'armes), `DefenseInventory` et `HudTester` ; menus de test de `WeaponInventory` (« ajouter une arme annexe au hasard », « arme suivante ») pour la barre d'armes.
+- **Textes encore en dur** : la manche, la phase et le bouton de `RoundPhaseHud` (SCRUM-143) sont écrits en français dans le code : à passer dans la table `UI` (Conventions, section 13).
 
 ---
 
@@ -601,3 +606,23 @@ Scène `Scenes/MainMenu`, première des Build Settings, puis `Scenes/Tests/GameT
 - **Build** : le package range les tables dans les Addressables. Avant un build, Window > Asset Management > Addressables > Groups > Build > New Build > Default Build Script (sinon les textes restent ceux de l'aperçu).
 - **Graphismes de l'interface** : `UI_PausePanel` (papier), `UI_Button` (bois), `UI_Field` (fond des listes et des cases), `UI_Check` (coche), `UI_Knob` (poignée), `UI_SliderFill` (remplissage violet), même style crayonné, en mode *Sliced* pour ceux qui s'étirent.
 - **Test** : ouvrir `MainMenu`, mode Play : Paramètres (changer chaque réglage, la langue change tous les textes), Retour, Nouvelle partie, Échap, Paramètres depuis la pause, Retour au menu, Quitter. Relancer le mode Play : les réglages sont gardés.
+
+---
+
+## 21. Score et meilleurs scores (SCRUM-135, SCRUM-136)
+
+Code dans `Scripts/Core/Score`. Décision d'équipe (14/12) : le score se gagne **à chaque vague gagnée**, pour que deux joueurs arrivés à la même manche soient départagés par leur rapidité.
+
+- **Formule d'une vague gagnée** : `100 × numéro de la manche` (score fixe du niveau) + **bonus de rapidité**, de 100 points (vague finie instantanément) à 0 (vague de 60 s ou plus), jamais négatif. Exemple : manche 3 finie en 15 s = 300 + 75 = 375. Les trois nombres sont réglables sur le `ScoreManager` (Points Per Round, Max Time Bonus, Reference Wave Duration), à équilibrer (SCRUM-80).
+- **Temps mesuré** : seulement la phase de vague (`WaveDefense`), du clic sur « Lancer la vague » à la fin de la vague. Le temps de pose ne compte pas. Le chronomètre additionne `Time.deltaTime` : il s'arrête pendant la pause et le choix des cartes.
+- **Défaite** : la vague en cours ne rapporte rien ; le total des vagues gagnées est gardé. **Partie abandonnée** (retour au menu) : rien n'est enregistré.
+- **`ScoreManager`** : objet unique de la scène de jeu (à ajouter dans chaque scène qui joue une partie, comme le `GameManager`), singleton `ScoreManager.Instance`. `[DefaultExecutionOrder(-90)]` : passe juste après le `GameManager` (-100) et avant les autres scripts. Écoute `PhaseChanged` : en entrant en vague, note la manche et remet le chrono à 0 (la manche est notée au départ car `EndWave` l'augmente avant de changer de phase) ; en sortant d'une vague autrement que par une défaite, ajoute les points ; en victoire ou défaite, enregistre le total une seule fois (un score de 0 n'est pas enregistré).
+  - Lecture : `Score` (partie en cours), `Highscore` (le plus grand entre le record enregistré et le score en cours).
+  - Event global `ScoreChanged` (le nouveau score, `int`) : HUD (SCRUM-144), écran de fin.
+  - Menus de test (clic droit sur le composant) : « Test : afficher les meilleurs scores », « Test : effacer les meilleurs scores ».
+- **`ScoreSave`** (classe statique, utilisable sans partie en cours, par exemple depuis l'écran titre, SCRUM-147) : les 5 meilleurs scores (`MaxEntries`), dans les PlayerPrefs `Score.Best0` (le record) à `Score.Best4`.
+  - `Highscore` : le meilleur score (0 s'il n'y en a pas).
+  - `GetBestScores()` : la liste, du meilleur au moins bon (seulement les cases remplies).
+  - `Submit(score)` : range le score à sa place et renvoie son rang (0 = nouveau record), ou -1 s'il n'entre pas dans les 5.
+  - `Clear()` : efface le tableau (tests).
+- **Test** : dans `Test_Jonah` (objet `ScoreManager`, HUD), « Test : effacer les meilleurs scores », puis en mode Play avec le `GameManager` (clic droit ou F11) : « Tirages terminés », « Lancer la vague », attendre, « Vague terminée » ; le score monte de 100 × manche + bonus. « Tour détruite » enregistre le total ; relancer le mode Play : le record est gardé.

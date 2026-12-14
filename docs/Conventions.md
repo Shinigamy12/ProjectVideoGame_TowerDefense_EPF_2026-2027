@@ -1,7 +1,7 @@
 # Conventions du projet
 
 Ce document fixe les règles communes à toute l'équipe pour écrire le code et travailler sur le dépôt. En cas de doute, c'est la référence. Toute modification de ces règles se décide en équipe.
-
+ 
 ---
 
 ## 1. Langue
@@ -13,7 +13,7 @@ Ce document fixe les règles communes à toute l'équipe pour écrire le code et
 | Messages de commit | Français |
 
 **Commentaires : seulement quand ils sont vraiment utiles.** Un commentaire explique ce que le code ne dit pas : pourquoi un choix a été fait, un piège, une contrainte. Pas de commentaire qui répète ce que disent déjà les noms (`// Nombre total de manches` au-dessus de `_maxRounds`). Si un commentaire semble nécessaire pour comprendre ce que fait le code, renommer d'abord.
-
+ 
 ---
 
 ## 2. Nommage
@@ -40,7 +40,7 @@ Exception : la propriété `transform` de `IDamageable` reste en minuscule, car 
 ```csharp
 using System;
 using UnityEngine;
-
+ 
 namespace _Project.Scripts.Core
 {
     public class RoundCounter : MonoBehaviour
@@ -48,14 +48,14 @@ namespace _Project.Scripts.Core
         [Header("Réglages")]
         [Tooltip("Nombre de manches à tenir pour gagner")]
         [SerializeField, Range(1, 20)] private int _maxRounds = 10;
-
+ 
         private int _currentRound;
-
+ 
         public int CurrentRound => _currentRound;
         public bool IsLastRound => _currentRound >= _maxRounds;
-
+ 
         public event Action<int> RoundStarted;
-
+ 
         public void StartNextRound()
         {
             _currentRound++;
@@ -70,7 +70,7 @@ Et côté script qui écoute l'event :
 ```csharp
 private void OnEnable()  => _roundCounter.RoundStarted += OnRoundStarted;
 private void OnDisable() => _roundCounter.RoundStarted -= OnRoundStarted;
-
+ 
 private void OnRoundStarted(int round)
 {
     // Réaction au début de la manche
@@ -78,7 +78,7 @@ private void OnRoundStarted(int round)
 ```
 
 Règle : tout abonnement à un event dans `OnEnable` a son désabonnement dans `OnDisable`.
-
+ 
 ---
 
 ## 3. Fichiers et namespaces
@@ -98,6 +98,7 @@ Règle : tout abonnement à un event dans `OnEnable` a son désabonnement dans `
 | `Scripts/Core/Combat` | `_Project.Scripts.Core.Combat` | Composants Ciblage, Attaque, Projectile (SCRUM-172 à 174) |
 | `Scripts/Core/Input` | `_Project.Scripts.Core.Input` | Exemple de lecture des contrôles (InputTester), voir section 7 |
 | `Scripts/Core/Settings` | `_Project.Scripts.Core.Settings` | Réglages du joueur enregistrés (GameSettings : graphismes, touches, SCRUM-206) |
+| `Scripts/Core/Score` | `_Project.Scripts.Core.Score` | Score de la partie et meilleurs scores enregistrés (ScoreManager, ScoreSave, SCRUM-135, SCRUM-136) |
 | `Scripts/Cards` | `_Project.Scripts.Cards` | Base commune des cartes (CardData, CardContext, CardRarity) |
 | `Scripts/Cards/Draw` | `_Project.Scripts.Cards.Draw` | Tirage pondéré des cartes (SCRUM-28) |
 | `Scripts/Cards/Choice` | `_Project.Scripts.Cards.Choice` | Écran de choix et affichage d'une carte (CardChoiceScreen, CardView) |
@@ -111,7 +112,7 @@ Règle : tout abonnement à un event dans `OnEnable` a son désabonnement dans `
 | `Scripts/Audio` | `_Project.Scripts.Audio` | AudioManager, canaux de volume (SCRUM-85) |
 
 Un nouveau système = un nouveau dossier et un nouveau namespace, à ajouter dans ce tableau. Dans Core, les fichiers sont rangés dans des sous-dossiers par thème, et non par sorte de fichier : pas de dossier Interfaces ni Enums.
-
+ 
 ---
 
 ## 4. Arborescence des dossiers
@@ -143,7 +144,7 @@ Assets/
 - **Visuels d'effet des défenses** : dans `Prefabs/Defenses`, nommés `Explosion_<Nom de la défense>` (exemple : `Explosion_Wizard`) ou d'après l'effet (`Laser_Beam`) (SCRUM-198). Copie indépendante (Ctrl + D) plutôt que réutiliser celui d'une arme : changer l'un ne change pas l'autre.
 - **Prefabs d'armes** : dans `Prefabs/Weapons`, nommés `Weapon_<Nom>` en anglais (exemple : `Weapon_MagicWand`). La racine porte la sous-classe de `Weapon` et son `AttackComponent`. Leurs tirs sont à côté, nommés `Projectile_<Nom de l'arme>` (exemple : `Projectile_MagicWand`) (SCRUM-183).
 - **Objets de test** (fausses cibles…) : prefabs rangés dans `Scenes/Tests`, jamais dans `Prefabs` (exemple : `TestEnemy`, SCRUM-131).
-- **Prefabs d'interface** : dans `Prefabs/UI` (exemple : `HUD`, SCRUM-142). Un champ qui désigne un objet de la scène (la tour…) n'est pas enregistré dans le prefab : il se remplit dans chaque scène.
+- **Prefabs d'interface** : dans `Prefabs/UI` (exemple : `HUD`, SCRUM-142). Un champ qui désigne un objet de la scène (la tour…) n'est pas enregistré dans le prefab : il se remplit dans chaque scène (liste dans l'Architecture, section 17).
 - **Données des ennemis** : un asset `EnemyData` par type dans `ScriptableObjects/Enemies`, nommé `Enemy_<Nom>` en anglais (exemple : `Enemy_Goblin`). Le menu Create > Enemies propose déjà le préfixe (SCRUM-137). Son champ `Prefab` désigne le prefab à faire apparaître (SCRUM-170). Son champ `Radius` (rayon au sol, en cases) doit suivre la taille du sprite : deux ennemis restent écartés de la somme de leurs rayons (SCRUM-196).
 - **Données des vagues** : un asset `WaveData` par vague dans `ScriptableObjects/Waves`, nommé `Wave_<numéro sur deux chiffres>` (exemple : `Wave_01`). Le menu Create > Enemies > Wave Data propose déjà le préfixe (SCRUM-140).
 - **Prefabs d'ennemis** : dans `Prefabs/Enemies`, nommés `Enemy_<Nom>` en anglais. La racine est sur le layer `Enemy` et porte `Enemy` (avec son `EnemyData`), `HealthComponent`, `EnemyMovement`, `AttackComponent`, `EnemyAttack` et un `TargetingComponent` réglé sur le layer `Wall` (portée 1,5) ; le sprite, tourné vers la droite, est sur l'enfant `Visual` (SCRUM-41, SCRUM-42, SCRUM-169). Un ennemi spécial a son propre prefab : `Enemy_Sapper` remplace `AttackComponent` et `EnemyAttack` par `SapperExplosion` (SCRUM-170) ; `Enemy_Necromancer` n'a pas d'attaque et porte `EnemySummoner` (SCRUM-165) ; `Enemy_WitchEx` attaque et porte aussi `EnemySummoner` (SCRUM-194). Un ennemi ordinaire plus grand (gros mob) a aussi son prefab, avec le sprite de l'enfant `Visual` agrandi et le Box Collider à la même taille : `Enemy_GiantSpider`, `Enemy_Troll` (SCRUM-195). Chaque type d'ennemi a son prefab, même ordinaire (`Enemy_Goblin`, `Enemy_Snake`, `Enemy_Blob`, `Enemy_Skeleton`, `Enemy_Spider`), et son sprite dans `Sprites`, nommé comme le prefab (exemple : `Sprites/Enemy_Goblin`) (SCRUM-92). Ses images d'animation sont à côté, avec le même nom suivi de `_Walk` (2e image de marche, même cadre que le sprite de base) et `_Dead` (image de mort), et la racine du prefab porte `EnemyAnimator` (SCRUM-197).
@@ -184,7 +185,7 @@ Assets/
 ### `.gitignore`
 
 Le dépôt utilise le `.gitignore` Unity standard. Ne jamais versionner les dossiers `Library/`, `Temp/`, `Logs/`, `obj/`, `Build/` ni `UserSettings/`.
-
+ 
 ---
 
 ## 7. Contrôles (Input System)
