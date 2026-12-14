@@ -119,17 +119,6 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!114 &74859318 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6120458733019482201, guid: 5237acd8e99662e48af31b41c2c5cdb4, type: 3}
-  m_PrefabInstance: {fileID: 7546589946177959707}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bf757ef27cd47134a8133437c456bb91, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Core.Health.HealthComponent
 --- !u!1 &323246551
 GameObject:
   m_ObjectHideFlags: 0
@@ -828,18 +817,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1246170417952611557, guid: 23899414627750d479057defe43aba11, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2631412407311524312, guid: 23899414627750d479057defe43aba11, type: 3}
-      propertyPath: _towerHealth
-      value: 
-      objectReference: {fileID: 74859318}
-    - target: {fileID: 7085988415387769722, guid: 23899414627750d479057defe43aba11, type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7085988415387769722, guid: 23899414627750d479057defe43aba11, type: 3}
-      propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8881297040611626387, guid: 23899414627750d479057defe43aba11, type: 3}
