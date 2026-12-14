@@ -813,7 +813,10 @@ MonoBehaviour:
   - {fileID: 3868600308446990466, guid: db67e623d27ac2c4b9a97d47a38e4e21, type: 3}
   - {fileID: 3431165944132447204, guid: 50442ac8a19c161449c1c58a97b36f47, type: 3}
   - {fileID: -7561587132359442813, guid: 8cd0e96378845a3478bb0764a897f150, type: 3}
+  - {fileID: 8463526956550868049, guid: d49ea2090e35de84f8cb7c9f4d3a1551, type: 3}
   _weaponParent: {fileID: 0}
+  _testWeaponType: 8
+  _testStat: 3
 --- !u!114 &4462206590854835119
 MonoBehaviour:
   m_ObjectHideFlags: 0
