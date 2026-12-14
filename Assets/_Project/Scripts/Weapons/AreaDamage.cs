@@ -24,6 +24,13 @@ namespace _Project.Scripts.Weapons
             return Targets.Count;
         }
 
+        // Y a-t-il au moins une cible vivante dans le cercle ? Pour chercher la cible avant de consommer le cooldown.
+        public static bool HasTargetInRadius(Vector3 center, float radius, LayerMask targetLayers)
+        {
+            FindTargetsInRadius(center, radius, targetLayers, Targets);
+            return Targets.Count > 0;
+        }
+
         // Remplit la liste avec les cibles vivantes dans le cercle, sans infliger de dégâts
         // (pour les zones qui filtrent ensuite, comme un cône).
         public static void FindTargetsInRadius(Vector3 center, float radius, LayerMask targetLayers, List<IDamageable> results)
