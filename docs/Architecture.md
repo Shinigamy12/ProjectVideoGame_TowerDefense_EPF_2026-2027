@@ -33,6 +33,7 @@ La pause n'est pas une phase : pendant la pause, la phase ne change pas.
 - Menu pause → SetPaused(true) ou SetPaused(false).
 - Écran de choix des cartes → SetGameplayFrozen(true) à l'ouverture, SetGameplayFrozen(false) au choix (SCRUM-29). Ce n'est pas une pause : pas de `PauseChanged`, donc pas de menu pause ni de son coupé.
 - Raccourci de test F11 (`NextPhaseCheat`, action `NextPhase`, dans `Scripts/Core/Cheats`) → selon la phase : EndDrawing(), StartWave() ou EndWave() (SCRUM-140). Ignoré pendant la pause, un choix de carte et après la fin de partie. Les ennemis encore en vie restent sur le plateau.
+- Test : saut de manche → JumpToRound(manche) (SCRUM-141). Passe directement au tirage de cette manche (`RoundStarted` puis `PhaseChanged` vers `DrawCard`), sans jouer les vagues d'avant. Refusé pendant une vague, la pause, un choix de carte et après la fin de partie. Dans l'inspector du GameManager : champ *Test Target Round*, puis clic droit > « Test : aller à la manche choisie », puis F11 deux fois pour lancer la vague.
 
 Un appel au mauvais moment est ignoré : on ne peut pas lancer une vague pendant le tirage.
 
@@ -290,7 +291,7 @@ Le code est dans `Scripts/Cards`, rangé par thème : la base commune à la raci
 
 ## 12. Ennemis (SCRUM-114)
 
-La partie dure **20 manches** (une vague par manche). Deux **gros mobs** (vagues 5 et 15) et deux **boss** (vagues 10 et 20). Tous les ennemis marchent au sol : pas d'ennemi volant. La composition des vagues normales (quel ennemi, combien, à partir de quelle vague) sera décidée avec le level design (SCRUM-141).
+La partie dure **20 manches** (une vague par manche). Deux **gros mobs** (vagues 5 et 15) et deux **boss** (vagues 10 et 20). Tous les ennemis marchent au sol : pas d'ennemi volant. La composition des 20 vagues est dans « Progression des 20 manches » (SCRUM-141).
 
 | Ennemi | Vitesse (cases/s) | PV | Délai entre 2 attaques (s) | Dégâts | Particularité |
 |---|---|---|---|---|---|
@@ -316,11 +317,11 @@ Les valeurs sont des valeurs de départ, réglées dans les données des ennemis
 
 `WaveData` (ScriptableObject, menu Create > Enemies > Wave Data, code dans `Scripts/Enemies`), un asset par vague dans `ScriptableObjects/Waves`, nommé `Wave_<numéro>`. Il décrit la composition d'une vague sans rien faire apparaître : c'est le gestionnaire de vagues (SCRUM-79) qui le lit.
 
-- **Groupes** (`Groups`, liste de `WaveGroup`) : un groupe = des ennemis du même type. Champs : le type (`Enemy`, un `EnemyData`), le nombre (`Count`, au moins 1), le délai avant le premier ennemi depuis le début de la vague (`StartDelay`, en secondes) et le délai entre deux ennemis du groupe (`SpawnInterval`, en secondes ; 0 = tout le groupe arrive en même temps, comme les serpents). Les groupes démarrent chacun à leur délai : ils peuvent se chevaucher.
+- **Groupes** (`Groups`, liste de `WaveGroup`) : un groupe = des ennemis du même type. Champs : le type (`Enemy`, un `EnemyData`), le nombre (`Count`, au moins 1), le délai avant le premier ennemi depuis le début de la vague (`StartDelay`, en secondes) et le délai entre deux ennemis du groupe (`SpawnInterval`, en secondes ; 0 = tout le groupe arrive en même temps, comme les serpents) et le regroupement (`IsGrouped`, SCRUM-141 : coché, tout le groupe arrive du même endroit du bord, comme les serpents ; décoché, chaque ennemi arrive d'un endroit différent, comme les gobelins). Les groupes démarrent chacun à leur délai : ils peuvent se chevaucher.
 - **À lire** : `TotalEnemyCount` (ennemis prévus, sans les invocations) ; `WaveGroup.LastSpawnTime` (moment où apparaît le dernier ennemi du groupe).
-- **Pas dans les données** : le point d'apparition, choisi par le gestionnaire de vagues (points à décider avec le level design, SCRUM-141), et la liste des vagues par manche (SCRUM-79).
+- **Pas dans les données** : l'endroit d'apparition, tiré au hasard par le gestionnaire de vagues (SCRUM-141), et la liste des vagues par manche (SCRUM-79).
 - **Vérification** : un groupe sans type d'ennemi écrit un avertissement dans la console.
-- **Exemple et test** : `Wave_01` (provisoire : 5 gobelins, un toutes les 2 s, puis 3 serpents ensemble à 10 s ; la vraie composition des 20 manches viendra avec SCRUM-141). Clic droit sur l'asset dans l'inspector > « Afficher la composition » écrit chaque groupe et le moment de la dernière apparition dans la console.
+- **Exemple et test** : `Wave_01` à `Wave_20` (SCRUM-141). Clic droit sur l'asset dans l'inspector > « Afficher la composition » écrit chaque groupe et le moment de la dernière apparition dans la console.
 
 - **Murs** : par défaut, aucun ennemi n'attaque les murs, ils les contournent. Si aucun chemin ne mène à la tour centrale, tous les ennemis attaquent le mur le plus proche (SCRUM-169).
 - **Sapeur** : se dirige vers le mur le plus proche (vers la tour centrale s'il n'y a aucun mur). Au contact, il explose : le mur et les murs des **8 cases voisines** sont détruits instantanément, et le sapeur meurt. Sans mur, il explose sur la tour (50 dégâts) et meurt (SCRUM-170, voir « Sapeur » plus bas).
@@ -330,16 +331,50 @@ Les valeurs sont des valeurs de départ, réglées dans les données des ennemis
 
 ### Gestionnaire de vagues (SCRUM-79)
 
-`WaveManager` (code dans `Scripts/Enemies`), objet unique de la scène, sans Singleton. Réglages : le calcul du chemin (`EnemyPathfinder`), les points d'apparition (`Transform`, un tiré au hasard pour chaque ennemi ; dans la bordure cachée, jamais en bas, côté caméra) et la liste des vagues (`WaveData`, l'élément 0 est la manche 1).
+`WaveManager` (code dans `Scripts/Enemies`), objet unique de la scène, sans Singleton. Réglages : le calcul du chemin (`EnemyPathfinder`), la grille (`GridComponent`, SCRUM-141), la largeur de la bande d'apparition (`Spawn Band Width`, 2 cases) et l'étalement d'un groupe (`Group Spread`, 1,5 case) et la liste des vagues (`WaveData`, l'élément 0 est la manche 1).
 
 - **Début** : à `PhaseChanged` vers `WaveDefense`, il lance la vague de `CurrentRound`, une image plus tard. Chaque groupe suit son `StartDelay` et son `SpawnInterval` avec le temps du jeu : la pause et le choix des cartes figent les apparitions.
-- **Manche sans vague** : une manche au-delà de la liste reprend la dernière vague, avec un avertissement (en attendant les 20 vagues, SCRUM-141). Liste vide : la vague se termine sans ennemi.
+- **Apparition (SCRUM-141)** : pas de point d'apparition fixe. Chaque groupe groupé (`IsGrouped`) tire une case au hasard sur le bord du plateau, sur les quatre côtés (chaque case du pourtour a la même chance), dans les `Spawn Band Width` cases les plus au bord de la bordure cachée, d'où un chemin mène à la tour (`HasPath`). Ses ennemis apparaissent dans un rayon de `Group Spread` cases autour. Un groupe non groupé tire une case pour chaque ennemi. Deux groupes d'une même vague arrivent donc de deux endroits différents, et le tirage change à chaque partie. **Côté sud (caméra)** : seulement sur la dernière rangée, et le groupe s'étale le long du bord sans remonter (Conventions §10). Si aucune case ne convient après 30 essais : avertissement, apparition sur l'objet `WaveManager`.
+- **Manche sans vague** : une manche au-delà de la liste reprend la dernière vague, avec un avertissement. Liste vide : la vague se termine sans ennemi.
 - **Création d'un ennemi** : `Instantiate` du prefab du type (`data.Prefab`), `SetData`, puis `Initialize(pathfinder)` (voir « Ennemi, PV et mort »).
 - **Comptage** : il s'abonne au `Died` de chaque ennemi créé, et au `Summoned` des boss qui invoquent (`EnemySummoner` : nécromancienne, ex de la sorcière) pour compter aussi leurs invocations. À chaque mort, il émet `EnemyKilled`.
 - **Fin** : quand tous les ennemis de la vague sont apparus et qu'aucun n'est plus en vie, il émet `WaveCleared` puis appelle `EndWave()`.
 - **Sortie de phase** (raccourci F11, défaite) : les apparitions s'arrêtent, les ennemis déjà là restent.
 - **À lire** : `IsWaveRunning`, `AliveCount`.
-- **Exemple et test** : dans `Test_Bastien` (objet `WaveManager`, avec `Wave_01` et trois points d'apparition), en mode Play : F11 jusqu'à la vague, les ennemis apparaissent ; clic droit sur le composant > « Test : tuer les ennemis en vie » termine la vague et passe à la manche suivante.
+- **Exemple et test** : dans `Test_Bastien` (objet `WaveManager`, avec la grille et `Wave_01` à `Wave_20`), en mode Play : F11 jusqu'à la vague, les ennemis apparaissent ; clic droit sur le composant > « Test : tuer les ennemis en vie » termine la vague et passe à la manche suivante. Clic droit > « Afficher la progression » (SCRUM-141) écrit pour chaque manche le nombre d'ennemis, le total de leurs PV et le moment de la dernière apparition.
+
+### Progression des 20 manches (SCRUM-141)
+
+Assets `Wave_01` à `Wave_20`, une vague par manche. Beaucoup d'ennemis : 20 de deux types à la manche 1, 500 et le boss à la manche 20. Difficulté voulue : facile de 1 à 5, montée plus rapide de 5 à 10, une run moyenne souffre de 10 à 15, quasi impossible sans une bonne run de 15 à 20. Les PV totaux (sans les invocations des boss) servent de repère. Valeurs à équilibrer (SCRUM-80).
+
+G gobelin, S serpent, B blob, K squelette, P araignée, A sapeur, X araignée géante, T troll.
+
+| Manche | Composition | Ennemis | PV totaux |
+|---|---|---|---|
+| 1 | G12 S8 | 20 | 500 |
+| 2 | G7 S16 | 23 | 575 |
+| 3 | G14 S8 B2 (premiers blobs) | 24 | 790 |
+| 4 | S16 B2 G10 | 28 | 890 |
+| **5** | **Araignée géante** S26 B2 | 29 | 1 190 |
+| 6 | G40 B4 A3 (premiers sapeurs) | 47 | 1 510 |
+| 7 | P15 S28 B4 (premières araignées) | 47 | 2 080 |
+| 8 | B16 G35 A6 | 57 | 2 855 |
+| 9 | S40 P25 B12 A8 | 85 | 4 020 |
+| **10** | **Nécromancienne** G50 S30 P15 | 96 | 5 900 |
+| 11 | K20 B20 G40 (premiers squelettes) | 80 | 7 000 |
+| 12 | P70 S80 A15 X6 | 171 | 8 150 |
+| 13 | G120 B35 K20 A10 | 185 | 10 900 |
+| 14 | K40 P50 S80 X5 A20 | 195 | 13 900 |
+| **15** | **Troll** B60 G140 S80 K25 A20 | 326 | 18 000 |
+| 16 | P110 X15 S140 K40 | 305 | 21 800 |
+| 17 | T8 B80 G150 A30 K45 | 313 | 26 550 |
+| 18 | S220 P120 X20 A40 K50 T6 | 456 | 31 700 |
+| 19 | G180 B100 K80 T14 X12 A30 | 416 | 43 200 |
+| **20** | **Ex de la sorcière** G120 S130 P80 B60 K50 T15 X15 A30 | 501 | 47 050 |
+
+- **Chaque vague est différente** : elle ne contient qu'une partie des types (aucun type n'est présent partout, les gobelins disparaissent de certaines vagues à partir de la 5) . Le nombre d'ennemis varie d'une vague à l'autre (une vague de gros ennemis en a moins), mais les PV totaux augmentent toujours.
+- **Rythme** : les apparitions s'étalent sur environ 25 s à la manche 1 et 2 min à la manche 20. Chaque type est réparti en 1 à 3 groupes, avec des départs décalés : chaque groupe arrive d'un endroit différent du bord. Gobelins et sapeurs ne sont pas groupés (chacun arrive d'ailleurs) ; tous les autres types arrivent groupés. Les serpents arrivent par paquets de 8 au plus, ensemble. Les sapeurs arrivent après le premier tiers de la vague.
+- **Performances** : jusqu'à 560 ennemis en vie aux dernières manches. La séparation des ennemis, qui coûtait 71 ms par image à ce nombre, passe par une grille de voisinage (SCRUM-205, voir « Écart entre les ennemis »).
 
 ### Chemin vers la tour (SCRUM-40)
 
@@ -371,7 +406,7 @@ Les valeurs sont des valeurs de départ, réglées dans les données des ennemis
 - **Prefab de base** : `Prefabs/Enemies/Enemy_Placeholder` (layer `Enemy`, Box Collider, `Enemy` réglé sur le gobelin, `HealthComponent`, `EnemyMovement`, `AttackComponent`, `EnemyAttack`, `TargetingComponent` sur le layer `Wall`, sprite provisoire `Sprites/Enemy_Placeholder`). Il ne sert plus qu'au prefab par défaut du testeur et de modèle : chaque type a son prefab, copie de celui-ci avec son sprite (SCRUM-92).
 - **Sprites des ennemis (SCRUM-92)** : un PNG par type dans `Sprites`, nommé comme le type (`Enemy_Goblin`, `Enemy_Snake`, `Enemy_Blob`, `Enemy_Skeleton`, `Enemy_Spider`, `Enemy_Sapper`, `Enemy_GiantSpider`, `Enemy_Troll`, `Enemy_Necromancer`, `Enemy_WitchEx`), style cartoon crayonné, dessiné tourné vers la droite, ombre au sol comprise, centré sur l'ombre (pivot Bottom = point posé au sol), 64 pixels par case. Plus aucune teinte sur les Sprite Renderer (couleur blanche). Le Box Collider de chaque prefab suit la taille du sprite : largeur et profondeur = 0,8 × largeur du sprite, hauteur = hauteur du sprite, multipliées par l'agrandissement du `Visual` pour les gros mobs et les boss.
 - **Animations des ennemis (SCRUM-197)** : `EnemyAnimator` (code dans `Scripts/Enemies`), sur la racine de chaque prefab d'ennemi. Deux images de marche (*Walk Frames* : `Enemy_<Nom>` puis `Enemy_<Nom>_Walk`, même cadre, trait redessiné et petit saut, ou écrasement pour le serpent et le blob) jouées en boucle tant que `EnemyMovement.IsMoving` est vrai, toutes les *Walk Frame Duration* secondes (0,12 s pour les ennemis à 4 cases/s, 0,15 s pour le gobelin, 0,25 s pour les ennemis à 1,5 case/s, 0,3 s pour la nécromancienne) ; la première image à l'arrêt. Mort : `PlayDeath` affiche *Death Sprite* (`Enemy_<Nom>_Dead` : à terre, sur le dos ou en flaque pour le blob, explosion pour le sapeur), pleine la première moitié de *Death Duration* (0,7 s, 0,4 s pour le sapeur) puis en fondu, et déclenche `DeathFinished`. La mort compte en temps réel (`Time.unscaledDeltaTime`) : sinon, les corps de la fin de vague resteraient affichés pendant le tirage de cartes, qui fige le jeu. La marche, elle, suit `Time.deltaTime` comme le déplacement. Test : dans `Test_Tristan`, « Faire apparaître un ennemi de chaque type » sur `EnemySpawner` (marche), puis « Tuer les ennemis de test » (mort) ; la galerie montre la première image, immobile.
-- **Exemple et test** : `EnemySpawnTester` (objet `EnemySpawner` de `Test_Tristan`). Chaque ennemi est créé à partir du prefab de son type (`Prefab` de l'`EnemyData`, sinon le prefab par défaut du testeur). Les ennemis apparaissent sur un de ses points d'apparition, tiré au hasard (`Spawn Points`, dessinés en magenta) : dans `Test_Tristan`, trois points dans la bordure cachée, à gauche, à droite et en haut (pas en bas, côté caméra : Conventions §10). En mode Play, clic droit : « Faire apparaître le type choisi », « Faire apparaître un ennemi de chaque type » (tous sur le même point, pour comparer les vitesses), « Faire apparaître un groupe (type choisi) » et « Faire apparaître un groupe (types au hasard) » (*Group Size* ennemis, 40 par défaut, tous sur le même point : SCRUM-196), « Tuer les ennemis de test » (ils meurent et disparaissent, SCRUM-128), « Supprimer les ennemis de test », « Galerie : aligner un ennemi de chaque type (immobiles) » (SCRUM-92 : une rangée devant la tour, réglée par *Gallery Center* et *Gallery Spacing*, ennemis immobilisés avec `SetHeld` et invocations des boss coupées, pour comparer les sprites ; « Supprimer les ennemis de test » les retire). Poser des murs pendant leur marche pour les voir changer de chemin. Les vrais points d'apparition des vagues seront décidés avec le level design (SCRUM-141).
+- **Exemple et test** : `EnemySpawnTester` (objet `EnemySpawner` de `Test_Tristan`). Chaque ennemi est créé à partir du prefab de son type (`Prefab` de l'`EnemyData`, sinon le prefab par défaut du testeur). Les ennemis apparaissent sur un de ses points d'apparition, tiré au hasard (`Spawn Points`, dessinés en magenta) : dans `Test_Tristan`, trois points dans la bordure cachée, à gauche, à droite et en haut (pas en bas, côté caméra : Conventions §10). En mode Play, clic droit : « Faire apparaître le type choisi », « Faire apparaître un ennemi de chaque type » (tous sur le même point, pour comparer les vitesses), « Faire apparaître un groupe (type choisi) » et « Faire apparaître un groupe (types au hasard) » (*Group Size* ennemis, 40 par défaut, tous sur le même point : SCRUM-196), « Tuer les ennemis de test » (ils meurent et disparaissent, SCRUM-128), « Supprimer les ennemis de test », « Galerie : aligner un ennemi de chaque type (immobiles) » (SCRUM-92 : une rangée devant la tour, réglée par *Gallery Center* et *Gallery Spacing*, ennemis immobilisés avec `SetHeld` et invocations des boss coupées, pour comparer les sprites ; « Supprimer les ennemis de test » les retire). Poser des murs pendant leur marche pour les voir changer de chemin. Les points d'apparition des vagues sont dans `Map.md` §3.
 
 ### Écart entre les ennemis (SCRUM-196)
 
@@ -413,7 +448,7 @@ Gros mobs des vagues 5 (araignée géante) et 15 (troll). Ce sont des ennemis no
 
 - **Prefabs dédiés** : `Prefabs/Enemies/Enemy_GiantSpider` (sprite `Enemy_GiantSpider` × 1,6) et `Prefabs/Enemies/Enemy_Troll` (sprite `Enemy_Troll` × 2, SCRUM-92). Le Box Collider suit la taille du sprite. Les types `Enemy_GiantSpider` et `Enemy_Troll` les désignent dans leur champ `Prefab`.
 - **Place au sol** : rayon de 0,8 case pour l'araignée géante, 1 case pour le troll (écart entre les ennemis, SCRUM-196).
-- **Vagues** : leur place dans les vagues 5 et 15 sera fixée avec la composition des vagues (SCRUM-141). Le troll sera aussi invoqué par l'ex de la sorcière (SCRUM-194).
+- **Vagues** : l'araignée géante arrive à la manche 5 et le troll à la manche 15 ; ils reviennent ensuite en ennemis normaux (SCRUM-141). Le troll sera aussi invoqué par l'ex de la sorcière (SCRUM-194).
 - **Test** : dans `Test_Tristan`, en mode Play, sur `EnemySpawner`, *Selected Index* à 6 (araignée géante) ou 7 (troll), puis « Faire apparaître le type choisi ».
 
 ### Nécromancienne (SCRUM-165)

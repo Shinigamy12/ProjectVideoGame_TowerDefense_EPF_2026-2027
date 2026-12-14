@@ -13,6 +13,10 @@ namespace _Project.Scripts.Core
         [Tooltip("Nombre de manches à tenir pour gagner")]
         [SerializeField, Range(1, 20)] private int _maxRounds = 20;
 
+        [Header("Test")]
+        [Tooltip("Manche visée par le menu de test « Aller à la manche choisie »")]
+        [SerializeField, Range(1, 20)] private int _testTargetRound = 1;
+
         private GamePhase _currentPhase;
         private int _currentRound;
         private bool _isPaused;
@@ -105,6 +109,24 @@ namespace _Project.Scripts.Core
             ChangePhase(GamePhase.DrawCard);
         }
         
+        // Raccourci de test : saute au tirage d'une manche sans jouer les vagues d'avant (SCRUM-141)
+        public void JumpToRound(int round)
+        {
+            if (round < 1 || round > _maxRounds || _currentPhase == GamePhase.WaveDefense
+                || IsGameOver || _isPaused || _isGameplayFrozen)
+            {
+                Debug.LogWarning($"[GameManager] Saut à la manche {round} refusé (phase {_currentPhase})");
+                return;
+            }
+
+            _currentRound = round;
+            RoundStarted?.Invoke(_currentRound);
+            ChangePhase(GamePhase.DrawCard);
+        }
+
+        [ContextMenu("Test : aller à la manche choisie")]
+        private void JumpToTestTargetRound() => JumpToRound(_testTargetRound);
+
         [ContextMenu("Victoire immédiate")]
         public void TriggerVictory()
         {

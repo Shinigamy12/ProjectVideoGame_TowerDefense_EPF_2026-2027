@@ -1,0 +1,115 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbf70e12d9a4a474f98b431c05e300fb, type: 3}
+  m_Name: Wave_14
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Enemies.WaveData
+  _groups:
+  - _enemy: {fileID: 11400000, guid: 92510d80879df1b45a4482ec0176d80a, type: 2}
+    _count: 14
+    _startDelay: 0
+    _spawnInterval: 4.4
+    _isGrouped: 1
+  - _enemy: {fileID: 11400000, guid: 92510d80879df1b45a4482ec0176d80a, type: 2}
+    _count: 13
+    _startDelay: 12.6
+    _spawnInterval: 4.7
+    _isGrouped: 1
+  - _enemy: {fileID: 11400000, guid: 92510d80879df1b45a4482ec0176d80a, type: 2}
+    _count: 13
+    _startDelay: 25.3
+    _spawnInterval: 4.7
+    _isGrouped: 1
+  - _enemy: {fileID: 11400000, guid: 883b25eea67b90e418559dea53969d7b, type: 2}
+    _count: 17
+    _startDelay: 0
+    _spawnInterval: 3.6
+    _isGrouped: 1
+  - _enemy: {fileID: 11400000, guid: 883b25eea67b90e418559dea53969d7b, type: 2}
+    _count: 17
+    _startDelay: 12.6
+    _spawnInterval: 3.6
+    _isGrouped: 1
+  - _enemy: {fileID: 11400000, guid: 883b25eea67b90e418559dea53969d7b, type: 2}
+    _count: 16
+    _startDelay: 25.3
+    _spawnInterval: 3.8
+    _isGrouped: 1
+  - _enemy: {fileID: 11400000, guid: 2459dd2620799bf418714391f6ae249a, type: 2}
+    _count: 8
+    _startDelay: 4.7
+    _spawnInterval: 0
+    _isGrouped: 1
+  - _enemy: {fileID: 11400000, guid: 2459dd2620799bf418714391f6ae249a, type: 2}
+    _count: 8
+    _startDelay: 14.2
+    _spawnInterval: 0
+    _isGrouped: 1
+  - _enemy: {fileID: 11400000, guid: 2459dd2620799bf418714391f6ae249a, type: 2}
+    _count: 8
+    _startDelay: 23.7
+    _spawnInterval: 0
+    _isGrouped: 1
+  - _enemy: {fileID: 11400000, guid: 2459dd2620799bf418714391f6ae249a, type: 2}
+    _count: 8
+    _startDelay: 33.2
+    _spawnInterval: 0
+    _isGrouped: 1
+  - _enemy: {fileID: 11400000, guid: 2459dd2620799bf418714391f6ae249a, type: 2}
+    _count: 8
+    _startDelay: 42.6
+    _spawnInterval: 0
+    _isGrouped: 1
+  - _enemy: {fileID: 11400000, guid: 2459dd2620799bf418714391f6ae249a, type: 2}
+    _count: 8
+    _startDelay: 52.1
+    _spawnInterval: 0
+    _isGrouped: 1
+  - _enemy: {fileID: 11400000, guid: 2459dd2620799bf418714391f6ae249a, type: 2}
+    _count: 8
+    _startDelay: 61.6
+    _spawnInterval: 0
+    _isGrouped: 1
+  - _enemy: {fileID: 11400000, guid: 2459dd2620799bf418714391f6ae249a, type: 2}
+    _count: 8
+    _startDelay: 71.1
+    _spawnInterval: 0
+    _isGrouped: 1
+  - _enemy: {fileID: 11400000, guid: 2459dd2620799bf418714391f6ae249a, type: 2}
+    _count: 8
+    _startDelay: 80.5
+    _spawnInterval: 0
+    _isGrouped: 1
+  - _enemy: {fileID: 11400000, guid: 2459dd2620799bf418714391f6ae249a, type: 2}
+    _count: 8
+    _startDelay: 90
+    _spawnInterval: 0
+    _isGrouped: 1
+  - _enemy: {fileID: 11400000, guid: fb00b003ee85bf94eb11fb4d09c625d4, type: 2}
+    _count: 3
+    _startDelay: 0
+    _spawnInterval: 28.4
+    _isGrouped: 1
+  - _enemy: {fileID: 11400000, guid: fb00b003ee85bf94eb11fb4d09c625d4, type: 2}
+    _count: 2
+    _startDelay: 18.9
+    _spawnInterval: 56.8
+    _isGrouped: 1
+  - _enemy: {fileID: 11400000, guid: 584efc87a70ce5c48a3de3d2721959f5, type: 2}
+    _count: 10
+    _startDelay: 28.4
+    _spawnInterval: 4.4
+    _isGrouped: 0
+  - _enemy: {fileID: 11400000, guid: 584efc87a70ce5c48a3de3d2721959f5, type: 2}
+    _count: 10
+    _startDelay: 41.7
+    _spawnInterval: 4.4
+    _isGrouped: 0

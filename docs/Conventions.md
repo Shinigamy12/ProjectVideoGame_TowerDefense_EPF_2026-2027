@@ -246,7 +246,7 @@ Valeurs provisoires.
 - **Ancrage d'une empreinte** : dans le code, une empreinte est désignée par la case de son **coin bas-gauche** (les plus petits x et z), comme les zones bloquées. Elle couvre les cases de ce coin jusqu'à coin + taille − 1 sur chaque axe. Pour le joueur, le mode construction centre l'empreinte sous la souris : le coin est calculé à partir de la case visée (case visée − taille / 2).
 - **Caméra** : un objet `CameraRig` à l'origine, avec une Rotation X de 60°, ce qui donne une vue du dessus inclinée de 30°. `Main Camera` est son enfant, en position locale (0, 0, -50) et en rotation (0, 0, 0). Elle est orthographique, avec une *Size* d'environ 23,6 pour un écran en 16:9. Pour changer l'angle, on ne modifie que le rig.
 - **Ombres** : la distance maximale des ombres dans les réglages URP doit couvrir tout le plateau.
-- **Attention à l'apparition des ennemis** : les sprites dépassent vers le haut de l'écran. Un ennemi qui apparaît dans la bordure cachée du **bas** (côté caméra) sera en partie visible. Il faut donc le faire apparaître plus loin de ce côté.
+- **Attention à l'apparition des ennemis** : les sprites dépassent vers le haut de l'écran. Un ennemi qui apparaît dans la bordure cachée du **bas** (côté caméra) sera en partie visible. Il faut donc le faire apparaître plus loin de ce côté : le gestionnaire de vagues n'utilise que la dernière rangée du bas (SCRUM-141). Les sprites de moins de 2 cases de haut y restent invisibles ; le troll, la nécromancienne et l'ex de la sorcière dépassent de quelques pixels.
 
 ---
 

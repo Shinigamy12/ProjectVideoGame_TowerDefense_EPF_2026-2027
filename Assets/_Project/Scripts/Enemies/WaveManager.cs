@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using _Project.Scripts.Core;
 using _Project.Scripts.Core.Health;
+using _Project.Scripts.Grid;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -15,8 +16,14 @@ namespace _Project.Scripts.Enemies
         [Header("Références")]
         [SerializeField] private EnemyPathfinder _pathfinder;
 
-        [Tooltip("Points d'apparition, un tiré au hasard pour chaque ennemi. Dans la bordure cachée, jamais en bas (côté caméra)")]
-        [SerializeField] private Transform[] _spawnPoints;
+        [SerializeField] private GridComponent _grid;
+
+        [Header("Apparition")]
+        [Tooltip("Largeur, en cases, de la bande du bord du plateau où les groupes apparaissent (dans la bordure cachée)")]
+        [SerializeField, Range(1, 4)] private int _spawnBandWidth = 2;
+
+        [Tooltip("Rayon, en cases, autour du point tiré pour le groupe dans lequel apparaissent ses ennemis")]
+        [SerializeField, Range(0f, 5f)] private float _groupSpread = 1.5f;
 
         [Header("Vagues")]
         [Tooltip("Une vague par manche : l'élément 0 est la manche 1. Les manches au-delà de la liste reprennent la dernière vague")]
@@ -86,16 +93,18 @@ namespace _Project.Scripts.Enemies
         {
             if (group.StartDelay > 0f) yield return new WaitForSeconds(group.StartDelay);
 
+            // Groupé : un seul endroit du bord pour tout le groupe. Sinon, un endroit par ennemi
+            Vector3 origin = group.IsGrouped ? GetRandomEdgePosition() : default;
             for (int i = 0; i < group.Count; i++)
             {
                 if (i > 0 && group.SpawnInterval > 0f) yield return new WaitForSeconds(group.SpawnInterval);
-                Spawn(group.Enemy);
+                Spawn(group.Enemy, group.IsGrouped ? GetPositionAround(origin) : GetRandomEdgePosition());
                 _pendingSpawns--;
             }
             CheckWaveEnd();
         }
 
-        private void Spawn(EnemyData data)
+        private void Spawn(EnemyData data, Vector3 position)
         {
             if (data == null || data.Prefab == null)
             {
@@ -103,18 +112,51 @@ namespace _Project.Scripts.Enemies
                 return;
             }
 
-            Enemy enemy = Instantiate(data.Prefab, GetSpawnPosition(), Quaternion.identity);
+            Enemy enemy = Instantiate(data.Prefab, position, Quaternion.identity);
             enemy.name = $"{data.Prefab.name} ({data.DisplayName})";
             enemy.SetData(data);
             enemy.Initialize(_pathfinder);
             Track(enemy);
         }
 
-        private Vector3 GetSpawnPosition()
+        private const int MaxSpawnTries = 30;
+
+        // Case au hasard dans la bande du bord, sur les quatre côtés, d'où un chemin mène à la tour
+        private Vector3 GetRandomEdgePosition()
         {
-            if (_spawnPoints == null || _spawnPoints.Length == 0) return transform.position;
-            Transform point = _spawnPoints[Random.Range(0, _spawnPoints.Length)];
-            return point != null ? point.position : transform.position;
+            if (_grid == null || _pathfinder == null) return transform.position;
+
+            int width = _grid.Width, height = _grid.Height;
+            int band = Mathf.Min(_spawnBandWidth, width / 2, height / 2);
+            for (int i = 0; i < MaxSpawnTries; i++)
+            {
+                // Côté tiré au prorata de sa longueur : chaque case du pourtour a la même chance
+                int along = Random.Range(0, 2 * (width + height));
+                // Côté sud (caméra) : dernière rangée seulement, sinon les sprites dépassent en bas de l'écran (Conventions §10)
+                int depth = along < width ? 0 : Random.Range(0, band);
+                Vector2Int cell = along < width ? new Vector2Int(along, depth)
+                    : along < 2 * width ? new Vector2Int(along - width, height - 1 - depth)
+                    : along < 2 * width + height ? new Vector2Int(depth, along - 2 * width)
+                    : new Vector2Int(width - 1 - depth, along - 2 * width - height);
+
+                Vector3 position = _grid.CellToWorld(cell);
+                if (_pathfinder.HasPath(position)) return position;
+            }
+            Debug.LogWarning($"{name} : aucune case du bord ne mène à la tour, apparition sur le WaveManager", this);
+            return transform.position;
+        }
+
+        private Vector3 GetPositionAround(Vector3 origin)
+        {
+            bool isSouth = _grid != null && _grid.WorldToCell(origin).y == 0;
+            for (int i = 0; i < MaxSpawnTries; i++)
+            {
+                Vector2 offset = Random.insideUnitCircle * _groupSpread;
+                // Au sud, le groupe s'étale le long du bord sans remonter vers l'écran
+                Vector3 position = origin + new Vector3(offset.x, 0f, isSouth ? 0f : offset.y);
+                if (_pathfinder != null && _pathfinder.HasPath(position)) return position;
+            }
+            return origin;
         }
 
         // Relais (Architecture §4) : on écoute le Died de chaque ennemi, et les invocations des boss (EnemySummoner)
@@ -143,6 +185,26 @@ namespace _Project.Scripts.Enemies
             _isWaveRunning = false;
             WaveCleared?.Invoke();
             GameManager.Instance.EndWave();
+        }
+
+        [ContextMenu("Afficher la progression")]
+        private void LogProgression()
+        {
+            if (_waves == null) return;
+            var lines = new System.Text.StringBuilder("[Vagues] Progression (sans les invocations des boss)");
+            for (int i = 0; i < _waves.Length; i++)
+            {
+                WaveData wave = _waves[i];
+                if (wave == null) { lines.Append($"\n  Manche {i + 1} : (aucune vague)"); continue; }
+                float health = 0f, lastSpawn = 0f;
+                foreach (WaveGroup group in wave.Groups)
+                {
+                    if (group.Enemy != null) health += group.Count * group.Enemy.MaxHealth;
+                    lastSpawn = Mathf.Max(lastSpawn, group.LastSpawnTime);
+                }
+                lines.Append($"\n  Manche {i + 1} ({wave.name}) : {wave.TotalEnemyCount} ennemis, {health:0} PV, dernière apparition à {lastSpawn:0} s");
+            }
+            Debug.Log(lines.ToString(), this);
         }
 
         [ContextMenu("Test : tuer les ennemis en vie")]
