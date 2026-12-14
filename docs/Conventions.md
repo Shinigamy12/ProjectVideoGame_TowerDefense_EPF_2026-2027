@@ -97,6 +97,7 @@ Règle : tout abonnement à un event dans `OnEnable` a son désabonnement dans `
 | `Scripts/Core/Health` | `_Project.Scripts.Core.Health` | Système de PV commun : interface cible attaquable, composant PV (SCRUM-171) |
 | `Scripts/Core/Combat` | `_Project.Scripts.Core.Combat` | Composants Ciblage, Attaque, Projectile (SCRUM-172 à 174) |
 | `Scripts/Core/Input` | `_Project.Scripts.Core.Input` | Exemple de lecture des contrôles (InputTester), voir section 7 |
+| `Scripts/Core/Settings` | `_Project.Scripts.Core.Settings` | Réglages du joueur enregistrés (GameSettings : graphismes, touches, SCRUM-206) |
 | `Scripts/Cards` | `_Project.Scripts.Cards` | Base commune des cartes (CardData, CardContext, CardRarity) |
 | `Scripts/Cards/Draw` | `_Project.Scripts.Cards.Draw` | Tirage pondéré des cartes (SCRUM-28) |
 | `Scripts/Cards/Choice` | `_Project.Scripts.Cards.Choice` | Écran de choix et affichage d'une carte (CardChoiceScreen, CardView) |
@@ -120,7 +121,8 @@ Assets/
 ├── _Project/
 │   ├── Scripts/            (un sous-dossier par système, voir section 3)
 │   ├── Settings/
-│   │   └── Input/          (fichier d'actions de l'Input System, voir section 7)
+│   │   ├── Input/          (fichier d'actions de l'Input System, voir section 7)
+│   │   └── Localization/   (langues et tables de textes, voir section 13)
 │   ├── Prefabs/
 │   ├── ScriptableObjects/  (données des cartes, des ennemis…)
 │   ├── Scenes/
@@ -198,6 +200,7 @@ Le dépôt utilise le `.gitignore` Unity standard. Ne jamais versionner les doss
   - Valeur continue ou bouton maintenu : lire dans `Update` avec `action.ReadValue<Vector2>()` ou `action.IsPressed()`.
 - **Clavier AZERTY** : l'Input System repère les touches par leur position sur un clavier QWERTY. Pour obtenir ZQSD, on lie `W`, `A`, `S`, `D`.
 - Dans chaque scène, le composant *Input System UI Input Module* de l'EventSystem pointe vers `GameInputActions` (et non vers `DefaultInputActions` du package).
+- **Touches modifiables par le joueur (SCRUM-206)** : l'onglet Commandes des paramètres change les touches des actions de jeu (pas les raccourcis de test F9 à F11). Ce sont des *binding overrides* enregistrés à part : le fichier d'actions n'est pas modifié. Une nouvelle action que le joueur doit pouvoir changer = une ligne de plus dans l'onglet (voir Architecture, section 20).
 - Exemple complet : `Scripts/Core/Input/InputTester.cs` (déplacement, tir continu, attaque chargée en commentaire, boutons).
 
 ---
@@ -264,3 +267,14 @@ Valeurs provisoires.
 - **Un changement dans le code qui modifie ce que décrivent ces documents** (nouveau namespace, dossier, action d'Input, layer, event, composant commun, appel au GameManager…) **met à jour les documents dans la même branche que le code**.
 - Indiquer la clé Jira à côté de l'élément ajouté (ex. « (SCRUM-30) »).
 - Le fichier `CLAUDE.md` à la racine du dépôt donne ces règles à Claude Code, qui les applique automatiquement.
+
+---
+
+## 13. Textes affichés et traduction (SCRUM-206)
+
+- Le jeu est en français et en anglais, avec le package **Unity Localization**. Réglages dans `Settings/Localization` : `LocalizationSettings`, les langues (`Locales/Locale_fr`, `Locale_en`) et la table de textes `UI` (`Tables`).
+- **Tout texte affiché au joueur passe par la table `UI`**, pas de texte écrit en dur dans un TextMeshPro : sur l'objet du texte, ajouter le composant *Localize String Event* (clic droit sur le composant TextMeshPro > Localize), choisir la table `UI` et la clé, et relier *Update String* au champ `text` du TextMeshPro. Le texte écrit dans le TextMeshPro n'est qu'un aperçu dans l'éditeur.
+- **Clés** en anglais, en minuscules, rangées par écran avec des points : `menu.new_game`, `settings.tab.sound`, `action.attack`. Chaque clé a un texte en français et en anglais (fenêtre Window > Asset Management > Localization Tables).
+- Texte construit dans un script (nombre, nom) : une entrée avec des emplacements (`{0}`) et `LocalizedString` dans le script, plutôt que de coller des morceaux de texte.
+- Les textes du HUD et des cartes, écrits avant SCRUM-206, ne sont pas encore traduits : à passer dans la table quand on y touche.
+- Le package utilise les Addressables (`Assets/AddressableAssetsData`, créé par le package : ne pas le modifier à la main).

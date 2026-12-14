@@ -19,7 +19,14 @@ namespace _Project.Scripts.UI
         [SerializeField] private GameObject _panel;
 
         [SerializeField] private Button _resumeButton;
+        [SerializeField] private Button _settingsButton;
         [SerializeField] private Button _mainMenuButton;
+
+        [Tooltip("Fenêtre du menu, cachée pendant les paramètres")]
+        [SerializeField] private GameObject _window;
+
+        [Tooltip("Panneau des paramètres (SCRUM-206), enfant de Panel")]
+        [SerializeField] private SettingsMenu _settingsMenu;
 
         [Header("Réglages")]
         [Tooltip("Nom de la scène du menu principal (dans les Build Settings). Vide : le bouton « Retour au menu » est caché")]
@@ -40,7 +47,9 @@ namespace _Project.Scripts.UI
             _gameManager.PauseChanged += OnPauseChanged;
             _pauseAction.action.performed += OnPausePerformed;
             _resumeButton.onClick.AddListener(Resume);
+            _settingsButton.onClick.AddListener(OpenSettings);
             _mainMenuButton.onClick.AddListener(ReturnToMainMenu);
+            _settingsMenu.Closed += OnSettingsClosed;
         }
 
         private void OnDisable()
@@ -53,7 +62,9 @@ namespace _Project.Scripts.UI
             _gameManager.PauseChanged -= OnPauseChanged;
             _pauseAction.action.performed -= OnPausePerformed;
             _resumeButton.onClick.RemoveListener(Resume);
+            _settingsButton.onClick.RemoveListener(OpenSettings);
             _mainMenuButton.onClick.RemoveListener(ReturnToMainMenu);
+            _settingsMenu.Closed -= OnSettingsClosed;
         }
 
         private void Start()
@@ -62,9 +73,21 @@ namespace _Project.Scripts.UI
             Show(_gameManager != null && _gameManager.IsPaused);
         }
 
-        // Après la fin de partie, SetPaused ne fait rien : le menu ne s'ouvre pas
+        // Après la fin de partie, SetPaused ne fait rien : le menu ne s'ouvre pas.
+        // Paramètres ouverts : Échap les ferme et revient au menu pause. Pendant l'attente d'une touche : ignoré.
         private void OnPausePerformed(InputAction.CallbackContext context)
         {
+            if (RebindRow.IsAnyRebinding)
+            {
+                return;
+            }
+
+            if (_settingsMenu.IsOpen)
+            {
+                _settingsMenu.Close();
+                return;
+            }
+
             _gameManager.TogglePause();
         }
 
@@ -76,11 +99,28 @@ namespace _Project.Scripts.UI
         private void Show(bool isVisible)
         {
             _panel.SetActive(isVisible);
+            _window.SetActive(true);
+            _settingsMenu.gameObject.SetActive(false);
 
             // Sélectionne « Reprendre » pour la manette
             if (isVisible && EventSystem.current != null)
             {
                 EventSystem.current.SetSelectedGameObject(_resumeButton.gameObject);
+            }
+        }
+
+        private void OpenSettings()
+        {
+            _window.SetActive(false);
+            _settingsMenu.Open();
+        }
+
+        private void OnSettingsClosed()
+        {
+            _window.SetActive(true);
+            if (EventSystem.current != null)
+            {
+                EventSystem.current.SetSelectedGameObject(_settingsButton.gameObject);
             }
         }
 

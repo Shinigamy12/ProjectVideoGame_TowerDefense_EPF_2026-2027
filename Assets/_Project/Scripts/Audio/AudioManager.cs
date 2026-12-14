@@ -90,11 +90,22 @@ namespace _Project.Scripts.Audio
         public void SetVolume(AudioChannel channel, float volume)
         {
             volume = Mathf.Clamp01(volume);
-            PlayerPrefs.SetFloat(GetParameterName(channel), volume);
+            SaveVolume(channel, volume);
             ApplyVolume(channel, volume);
         }
 
         public float GetVolume(AudioChannel channel)
+        {
+            return LoadVolume(channel);
+        }
+
+        // Sans AudioManager dans la scène (menu principal, SCRUM-206) : enregistre le volume, appliqué au lancement de la partie
+        public static void SaveVolume(AudioChannel channel, float volume)
+        {
+            PlayerPrefs.SetFloat(GetParameterName(channel), Mathf.Clamp01(volume));
+        }
+
+        public static float LoadVolume(AudioChannel channel)
         {
             return PlayerPrefs.GetFloat(GetParameterName(channel), DefaultVolume);
         }
