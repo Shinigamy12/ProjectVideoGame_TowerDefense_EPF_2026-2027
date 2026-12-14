@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23fd098046e9ff347a1e82699f56bbb9, type: 3}
+  m_Name: Card_Building_Laser
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Cards.Defenses.BuildingCardData
+  _displayName: Tour Laser
+  _description: "Toutes les 3 s, un laser frappe chacun des 20 ennemis les plus proches de la tour, o\xF9 qu'ils soient."
+  _icon: {fileID: 0}
+  _rarity: 3
+  _weight: 0.2
+  _buildingPrefab: {fileID: 5604636690499845874, guid: 5fa70c4c13701b44d83e8c79757b0ab2, type: 3}
+  _buildingCount: 1
