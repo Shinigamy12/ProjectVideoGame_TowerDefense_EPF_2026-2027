@@ -171,6 +171,14 @@ MonoBehaviour:
     m_Key: action.build_cancel
     m_Metadata:
       m_Items: []
+  - m_Id: 34006253953024
+    m_Key: "hud.score\t"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34157492166656
+    m_Key: hud.highscore
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
