@@ -42,6 +42,10 @@ GameObject:
   - component: {fileID: 6742850861270331839}
   - component: {fileID: 6760406988445978340}
   - component: {fileID: 4693622968643957817}
+  - component: {fileID: 7071655900464203613}
+  - component: {fileID: 2558208651377919056}
+  - component: {fileID: 3003817968583149801}
+  - component: {fileID: 1952567054990799465}
   m_Layer: 0
   m_Name: Weapon_MagicWand
   m_TagString: Untagged
@@ -94,3 +98,81 @@ MonoBehaviour:
   _type: 0
   _projectilePrefab: {fileID: -1310720457074970827, guid: cc94e9218ded7a442aad5b47707818e9, type: 3}
   _firePoint: {fileID: 9136388294536454167}
+--- !u!114 &7071655900464203613
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7506627336026145638}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee7eb8d808aa3834f9a547541b69dd58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Weapons.WandProjectileMode
+  _variation: 1
+  _damageMultiplier: 0.4
+  _cooldownMultiplier: 0.25
+  _projectilePrefab: {fileID: -1310720457074970827, guid: c0c51dd513123fd4ea32b7ac616f8e59, type: 3}
+  _isFlatOnGround: 0
+--- !u!114 &2558208651377919056
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7506627336026145638}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6effcce1048536949887b90fa36d49fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Weapons.WandBeamMode
+  _variation: 2
+  _damageMultiplier: 0.3
+  _cooldownMultiplier: 0.25
+  _length: 10
+  _width: 0.4
+  _targetLayers:
+    serializedVersion: 2
+    m_Bits: 64
+  _beamEffect: {fileID: 4366022377878643318, guid: 87aa0de778076274f855504abc1f66f5, type: 3}
+--- !u!114 &3003817968583149801
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7506627336026145638}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7c9c9a857290f040bb4ab95b3a14e74, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Weapons.WandZoneMode
+  _variation: 3
+  _damageMultiplier: 1
+  _cooldownMultiplier: 4
+  _zonePrefab: {fileID: 6433219920606451938, guid: 8bffd831ef0086944ba45d68c2a97ef6, type: 3}
+  _radius: 1.2
+  _duration: 2.5
+  _tickInterval: 0.25
+  _speed: 5
+  _targetLayers:
+    serializedVersion: 2
+    m_Bits: 64
+--- !u!114 &1952567054990799465
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7506627336026145638}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee7eb8d808aa3834f9a547541b69dd58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Weapons.WandProjectileMode
+  _variation: 4
+  _damageMultiplier: 1.5
+  _cooldownMultiplier: 2.5
+  _projectilePrefab: {fileID: -1310720457074970827, guid: b422337f660e0f5469d9545baae6861d, type: 3}
+  _isFlatOnGround: 1

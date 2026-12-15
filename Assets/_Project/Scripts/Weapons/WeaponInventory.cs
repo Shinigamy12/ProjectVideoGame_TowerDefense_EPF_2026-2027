@@ -24,6 +24,8 @@ namespace _Project.Scripts.Weapons
         [SerializeField] private WeaponType _testWeaponType;
         [Tooltip("Stat améliorée de +50 % par le menu « Test : améliorer la stat choisie » (+1 pour les projectiles)")]
         [SerializeField] private WeaponStat _testStat;
+        [Tooltip("Variation appliquée par le menu « Test : appliquer la variation choisie » (le choix définitif est ignoré)")]
+        [SerializeField] private WandVariation _testVariation;
 
         private readonly Weapon[] _slots = new Weapon[SlotCount];
         private int _activeSlot = WandSlot;
@@ -117,7 +119,13 @@ namespace _Project.Scripts.Weapons
                 Debug.LogWarning($"[Armes] La baguette a déjà la variation {WandVariation} : choix définitif", this);
                 return;
             }
+            ApplyWandVariation(variation);
+        }
+
+        private void ApplyWandVariation(WandVariation variation)
+        {
             WandVariation = variation;
+            if (FindWeapon(WeaponType.MagicWand) is MagicWand wand) wand.SetVariation(variation);
         }
 
         private Weapon FindWeapon(WeaponType weapon) =>
@@ -187,6 +195,13 @@ namespace _Project.Scripts.Weapons
             UpgradeWeapon(ActiveWeapon.Type, WeaponStat.AttackSpeed, 0.1f);
             Debug.Log($"[Armes] {ActiveWeapon.Type} : dégâts +{ActiveWeapon.GetBonus(WeaponStat.Damage):P0}, " +
                       $"cadence +{ActiveWeapon.GetBonus(WeaponStat.AttackSpeed):P0}");
+        }
+
+        [ContextMenu("Test : appliquer la variation choisie")]
+        private void ApplyChosenVariationForTest()
+        {
+            ApplyWandVariation(_testVariation);
+            Debug.Log($"[Armes] Variation de la baguette : {WandVariation}");
         }
 
         [ContextMenu("Test : arme suivante")]
