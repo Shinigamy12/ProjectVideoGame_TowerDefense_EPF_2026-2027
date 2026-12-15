@@ -696,7 +696,7 @@ MonoBehaviour:
   _spawnPoints:
   - {fileID: 1369076663}
   _enemyTypes:
-  - {fileID: 11400000, guid: 9db5561c9f521814e97e9dc19d7501fa, type: 2}
+  - {fileID: 11400000, guid: 1a0e5fde4f95395468d4bd4473551de0, type: 2}
   _selectedIndex: 0
   _groupSize: 10
   _galleryCenter: {x: 0, y: 0, z: -9}
@@ -1004,8 +1004,9 @@ MonoBehaviour:
   - {fileID: 6414431072346961300, guid: 40f39ce6a4a99c046a598b4921b5155a, type: 3}
   - {fileID: 2476553387543400437, guid: 8f6007806a80c684091934b8ab74da92, type: 3}
   - {fileID: 8563234919536190647, guid: 62bbc7f50bb9b5a42b5e68add3be24c9, type: 3}
+  - {fileID: 3798372891572036184, guid: 09255c096a810a14b8d954dec1963a25, type: 3}
   _weaponParent: {fileID: 0}
-  _testWeaponType: 5
+  _testWeaponType: 9
   _testStat: 2
 --- !u!114 &4462206590854835119
 MonoBehaviour:

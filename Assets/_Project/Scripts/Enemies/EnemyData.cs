@@ -13,6 +13,9 @@ namespace _Project.Scripts.Enemies
                  "les ennemis spéciaux ont le leur (sapeur : Enemy_Sapper)")]
         [SerializeField] private Enemy _prefab;
 
+        [Tooltip("Coché pour les boss (nécromancienne, ex de la sorcière) : le gant de l'infini ne les touche pas (SCRUM-192)")]
+        [SerializeField] private bool _isBoss;
+
         [Header("Déplacement")]
         [Tooltip("Vitesse de déplacement, en cases par seconde")]
         [SerializeField, Min(0.1f)] private float _moveSpeed = 1f;
@@ -32,6 +35,7 @@ namespace _Project.Scripts.Enemies
 
         public string DisplayName => _displayName;
         public Enemy Prefab => _prefab;
+        public bool IsBoss => _isBoss;
         public float MoveSpeed => _moveSpeed;
         public float Radius => _radius;
         public float MaxHealth => _maxHealth;
