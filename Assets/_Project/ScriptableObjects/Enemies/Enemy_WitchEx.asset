@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Enemies.EnemyData
   _displayName: "Ex de la sorci\xE8re"
   _prefab: {fileID: 4587369013466332587, guid: 46dc99e295f415a4e955ef7526aa557f, type: 3}
+  _isBoss: 1
   _moveSpeed: 1.5
   _radius: 1.2
   _maxHealth: 6000

@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Enemies.EnemyData
   _displayName: "N\xE9cromancienne"
   _prefab: {fileID: 935584507323030234, guid: e1979cb369fb06747a0d4366cdec7ccd, type: 3}
+  _isBoss: 1
   _moveSpeed: 1
   _radius: 0.7
   _maxHealth: 3000
