@@ -60,6 +60,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Weapons.MagicBook
   _type: 3
+  _icon: {fileID: 21300000, guid: cd3be52b1cf5498aa45a93f281a8a1af, type: 3}
   _blackHolePrefab: {fileID: 6433219920606451938, guid: bdc08abe9eecf6b46aae37013b43ce0e, type: 3}
   _radius: 2
   _duration: 3

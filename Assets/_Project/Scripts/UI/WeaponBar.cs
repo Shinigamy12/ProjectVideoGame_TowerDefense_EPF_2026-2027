@@ -74,7 +74,7 @@ namespace _Project.Scripts.UI
 
                 Weapon weapon = _inventory.GetWeapon(i);
                 string weaponName = weapon != null ? GetWeaponName(weapon.Type) : string.Empty;
-                _slots[i].Show(weaponName, weapon != null && i == _inventory.ActiveSlot);
+                _slots[i].Show(weaponName, weapon != null && i == _inventory.ActiveSlot, weapon != null ? weapon.Icon : null);
             }
         }
 

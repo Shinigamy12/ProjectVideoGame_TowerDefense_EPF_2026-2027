@@ -96,6 +96,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Weapons.MagicWand
   _type: 0
+  _icon: {fileID: 21300000, guid: f12c3de2a67b47a8ba2e2d8f1fea9b10, type: 3}
   _projectilePrefab: {fileID: -1310720457074970827, guid: cc94e9218ded7a442aad5b47707818e9, type: 3}
   _firePoint: {fileID: 9136388294536454167}
 --- !u!114 &7071655900464203613

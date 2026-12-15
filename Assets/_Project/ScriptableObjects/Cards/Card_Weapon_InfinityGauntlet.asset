@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Cards.WeaponCardData
   _displayName: Gant de l'infini
   _description: "Une nouvelle arme pour la sorci\xE8re."
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: f000d65992d940a8839a147072c64de2, type: 3}
+  _rarity: 0
   _weight: 1
   _weaponType: 9

@@ -60,6 +60,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Weapons.MagicStaff
   _type: 2
+  _icon: {fileID: 21300000, guid: 4fa5b54c0afd461da59d78060c9f5ba2, type: 3}
   _length: 12
   _width: 0.5
   _targetLayers:
