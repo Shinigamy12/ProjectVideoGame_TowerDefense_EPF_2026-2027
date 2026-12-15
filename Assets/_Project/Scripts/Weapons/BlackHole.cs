@@ -20,8 +20,16 @@ namespace _Project.Scripts.Weapons
         private float _nextTickIn;
         private LayerMask _targetLayers;
         private bool _isLaunched;
+        private Vector3 _velocity;
 
         public float Radius => _radius;
+
+        // Fait avancer la zone en ligne droite, à plat (zone d'ombre de la baguette, SCRUM-193). Immobile par défaut.
+        public void SetVelocity(Vector3 velocity)
+        {
+            velocity.y = 0f;
+            _velocity = velocity;
+        }
 
         // Le visuel du prefab fait une case de diamètre : il est agrandi au diamètre du trou noir.
         // La première salve part tout de suite.
@@ -40,6 +48,8 @@ namespace _Project.Scripts.Weapons
         private void Update()
         {
             if (!_isLaunched) return;
+
+            transform.position += _velocity * Time.deltaTime;
 
             if (_spinningVisual != null && _spinSpeed > 0f)
                 _spinningVisual.Rotate(0f, 0f, _spinSpeed * Time.deltaTime, Space.Self);

@@ -85,13 +85,12 @@ namespace _Project.Scripts.Weapons
             if (!isAttackPressed || IsPointerOverUI()) return;
 
             Weapon weapon = _inventory.ActiveWeapon;
-            // IsReady est faux pendant la pause, un tirage et la fin de partie (Time.timeScale à 0)
-            if (weapon == null || !weapon.IsReady) return;
+            if (weapon == null || Time.timeScale <= 0f || !TryGetAimPoint(out Vector3 aimPoint)) return;
 
-            if (TryGetAimPoint(out Vector3 aimPoint))
-            {
-                weapon.TryUse(aimPoint);
-            }
+            // Aim à chaque image, même pendant le cooldown : un visuel continu suit la souris (SCRUM-193)
+            weapon.Aim(aimPoint);
+            // IsReady est faux pendant la pause, un tirage et la fin de partie (Time.timeScale à 0)
+            if (weapon.IsReady) weapon.TryUse(aimPoint);
         }
 
         private bool TryGetAimPoint(out Vector3 aimPoint)
