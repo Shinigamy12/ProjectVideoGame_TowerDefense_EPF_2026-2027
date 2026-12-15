@@ -60,6 +60,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Weapons.InfinityGauntlet
   _type: 9
+  _icon: {fileID: 21300000, guid: f000d65992d940a8839a147072c64de2, type: 3}
   _killFraction: 0.5
   _searchRadius: 120
   _targetLayers:

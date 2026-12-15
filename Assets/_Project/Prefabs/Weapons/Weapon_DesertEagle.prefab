@@ -92,6 +92,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Weapons.DesertEagle
   _type: 1
+  _icon: {fileID: 21300000, guid: c943b84a358a45698acd105fa122cf39, type: 3}
   _projectilePrefab: {fileID: -1310720457074970827, guid: e8a3c8d290523f14e9ceb08478ee8e47, type: 3}
   _firePoint: {fileID: 9136388294536454167}
   _spreadAngle: 10

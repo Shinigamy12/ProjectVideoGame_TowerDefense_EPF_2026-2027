@@ -93,7 +93,8 @@ namespace _Project.Scripts.Weapons
             if (weapon.IsReady) weapon.TryUse(aimPoint);
         }
 
-        private bool TryGetAimPoint(out Vector3 aimPoint)
+        // Point du sol sous la souris. Public : l'arme en main de la sorcière le suit (WitchWeaponHolder, SCRUM-105)
+        public bool TryGetAimPoint(out Vector3 aimPoint)
         {
             Ray ray = _camera.ScreenPointToRay(_pointAction.action.ReadValue<Vector2>());
             if (GroundPlane.Raycast(ray, out float distance))

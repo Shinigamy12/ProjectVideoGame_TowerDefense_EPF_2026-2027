@@ -60,6 +60,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Weapons.ElectricMace
   _type: 8
+  _icon: {fileID: 21300000, guid: 73fa980f79c9462999b618feb97c076e, type: 3}
   _reach: 2
   _radius: 1.5
   _targetLayers:

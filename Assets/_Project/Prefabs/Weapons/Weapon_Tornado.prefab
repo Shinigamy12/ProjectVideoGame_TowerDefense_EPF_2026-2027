@@ -60,6 +60,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Weapons.Tornado
   _type: 5
+  _icon: {fileID: 21300000, guid: 343acd11eb154d76b04c3d42c496fdff, type: 3}
   _zonePrefab: {fileID: 313780568977883450, guid: fa774a22a5fcdb644bed82dde8ea7904, type: 3}
   _radius: 3
   _duration: 2

@@ -14,6 +14,10 @@ namespace _Project.Scripts.Weapons
         [Tooltip("Type de l'arme : sert à la retrouver quand une carte la donne ou l'améliore")]
         [SerializeField] private WeaponType _type;
 
+        [Header("Visuel")]
+        [Tooltip("Dessin de l'arme (SCRUM-105) : tenue en main par la sorcière et icône de la barre d'armes. Pointée vers la droite, pivot sur la poignée")]
+        [SerializeField] private Sprite _icon;
+
         private readonly Dictionary<WeaponStat, float> _bonuses = new();
         private AttackComponent _attack;
         private float _baseDamage;
@@ -22,6 +26,7 @@ namespace _Project.Scripts.Weapons
         private float _cooldownMultiplier = 1f;
 
         public WeaponType Type => _type;
+        public Sprite Icon => _icon;
         public bool IsReady => _attack.IsReady;
         protected AttackComponent Attack => _attack;
 
