@@ -1,3 +1,4 @@
+using _Project.Scripts.Grid;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -24,21 +25,27 @@ namespace _Project.Scripts.Player
         // Elle s'applique aussi au prefab Witch existant tant que le champ n'y a pas été enregistré.
         [SerializeField] private LayerMask _passThroughLayers = (1 << 6) | (1 << 7) | (1 << 8);
 
-        // Valeurs provisoires : le plateau n'est pas encore validé (Conventions, section 10).
-        [Header("Limites du plateau")]
-        [Tooltip("Position X minimale de la sorcière (bord gauche)")]
-        [SerializeField, Range(-20f, 0f)] private float _minX = -10f;
+        [Header("Limites de déplacement")]
+        [Tooltip("Grille de la scène : la sorcière reste sur le plateau (bordure cachée comprise)")]
+        [SerializeField] private GridComponent _grid;
 
-        [Tooltip("Position X maximale de la sorcière (bord droit)")]
-        [SerializeField, Range(0f, 20f)] private float _maxX = 10f;
+        [Tooltip("Distance minimale entre la sorcière et le bord du plateau, en cases")]
+        [SerializeField, Range(0f, 5f)] private float _boardEdgeMargin = 0.5f;
 
-        [Tooltip("Position Z minimale de la sorcière (bord bas de l'écran)")]
-        [SerializeField, Range(-20f, 0f)] private float _minZ = -6f;
+        [Tooltip("Caméra du jeu : la sorcière reste dans la partie du sol visible à l'écran")]
+        [SerializeField] private Camera _camera;
 
-        [Tooltip("Position Z maximale de la sorcière (bord haut de l'écran)")]
-        [SerializeField, Range(0f, 20f)] private float _maxZ = 6f;
+        [Tooltip("Marge à gauche et à droite de l'écran, en cases (demi-largeur du sprite)")]
+        [SerializeField, Range(0f, 5f)] private float _screenSideMargin = 0.6f;
+
+        [Tooltip("Marge en bas de l'écran, en cases")]
+        [SerializeField, Range(0f, 5f)] private float _screenBottomMargin = 0.2f;
+
+        [Tooltip("Marge en haut de l'écran, en cases : hauteur du sprite, pour que la tête reste visible")]
+        [SerializeField, Range(0f, 5f)] private float _screenTopMargin = 2.2f;
 
         private CharacterController _characterController;
+        private int _testCornerIndex;
         private Vector2 _moveInput;
         private Vector3 _moveDirection;
         private bool _isMoving;
@@ -52,6 +59,13 @@ namespace _Project.Scripts.Player
         {
             _characterController = GetComponent<CharacterController>();
             ApplyPassThroughLayers();
+
+            // Le prefab ne peut pas garder la grille ni la caméra de la scène : à brancher dans chaque scène.
+            if (_grid == null || _camera == null)
+            {
+                Debug.LogWarning("[PlayerMovement] Grid ou Camera non renseigné dans l'inspector : " +
+                                 "la sorcière n'est limitée que par ce qui est branché.", this);
+            }
         }
 
         // Permet de cocher ou décocher un layer dans l'inspector en mode Play.
@@ -96,13 +110,101 @@ namespace _Project.Scripts.Player
 
         private Vector3 ClampToBoard(Vector3 displacement)
         {
+            if (!TryGetBounds(out Rect bounds))
+            {
+                return displacement;
+            }
+
             Vector3 currentPosition = transform.position;
             Vector3 targetPosition = currentPosition + displacement;
 
-            targetPosition.x = Mathf.Clamp(targetPosition.x, _minX, _maxX);
-            targetPosition.z = Mathf.Clamp(targetPosition.z, _minZ, _maxZ);
+            targetPosition.x = Mathf.Clamp(targetPosition.x, bounds.xMin, bounds.xMax);
+            targetPosition.z = Mathf.Clamp(targetPosition.z, bounds.yMin, bounds.yMax);
 
             return targetPosition - currentPosition;
+        }
+
+        // Zone autorisée dans le plan XZ (Rect.y = axe Z) : plateau de la grille ∩ sol visible.
+        // Recalculée à chaque appel : suit un changement de résolution ou de caméra.
+        private bool TryGetBounds(out Rect bounds)
+        {
+            bool hasGrid = TryGetGridBounds(out Rect gridBounds);
+            bool hasCamera = TryGetCameraBounds(out Rect cameraBounds);
+
+            if (hasGrid && hasCamera)
+            {
+                bounds = Rect.MinMaxRect(
+                    Mathf.Max(gridBounds.xMin, cameraBounds.xMin),
+                    Mathf.Max(gridBounds.yMin, cameraBounds.yMin),
+                    Mathf.Min(gridBounds.xMax, cameraBounds.xMax),
+                    Mathf.Min(gridBounds.yMax, cameraBounds.yMax));
+                return true;
+            }
+
+            bounds = hasGrid ? gridBounds : cameraBounds;
+            return hasGrid || hasCamera;
+        }
+
+        private bool TryGetGridBounds(out Rect bounds)
+        {
+            bounds = default;
+            if (_grid == null)
+            {
+                return false;
+            }
+
+            Vector3 center = _grid.transform.position;
+            // Plateau entier et non zone constructible : quand la caméra voit la bordure cachée,
+            // la sorcière doit pouvoir y aller (retour de test de SCRUM-211).
+            float halfWidth = _grid.Width / 2f - _boardEdgeMargin;
+            float halfHeight = _grid.Height / 2f - _boardEdgeMargin;
+            bounds = Rect.MinMaxRect(center.x - halfWidth, center.z - halfHeight,
+                center.x + halfWidth, center.z + halfHeight);
+            return true;
+        }
+
+        // La caméra n'est tournée qu'autour de X : la partie du sol vue est un rectangle aligné sur les axes,
+        // donné par le milieu des quatre bords de l'écran (marges comprises) projetés sur le sol.
+        private bool TryGetCameraBounds(out Rect bounds)
+        {
+            bounds = default;
+            if (_camera == null)
+            {
+                return false;
+            }
+
+            // Taille de l'écran en cases (caméra orthographique) pour convertir les marges en fraction d'écran.
+            float screenHeight = 2f * _camera.orthographicSize;
+            float screenWidth = screenHeight * _camera.aspect;
+            float side = _screenSideMargin / screenWidth;
+            float bottom = _screenBottomMargin / screenHeight;
+            float top = _screenTopMargin / screenHeight;
+
+            if (!TryGetGroundPoint(new Vector2(side, 0.5f), out Vector3 left)
+                || !TryGetGroundPoint(new Vector2(1f - side, 0.5f), out Vector3 right)
+                || !TryGetGroundPoint(new Vector2(0.5f, bottom), out Vector3 down)
+                || !TryGetGroundPoint(new Vector2(0.5f, 1f - top), out Vector3 up))
+            {
+                return false;
+            }
+
+            bounds = Rect.MinMaxRect(left.x, down.z, right.x, up.z);
+            return true;
+        }
+
+        // Point du sol (Y = 0) sous un point de l'écran donné en coordonnées viewport (0 à 1).
+        private bool TryGetGroundPoint(Vector2 viewportPoint, out Vector3 groundPoint)
+        {
+            Ray ray = _camera.ViewportPointToRay(viewportPoint);
+            var ground = new Plane(Vector3.up, Vector3.zero);
+            if (ground.Raycast(ray, out float distance))
+            {
+                groundPoint = ray.GetPoint(distance);
+                return true;
+            }
+
+            groundPoint = default;
+            return false;
         }
 
         private void UpdateIsMoving()
@@ -130,12 +232,66 @@ namespace _Project.Scripts.Player
                       $"Exclude Layers du CharacterController : {controller.excludeLayers.value}.", this);
         }
 
+        [ContextMenu("Test : afficher les limites")]
+        private void LogBounds()
+        {
+            string Describe(bool found, Rect rect) => found
+                ? $"X {rect.xMin:0.##} à {rect.xMax:0.##}, Z {rect.yMin:0.##} à {rect.yMax:0.##}"
+                : "non branché";
+
+            Debug.Log($"[PlayerMovement] Grille : {Describe(TryGetGridBounds(out Rect grid), grid)}. " +
+                      $"Caméra : {Describe(TryGetCameraBounds(out Rect view), view)}. " +
+                      $"Zone autorisée : {Describe(TryGetBounds(out Rect bounds), bounds)}.", this);
+        }
+
+        // Place la sorcière à un coin de la zone autorisée, puis au suivant à chaque appel (mode Play).
+        [ContextMenu("Test : aller au coin suivant")]
+        private void TeleportToNextCorner()
+        {
+            if (!Application.isPlaying || !TryGetBounds(out Rect bounds))
+            {
+                Debug.LogWarning("[PlayerMovement] Test à lancer en mode Play, avec Grid ou Camera branché.", this);
+                return;
+            }
+
+            Vector2[] corners =
+            {
+                new(bounds.xMin, bounds.yMax), new(bounds.xMax, bounds.yMax),
+                new(bounds.xMax, bounds.yMin), new(bounds.xMin, bounds.yMin)
+            };
+            Vector2 corner = corners[_testCornerIndex];
+            _testCornerIndex = (_testCornerIndex + 1) % corners.Length;
+
+            // Un CharacterController actif écrase une position écrite directement : on le coupe le temps du déplacement.
+            _characterController.enabled = false;
+            transform.position = new Vector3(corner.x, transform.position.y, corner.y);
+            _characterController.enabled = true;
+        }
+
+        // Jaune : zone autorisée. Cyan : plateau de la grille (marge comprise). Blanc : sol visible (marges comprises).
         private void OnDrawGizmosSelected()
         {
-            Gizmos.color = Color.yellow;
-            Vector3 center = new Vector3((_minX + _maxX) / 2f, 0f, (_minZ + _maxZ) / 2f);
-            Vector3 size = new Vector3(_maxX - _minX, 0f, _maxZ - _minZ);
-            Gizmos.DrawWireCube(center, size);
+            if (TryGetGridBounds(out Rect grid))
+            {
+                DrawRect(grid, Color.cyan, 0.04f);
+            }
+
+            if (TryGetCameraBounds(out Rect view))
+            {
+                DrawRect(view, Color.white, 0.05f);
+            }
+
+            if (TryGetBounds(out Rect bounds))
+            {
+                DrawRect(bounds, Color.yellow, 0.06f);
+            }
+        }
+
+        private static void DrawRect(Rect rect, Color color, float height)
+        {
+            Gizmos.color = color;
+            Gizmos.DrawWireCube(new Vector3(rect.center.x, height, rect.center.y),
+                new Vector3(rect.width, 0f, rect.height));
         }
     }
 }
