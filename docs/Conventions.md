@@ -98,6 +98,7 @@ Règle : tout abonnement à un event dans `OnEnable` a son désabonnement dans `
 | `Scripts/Core/Combat` | `_Project.Scripts.Core.Combat` | Composants Ciblage, Attaque, Projectile (SCRUM-172 à 174) |
 | `Scripts/Core/Input` | `_Project.Scripts.Core.Input` | Exemple de lecture des contrôles (InputTester), voir section 7 |
 | `Scripts/Core/Settings` | `_Project.Scripts.Core.Settings` | Réglages du joueur enregistrés (GameSettings : graphismes, touches, SCRUM-206) |
+| `Scripts/Core/Display` | `_Project.Scripts.Core.Display` | Affichage selon l'écran : cadrage de la caméra (CameraAspectFit, SCRUM-153) |
 | `Scripts/Core/Score` | `_Project.Scripts.Core.Score` | Score de la partie et meilleurs scores enregistrés (ScoreManager, ScoreSave, SCRUM-135, SCRUM-136) |
 | `Scripts/Cards` | `_Project.Scripts.Cards` | Base commune des cartes (CardData, CardContext, CardRarity) |
 | `Scripts/Cards/Draw` | `_Project.Scripts.Cards.Draw` | Tirage pondéré des cartes (SCRUM-28) |
@@ -127,7 +128,8 @@ Assets/
 │   ├── Prefabs/
 │   ├── ScriptableObjects/  (données des cartes, des ennemis…)
 │   ├── Scenes/
-│   │   └── Tests/          (une scène de test par personne)
+│   │   ├── MainMenu, Game  (menu principal et scène de jeu, seules scènes du build, SCRUM-153)
+│   │   └── Tests/          (une scène de test par personne, et Test_Game : le jeu complet avec les outils de test)
 │   ├── Materials/
 │   ├── Sprites/
 │   ├── Audio/
