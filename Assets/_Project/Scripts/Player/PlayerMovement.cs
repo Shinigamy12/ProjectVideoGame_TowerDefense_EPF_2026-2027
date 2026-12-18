@@ -17,6 +17,13 @@ namespace _Project.Scripts.Player
         [Tooltip("Vitesse de la sorcière, en cases par seconde")]
         [SerializeField, Range(0.5f, 10f)] private float _moveSpeed = 4f;
 
+        [Header("Collisions")]
+        [Tooltip("Layers que la sorcière traverse sans être bloquée (ennemis, murs, tour centrale)")]
+        // Valeur par défaut écrite avec les numéros des layers (Conventions §8 : Enemy 6, Wall 7, Tower 8),
+        // car LayerMask.GetMask ne peut pas être appelé dans l'initialisation d'un champ.
+        // Elle s'applique aussi au prefab Witch existant tant que le champ n'y a pas été enregistré.
+        [SerializeField] private LayerMask _passThroughLayers = (1 << 6) | (1 << 7) | (1 << 8);
+
         // Valeurs provisoires : le plateau n'est pas encore validé (Conventions, section 10).
         [Header("Limites du plateau")]
         [Tooltip("Position X minimale de la sorcière (bord gauche)")]
@@ -44,6 +51,23 @@ namespace _Project.Scripts.Player
         private void Awake()
         {
             _characterController = GetComponent<CharacterController>();
+            ApplyPassThroughLayers();
+        }
+
+        // Permet de cocher ou décocher un layer dans l'inspector en mode Play.
+        private void OnValidate()
+        {
+            if (_characterController != null)
+            {
+                ApplyPassThroughLayers();
+            }
+        }
+
+        // Les colliders des ennemis, murs et tour ne sont pas touchés : ils servent au ciblage (OverlapSphere).
+        // On retire seulement leurs layers des collisions du CharacterController de la sorcière.
+        private void ApplyPassThroughLayers()
+        {
+            _characterController.excludeLayers = _passThroughLayers;
         }
 
         private void Update()
@@ -66,7 +90,7 @@ namespace _Project.Scripts.Player
             Vector3 displacement = _moveDirection * (_moveSpeed * Time.deltaTime);
             displacement = ClampToBoard(displacement);
 
-            // Move() gère les collisions avec la tour, les murs et les défenses.
+            // Move() ignore les layers de _passThroughLayers : la sorcière traverse ennemis, murs et tour.
             _characterController.Move(displacement);
         }
 
@@ -87,6 +111,23 @@ namespace _Project.Scripts.Player
             Vector3 velocity = _characterController.velocity;
             velocity.y = 0f;
             _isMoving = velocity.magnitude > MinMovingSpeed;
+        }
+
+        [ContextMenu("Test : afficher les layers traversés")]
+        private void LogPassThroughLayers()
+        {
+            var layerNames = new System.Collections.Generic.List<string>();
+            for (int layer = 0; layer < 32; layer++)
+            {
+                if ((_passThroughLayers.value & (1 << layer)) != 0)
+                {
+                    layerNames.Add($"{LayerMask.LayerToName(layer)} ({layer})");
+                }
+            }
+
+            CharacterController controller = GetComponent<CharacterController>();
+            Debug.Log($"[PlayerMovement] Layers traversés : {string.Join(", ", layerNames)}. " +
+                      $"Exclude Layers du CharacterController : {controller.excludeLayers.value}.", this);
         }
 
         private void OnDrawGizmosSelected()
