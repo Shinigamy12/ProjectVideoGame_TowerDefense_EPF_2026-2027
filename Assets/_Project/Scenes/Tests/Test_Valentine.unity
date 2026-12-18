@@ -951,6 +951,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6073293356400915706, guid: bb6de332f386379469c07910be5d2f04, type: 3}
+      propertyPath: _grid
+      value: 
+      objectReference: {fileID: 1311140429}
+    - target: {fileID: 6073293356400915706, guid: bb6de332f386379469c07910be5d2f04, type: 3}
       propertyPath: _maxX
       value: 11
       objectReference: {fileID: 0}
@@ -966,6 +970,10 @@ PrefabInstance:
       propertyPath: _minZ
       value: -6.5
       objectReference: {fileID: 0}
+    - target: {fileID: 6073293356400915706, guid: bb6de332f386379469c07910be5d2f04, type: 3}
+      propertyPath: _camera
+      value: 
+      objectReference: {fileID: 860961996}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
