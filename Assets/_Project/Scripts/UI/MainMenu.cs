@@ -20,7 +20,7 @@ namespace _Project.Scripts.UI
 
         [Header("Réglages")]
         [Tooltip("Nom de la scène de jeu lancée par « Nouvelle partie » (dans les Build Settings)")]
-        [SerializeField] private string _gameScene = "GameTest_Tristan";
+        [SerializeField] private string _gameScene = "Game";
 
         private void OnEnable()
         {
