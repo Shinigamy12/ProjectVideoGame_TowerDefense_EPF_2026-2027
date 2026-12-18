@@ -75,6 +75,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Player.PlayerMovement
   _moveAction: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   _moveSpeed: 10
+  _passThroughLayers:
+    serializedVersion: 2
+    m_Bits: 448
   _minX: -10
   _maxX: 10
   _minZ: -6
@@ -194,7 +197,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 10
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 35637549a7874300a19bde7dfc9d1bdf, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
