@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Card_Weapon_Tornado
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Cards.WeaponCardData
   _displayName: Tornade
-  _description: "Une nouvelle arme pour la sorci\xE8re."
+  _description: "Tornade sous la souris qui attire les ennemis vers son centre. Ne fait pas de d\xE9g\xE2ts."
   _icon: {fileID: 21300000, guid: 343acd11eb154d76b04c3d42c496fdff, type: 3}
   _rarity: 0
   _weight: 1

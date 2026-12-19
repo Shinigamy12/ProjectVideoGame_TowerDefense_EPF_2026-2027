@@ -14,6 +14,9 @@ namespace _Project.Scripts.Cards.Weapons
         [Tooltip("Nom de l'arme affiché sur la carte d'amélioration")]
         [SerializeField] private string _displayName;
 
+        [Tooltip("Dessin de l'arme affiché sur la carte d'amélioration (vide : icône de la carte modèle)")]
+        [SerializeField] private Sprite _icon;
+
         [SerializeField] private List<WeaponStat> _stats = new();
 
         public WeaponUpgradeStats(WeaponType weapon, string displayName, params WeaponStat[] stats)
@@ -25,6 +28,7 @@ namespace _Project.Scripts.Cards.Weapons
 
         public WeaponType Weapon => _weapon;
         public string DisplayName => _displayName;
+        public Sprite Icon => _icon;
         public IReadOnlyList<WeaponStat> Stats => _stats;
     }
 }

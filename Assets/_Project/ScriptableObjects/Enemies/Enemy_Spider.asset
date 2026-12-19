@@ -15,7 +15,7 @@ MonoBehaviour:
   _displayName: "Araign\xE9e"
   _prefab: {fileID: 4587369013466332587, guid: 1acdec47ac834740a6963151ad0aa691, type: 3}
   _moveSpeed: 4
-  _radius: 0.35
+  _radius: 0.455
   _maxHealth: 60
   _damage: 15
   _cooldown: 1

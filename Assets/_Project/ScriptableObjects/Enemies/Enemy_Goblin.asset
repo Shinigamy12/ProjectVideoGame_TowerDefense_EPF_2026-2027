@@ -15,7 +15,7 @@ MonoBehaviour:
   _displayName: Gobelin
   _prefab: {fileID: 4587369013466332587, guid: 093b864906b64239843c33b0d0f6a431, type: 3}
   _moveSpeed: 3
-  _radius: 0.35
+  _radius: 0.455
   _maxHealth: 25
   _damage: 5
   _cooldown: 1

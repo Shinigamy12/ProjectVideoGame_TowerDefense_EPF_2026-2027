@@ -15,7 +15,7 @@ MonoBehaviour:
   _displayName: Sapeur
   _prefab: {fileID: 2986244959974545616, guid: 4096ba8a4746ccc4ab11443faf7955c9, type: 3}
   _moveSpeed: 4
-  _radius: 0.35
+  _radius: 0.455
   _maxHealth: 10
   _damage: 50
   _cooldown: 1

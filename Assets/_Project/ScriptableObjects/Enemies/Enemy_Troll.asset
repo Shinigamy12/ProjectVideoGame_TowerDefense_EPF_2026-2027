@@ -15,7 +15,7 @@ MonoBehaviour:
   _displayName: Troll
   _prefab: {fileID: 4587369013466332587, guid: f9a8eb22688e4d747837cd37f6abb355, type: 3}
   _moveSpeed: 1.5
-  _radius: 1
+  _radius: 1.3
   _maxHealth: 600
   _damage: 50
   _cooldown: 2
