@@ -14,8 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Cards.BuildingCardData
   _displayName: Lanceur de bombe
   _description: "Une bombe explose au passage d'un ennemi et blesse tout autour. Elle revient au bout de 5 s. Donne 2 pi\xE8ges."
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 3bb10523222b4673ae6f993a08de0a41, type: 3}
   _rarity: 0
   _weight: 1
+  _minRound: 1
   _buildingPrefab: {fileID: 5986663753166953561, guid: b86bc5e0c5e0c21419e19bb87beb0be6, type: 3}
   _buildingCount: 2

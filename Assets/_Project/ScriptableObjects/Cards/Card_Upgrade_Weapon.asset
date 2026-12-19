@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Cards.WeaponUpgradeCardData
   _displayName: "Am\xE9lioration d'arme"
   _description: 
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 538e69327652b5d41b0bafcbede90804, type: 3}
   _rarity: 0
   _weight: 1
   _minRound: 1

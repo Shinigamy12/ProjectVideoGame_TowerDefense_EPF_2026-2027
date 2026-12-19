@@ -23,6 +23,9 @@ namespace _Project.Scripts.Cards.Choice
         [Tooltip("Contour du fond, coloré selon la rareté. Provisoire en attendant un vrai cadre (direction artistique, SCRUM-83)")]
         [SerializeField] private Outline _rarityFrame;
 
+        [Tooltip("Fond de la carte, qui reçoit le cadre de la rareté (Frame du style). Facultatif")]
+        [SerializeField] private Image _frameImage;
+
         [SerializeField] private List<CardTypeStyle> _typeStyles = new()
         {
             new(CardType.Weapon, "Arme", new Color(0.80f, 0.33f, 0.25f)),
@@ -86,6 +89,14 @@ namespace _Project.Scripts.Cards.Choice
             _typeBand.color = typeStyle?.Color ?? Color.gray;
             CardRarityStyle rarityStyle = _rarityStyles.Find(style => style.Rarity == card.Rarity);
             _rarityFrame.effectColor = rarityStyle?.Color ?? Color.gray;
+            // Rareté avec un cadre dessiné : il remplace le contour coloré
+            Sprite frame = rarityStyle?.Frame;
+            bool hasFrame = _frameImage != null && frame != null;
+            if (hasFrame)
+            {
+                _frameImage.sprite = frame;
+            }
+            _rarityFrame.enabled = !hasFrame;
 
             transform.localScale = Vector3.zero;
             _appearDelay = appearDelay;

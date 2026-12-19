@@ -14,7 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Cards.BuildingCardData
   _displayName: Tour d'archer
   _description: "Tire vite et loin, mais fait peu de d\xE9g\xE2ts."
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: e2f6b94ca3714c68bd29b0b1cb002cf5, type: 3}
   _rarity: 0
   _weight: 1
+  _minRound: 1
   _buildingPrefab: {fileID: 5604636690499845874, guid: 6a05da89ac7e1584cb6e1b6742c1021f, type: 3}
+  _buildingCount: 1

@@ -12,6 +12,9 @@ namespace _Project.Scripts.Cards.Choice
         [Tooltip("Couleur du cadre")]
         [SerializeField] private Color _color;
 
+        [Tooltip("Dessin de la carte entière pour cette rareté (SCRUM-89). Vide : fond uni et contour de la couleur ci-dessus")]
+        [SerializeField] private Sprite _frame;
+
         public CardRarityStyle(CardRarity rarity, Color color)
         {
             _rarity = rarity;
@@ -20,5 +23,6 @@ namespace _Project.Scripts.Cards.Choice
 
         public CardRarity Rarity => _rarity;
         public Color Color => _color;
+        public Sprite Frame => _frame;
     }
 }
