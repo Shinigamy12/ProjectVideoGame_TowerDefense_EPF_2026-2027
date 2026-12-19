@@ -11,7 +11,7 @@ namespace _Project.Scripts.Weapons
     {
         [Header("Rayon")]
         [Tooltip("Longueur du rayon, en cases (avant le bonus de portée)")]
-        [SerializeField, Range(1f, 30f)] private float _length = 12f;
+        [SerializeField, Range(1f, 150f)] private float _length = 12f;
         [Tooltip("Largeur du rayon, en cases")]
         [SerializeField, Range(0.2f, 6f)] private float _width = 0.5f;
         [Tooltip("Layers des cibles touchées (Enemy)")]
@@ -30,7 +30,9 @@ namespace _Project.Scripts.Weapons
         private readonly HashSet<IDamageable> _alreadyHit = new();
         private Vector3 _lastDirection = Vector3.right;
 
-        public float Length => _length * (1f + GetBonus(WeaponStat.Range));
+        public float Length => _length;
+        // Le rayon traverse déjà toute la map : l'amélioration l'élargit au lieu de l'allonger (SCRUM-80)
+        public float Width => _width * (1f + GetBonus(WeaponStat.Width));
 
         public override bool TryUse(Vector3 aimPoint)
         {
@@ -48,7 +50,7 @@ namespace _Project.Scripts.Weapons
             float length = Length;
             Vector3 center = origin + _lastDirection * (length * 0.5f);
             Quaternion rotation = Quaternion.LookRotation(_lastDirection);
-            var halfExtents = new Vector3(_width * 0.5f, DetectionHalfHeight, length * 0.5f);
+            var halfExtents = new Vector3(Width * 0.5f, DetectionHalfHeight, length * 0.5f);
 
             _alreadyHit.Clear();
             int count = Physics.OverlapBoxNonAlloc(center, halfExtents, _hits, rotation, _targetLayers,
@@ -70,7 +72,7 @@ namespace _Project.Scripts.Weapons
 
             GameObject effect = Instantiate(_beamEffect, center, rotation * _beamEffect.transform.rotation);
             Vector3 scale = _beamEffect.transform.localScale;
-            effect.transform.localScale = new Vector3(scale.x * _width, scale.y, scale.z * length);
+            effect.transform.localScale = new Vector3(scale.x * Width, scale.y, scale.z * length);
             Destroy(effect, _beamEffectDuration);
         }
 
@@ -82,7 +84,7 @@ namespace _Project.Scripts.Weapons
             float length = Length;
             Gizmos.matrix = Matrix4x4.TRS(origin + _lastDirection * (length * 0.5f),
                 Quaternion.LookRotation(_lastDirection), Vector3.one);
-            Gizmos.DrawWireCube(Vector3.zero, new Vector3(_width, 0.01f, length));
+            Gizmos.DrawWireCube(Vector3.zero, new Vector3(Width, 0.01f, length));
         }
     }
 }

@@ -22,6 +22,8 @@ namespace _Project.Scripts.Core.Combat
         // Time.time est figé quand le jeu l'est : sans le test de timeScale, une attaque déjà prête partirait une fois
         // pendant la pause, un tirage ou la fin de partie
         public bool IsReady => Time.timeScale > 0f && Time.time >= _nextAttackTime;
+        // Secondes avant la prochaine attaque possible, 0 si elle est prête (affichage du cooldown, SCRUM-80)
+        public float CooldownRemaining => Mathf.Max(0f, _nextAttackTime - Time.time);
 
         public event Action Attacked;
 

@@ -9,5 +9,6 @@ namespace _Project.Scripts.Core.Weapons
         ExplosionRadius,
         ProjectileCount,
         ProjectileSpeed,
+        Width,
     }
 }

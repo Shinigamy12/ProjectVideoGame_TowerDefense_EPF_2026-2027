@@ -27,7 +27,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0.5, y: 0, z: 0, w: 0.8660254}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.3, y: 1.3, z: 1.3}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 723850190869472709}
@@ -138,13 +138,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ece2bdbece78b1641a84cb61bcbf0436, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Weapons.StraightProjectile
-  _speed: 25
-  _maxLifeTime: 1
+  _speed: 40
+  _maxLifeTime: 3
   _targetLayers:
     serializedVersion: 2
     m_Bits: 64
-  _hitRadius: 0.3
+  _hitRadius: 0.5
   _maxHits: 5
+  _explosionRadius: 0
+  _explosionEffect: {fileID: 0}
+  _explosionEffectDuration: 0.3
 --- !u!114 &409066997102772664
 MonoBehaviour:
   m_ObjectHideFlags: 0

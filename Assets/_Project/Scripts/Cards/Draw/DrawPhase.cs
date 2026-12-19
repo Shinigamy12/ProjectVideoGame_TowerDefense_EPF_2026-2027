@@ -9,7 +9,7 @@ using UnityEngine;
 namespace _Project.Scripts.Cards.Draw
 {
     // Phase de tirage de la boucle de jeu (SCRUM-118) : à chaque entrée en phase DrawCard, enchaîne les tirages
-    // de la manche (3 au début de partie, 1 ou 2 ensuite), attend le choix du joueur après chacun,
+    // de la manche (3 au début de partie, 2 ensuite et 3 avant une vague de boss), attend le choix du joueur après chacun,
     // puis appelle GameManager.EndDrawing() pour passer à la pose.
     public class DrawPhase : MonoBehaviour
     {
@@ -22,10 +22,12 @@ namespace _Project.Scripts.Cards.Draw
         [SerializeField] private List<DrawKind> _firstRoundDraws = new() { DrawKind.Weapons, DrawKind.Defenses, DrawKind.Defenses };
 
         [Header("Manches suivantes")]
-        [Tooltip("Nombre minimal de tirages après chaque manche")]
-        [SerializeField, Range(0, 5)] private int _minDrawsPerRound = 1;
-        [Tooltip("Nombre maximal de tirages après chaque manche (tiré au hasard entre le min et le max)")]
-        [SerializeField, Range(0, 5)] private int _maxDrawsPerRound = 2;
+        [Tooltip("Nombre de tirages au début de chaque manche après la première")]
+        [SerializeField, Range(0, 5)] private int _drawsPerRound = 2;
+        [Tooltip("Manches dont la vague a un boss : leur phase de tirage en a plus (SCRUM-80)")]
+        [SerializeField] private List<int> _bossRounds = new() { 10, 20 };
+        [Tooltip("Nombre de tirages au début d'une manche de boss")]
+        [SerializeField, Range(0, 5)] private int _bossRoundDraws = 3;
         [Tooltip("Sorte de cartes des tirages des manches suivantes")]
         [SerializeField] private DrawKind _laterRoundsKind = DrawKind.Any;
 
@@ -70,7 +72,7 @@ namespace _Project.Scripts.Cards.Draw
                 return;
             }
 
-            int count = Random.Range(_minDrawsPerRound, _maxDrawsPerRound + 1);
+            int count = _bossRounds.Contains(round) ? _bossRoundDraws : _drawsPerRound;
             for (int i = 0; i < count; i++) _pendingDraws.Enqueue(_laterRoundsKind);
         }
 
@@ -114,16 +116,11 @@ namespace _Project.Scripts.Cards.Draw
             _pendingDraws.Clear();
         }
 
-        private void OnValidate()
-        {
-            if (_maxDrawsPerRound < _minDrawsPerRound) _maxDrawsPerRound = _minDrawsPerRound;
-        }
-
         [ContextMenu("Test : afficher les tirages prévus")]
         private void LogPlannedDraws()
         {
             Debug.Log($"[Tirage] Manche 1 : {string.Join(", ", _firstRoundDraws)}. " +
-                      $"Manches suivantes : {_minDrawsPerRound} à {_maxDrawsPerRound} tirage(s) {_laterRoundsKind}. " +
+                      $"Manches suivantes : {_drawsPerRound} tirage(s) {_laterRoundsKind}, {_bossRoundDraws} aux manches de boss ({string.Join(", ", _bossRounds)}). " +
                       $"En cours : {IsDrawing}, tirages restants : {PendingDrawCount}");
         }
     }

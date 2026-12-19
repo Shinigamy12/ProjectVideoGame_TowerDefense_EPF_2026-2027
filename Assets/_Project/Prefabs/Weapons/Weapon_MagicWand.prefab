@@ -81,7 +81,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b31b0c16f4b5244e800cc972731fa25, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Core.Combat.AttackComponent
-  _damage: 10
+  _damage: 15
   _cooldown: 0.4
 --- !u!114 &4693622968643957817
 MonoBehaviour:
@@ -112,7 +112,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Weapons.WandProjectileMode
   _variation: 1
-  _damageMultiplier: 0.4
+  _damageMultiplier: 0.5
   _cooldownMultiplier: 0.25
   _projectilePrefab: {fileID: -1310720457074970827, guid: c0c51dd513123fd4ea32b7ac616f8e59, type: 3}
   _isFlatOnGround: 0
@@ -153,7 +153,7 @@ MonoBehaviour:
   _damageMultiplier: 1
   _cooldownMultiplier: 4
   _zonePrefab: {fileID: 6433219920606451938, guid: 8bffd831ef0086944ba45d68c2a97ef6, type: 3}
-  _radius: 1.2
+  _radius: 2
   _duration: 2.5
   _tickInterval: 0.25
   _speed: 5

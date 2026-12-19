@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using _Project.Scripts.Core.Health;
 using UnityEngine;
 using _Project.Scripts.Core.Placement;
-using _Project.Scripts.Core.Placement;
 
 namespace _Project.Scripts.Grid
 {

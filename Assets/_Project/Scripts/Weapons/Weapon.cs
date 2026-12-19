@@ -28,6 +28,8 @@ namespace _Project.Scripts.Weapons
         public WeaponType Type => _type;
         public Sprite Icon => _icon;
         public bool IsReady => _attack.IsReady;
+        public float Cooldown => _attack.Cooldown;
+        public float CooldownRemaining => _attack.CooldownRemaining;
         protected AttackComponent Attack => _attack;
 
         protected virtual void Awake()

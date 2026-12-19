@@ -222,6 +222,18 @@ MonoBehaviour:
     m_Localized: Magic sword
     m_Metadata:
       m_Items: []
+  - m_Id: 1600339827101696
+    m_Localized: Victory!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1600339902599168
+    m_Localized: Defeat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1600339902599169
+    m_Localized: Play again
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

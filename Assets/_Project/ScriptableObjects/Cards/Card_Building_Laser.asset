@@ -17,5 +17,6 @@ MonoBehaviour:
   _icon: {fileID: 0}
   _rarity: 3
   _weight: 0.2
+  _minRound: 10
   _buildingPrefab: {fileID: 5604636690499845874, guid: 5fa70c4c13701b44d83e8c79757b0ab2, type: 3}
   _buildingCount: 1

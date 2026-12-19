@@ -27,7 +27,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0.5, y: 0, z: 0, w: 0.8660254}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.3, y: 1.3, z: 1.3}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 723850190869472709}
@@ -143,7 +143,7 @@ MonoBehaviour:
   _targetLayers:
     serializedVersion: 2
     m_Bits: 64
-  _hitRadius: 0.3
+  _hitRadius: 0.5
   _maxHits: 1
   _explosionRadius: 2
   _explosionEffect: {fileID: 4366022377878643318, guid: 2cafe0e8b58df5e4cbbdba3e89fb89fb, type: 3}

@@ -17,6 +17,6 @@ MonoBehaviour:
   _isBoss: 1
   _moveSpeed: 1
   _radius: 0.7
-  _maxHealth: 3000
+  _maxHealth: 2000
   _damage: 0
   _cooldown: 1
