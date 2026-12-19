@@ -14,7 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Cards.BuildingCardData
   _displayName: Canon
   _description: "Tire sur l'ennemi le plus proche \xE0 port\xE9e."
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 5bc2da1b20f1475580907d8d71ce713f, type: 3}
   _rarity: 0
   _weight: 1
+  _minRound: 1
   _buildingPrefab: {fileID: 5604636690499845874, guid: 4be639a7d3eef33458324b1e40feac4b, type: 3}
+  _buildingCount: 1

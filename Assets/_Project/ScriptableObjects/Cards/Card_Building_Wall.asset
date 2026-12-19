@@ -14,8 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Cards.BuildingCardData
   _displayName: Mur
   _description: Bloque le passage des ennemis. Donne 10 murs d'un coup.
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 26a0f34cd7aa455780efb82045912c99, type: 3}
   _rarity: 0
   _weight: 1
+  _minRound: 1
   _buildingPrefab: {fileID: 8854834658620907585, guid: 9ed149118d7b24f4c9a56be0904aca9e, type: 3}
   _buildingCount: 10

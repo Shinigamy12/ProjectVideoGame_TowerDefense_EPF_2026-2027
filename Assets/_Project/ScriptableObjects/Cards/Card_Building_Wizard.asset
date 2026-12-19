@@ -14,7 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Cards.BuildingCardData
   _displayName: Tour de sorcier
   _description: Ses sorts explosent et touchent tous les ennemis autour de la cible.
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: d5011576c97c42b9940ed29cd9732b7d, type: 3}
   _rarity: 0
   _weight: 1
+  _minRound: 1
   _buildingPrefab: {fileID: 5604636690499845874, guid: 1fc65e6e5aa5bd84ea5f78b47463d0f7, type: 3}
+  _buildingCount: 1
