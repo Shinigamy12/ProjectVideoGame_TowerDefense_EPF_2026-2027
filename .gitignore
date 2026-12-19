@@ -118,3 +118,7 @@ InitTestScene*.unity*
 # Claude Code : fichiers personnels (non partagés)
 CLAUDE.local.md
 .claude/settings.local.json
+
+# Fichier de tout les son télécharger avant le tri
+Assets/_TriSons.meta
+Assets/_TriSons/
