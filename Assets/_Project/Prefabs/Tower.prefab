@@ -69,7 +69,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf757ef27cd47134a8133437c456bb91, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Core.Health.HealthComponent
-  _maxHealth: 100
+  _maxHealth: 1000
+  _isInvincible: 0
 --- !u!114 &6120458733019482202
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -82,6 +83,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 49b67250b986427e8b45c230f0e0ac2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Core.Tower.CentralTower
+--- !u!114 &7391827465019283746
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1805778860434738312}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62d1e9ec8a064b4493638410630bcdbe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Core.Tower.TowerDamageVisual
+  _sprite: {fileID: 3455259937100171141}
+  _intactSprite: {fileID: 21300000, guid: 649ff595597144ecb3ca71f19b102cdf, type: 3}
+  _damagedSprite: {fileID: 21300000, guid: b2c69bc4dc9e4455b40499fe4333b1fd, type: 3}
+  _ruinedSprite: {fileID: 21300000, guid: 97d2c7e9b52e450cb645e36cae66016d, type: 3}
+  _destroyedSprite: {fileID: 21300000, guid: e3272ae7763142a58f0afc38394bee76, type: 3}
+  _damagedThreshold: 0.66
+  _ruinedThreshold: 0.33
 --- !u!1 &5283478583913529705
 GameObject:
   m_ObjectHideFlags: 0
@@ -174,22 +194,3 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!114 &7391827465019283746
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1805778860434738312}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 62d1e9ec8a064b4493638410630bcdbe, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Core.Tower.TowerDamageVisual
-  _sprite: {fileID: 3455259937100171141}
-  _intactSprite: {fileID: 21300000, guid: 649ff595597144ecb3ca71f19b102cdf, type: 3}
-  _damagedSprite: {fileID: 21300000, guid: b2c69bc4dc9e4455b40499fe4333b1fd, type: 3}
-  _ruinedSprite: {fileID: 21300000, guid: 97d2c7e9b52e450cb645e36cae66016d, type: 3}
-  _destroyedSprite: {fileID: 21300000, guid: e3272ae7763142a58f0afc38394bee76, type: 3}
-  _damagedThreshold: 0.66
-  _ruinedThreshold: 0.33

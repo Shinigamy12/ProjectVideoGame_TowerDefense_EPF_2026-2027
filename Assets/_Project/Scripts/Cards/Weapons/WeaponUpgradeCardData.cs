@@ -17,14 +17,14 @@ namespace _Project.Scripts.Cards.Weapons
         {
             new(WeaponType.MagicWand, "Baguette magique", WeaponStat.Damage, WeaponStat.AttackSpeed, WeaponStat.ProjectileSpeed),
             new(WeaponType.DesertEagle, "Desert Eagle", WeaponStat.Damage, WeaponStat.AttackSpeed, WeaponStat.ProjectileCount, WeaponStat.ProjectileSpeed),
-            new(WeaponType.MagicStaff, "Bâton magique", WeaponStat.Damage, WeaponStat.AttackSpeed, WeaponStat.Range),
+            new(WeaponType.MagicStaff, "Bâton magique", WeaponStat.Damage, WeaponStat.AttackSpeed, WeaponStat.Width),
             new(WeaponType.MagicBook, "Livre magique", WeaponStat.Damage, WeaponStat.AttackSpeed, WeaponStat.ExplosionRadius),
             new(WeaponType.MagicSword, "Épée magique", WeaponStat.Damage, WeaponStat.AttackSpeed, WeaponStat.Range),
             new(WeaponType.Tornado, "Tornade", WeaponStat.Damage, WeaponStat.AttackSpeed, WeaponStat.ExplosionRadius, WeaponStat.Range),
             new(WeaponType.IceAxe, "Hache de glace", WeaponStat.Damage, WeaponStat.AttackSpeed, WeaponStat.Range),
             new(WeaponType.Fireball, "Boule de feu", WeaponStat.Damage, WeaponStat.AttackSpeed, WeaponStat.ExplosionRadius, WeaponStat.ProjectileSpeed),
             new(WeaponType.ElectricMace, "Masse d'arme électrique", WeaponStat.Damage, WeaponStat.AttackSpeed, WeaponStat.ExplosionRadius),
-            new(WeaponType.InfinityGauntlet, "Gant de l'infini", WeaponStat.Damage, WeaponStat.AttackSpeed, WeaponStat.ProjectileCount)
+            new(WeaponType.InfinityGauntlet, "Gant de l'infini", WeaponStat.AttackSpeed)
         };
 
         [Header("Raretés")]
@@ -44,9 +44,14 @@ namespace _Project.Scripts.Cards.Weapons
 
         public override bool CanBeDrawn(CardContext context) => GetUpgradableWeapons(context).Count > 0 && _rarities.Count > 0;
 
-        public override CardData CreateDrawnCard(CardContext context)
+        // Une amélioration par arme améliorable : plusieurs améliorations peuvent sortir ensemble, chacune pour une arme différente (SCRUM-80)
+        public override int GetMaxCopiesPerDraw(CardContext context) => GetUpgradableWeapons(context).Count;
+
+        public override CardData CreateDrawnCard(CardContext context, IReadOnlyList<CardData> alreadyDrawn)
         {
             List<WeaponUpgradeStats> upgradable = GetUpgradableWeapons(context);
+            // Les armes déjà améliorées par une autre carte du même tirage sont écartées
+            upgradable.RemoveAll(weapon => alreadyDrawn.Any(card => card is WeaponUpgradeOffer offer && offer.Weapon == weapon.Weapon));
             if (upgradable.Count == 0 || _rarities.Count == 0)
             {
                 Debug.LogWarning($"{name} : aucune arme à améliorer, la carte modèle est proposée telle quelle", this);

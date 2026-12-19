@@ -46,7 +46,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Core.Combat.AttackComponent
   _damage: 0
-  _cooldown: 60
+  _cooldown: 30
 --- !u!114 &3798372891572036184
 MonoBehaviour:
   m_ObjectHideFlags: 0

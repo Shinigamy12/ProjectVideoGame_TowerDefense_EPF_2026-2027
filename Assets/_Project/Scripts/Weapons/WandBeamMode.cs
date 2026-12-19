@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using _Project.Scripts.Core.Combat;
 using _Project.Scripts.Core.Health;
+using _Project.Scripts.Core.Weapons;
 using UnityEngine;
 
 namespace _Project.Scripts.Weapons
@@ -37,7 +38,7 @@ namespace _Project.Scripts.Weapons
         {
             UpdateDirection(origin, aimPoint);
             _lastAimTime = Time.unscaledTime;
-            ShowBeam(origin);
+            ShowBeam(origin, GetLength(wand));
         }
 
         public override bool TryUse(AttackComponent attack, Weapon wand, Vector3 origin, Vector3 aimPoint)
@@ -47,8 +48,9 @@ namespace _Project.Scripts.Weapons
             if (!attack.TryAttack()) return false;
 
             origin.y = 0f;
-            Vector3 center = origin + _lastDirection * (_length * 0.5f);
-            var halfExtents = new Vector3(_width * 0.5f, DetectionHalfHeight, _length * 0.5f);
+            float length = GetLength(wand);
+            Vector3 center = origin + _lastDirection * (length * 0.5f);
+            var halfExtents = new Vector3(_width * 0.5f, DetectionHalfHeight, length * 0.5f);
 
             _alreadyHit.Clear();
             int count = Physics.OverlapBoxNonAlloc(center, halfExtents, _hits, Quaternion.LookRotation(_lastDirection),
@@ -79,6 +81,9 @@ namespace _Project.Scripts.Weapons
             if (_beam != null) Destroy(_beam);
         }
 
+        // Le bonus de vitesse du tir allonge le rayon : la lumière n'a pas de projectile (SCRUM-80)
+        private float GetLength(Weapon wand) => _length * (1f + wand.GetBonus(WeaponStat.ProjectileSpeed));
+
         private void UpdateDirection(Vector3 origin, Vector3 aimPoint)
         {
             Vector3 direction = FlatDirection(origin, aimPoint);
@@ -86,7 +91,7 @@ namespace _Project.Scripts.Weapons
         }
 
         // Un seul visuel, créé au premier tir puis déplacé : pas de création à chaque image
-        private void ShowBeam(Vector3 origin)
+        private void ShowBeam(Vector3 origin, float length)
         {
             if (_beamEffect == null) return;
             if (_beam == null)
@@ -96,9 +101,9 @@ namespace _Project.Scripts.Weapons
             }
 
             origin.y = 0f;
-            _beam.transform.SetPositionAndRotation(origin + _lastDirection * (_length * 0.5f),
+            _beam.transform.SetPositionAndRotation(origin + _lastDirection * (length * 0.5f),
                 Quaternion.LookRotation(_lastDirection) * _beamEffect.transform.rotation);
-            _beam.transform.localScale = new Vector3(_baseScale.x * _width, _baseScale.y, _baseScale.z * _length);
+            _beam.transform.localScale = new Vector3(_baseScale.x * _width, _baseScale.y, _baseScale.z * length);
             if (!_beam.activeSelf) _beam.SetActive(true);
         }
 

@@ -15,6 +15,6 @@ MonoBehaviour:
   _footprint: {x: 3, y: 3}
   _isBlockingPath: 0
   _maxHealth: 0
-  _damage: 20
+  _damage: 24
   _cooldown: 1.5
   _range: 8

@@ -16,10 +16,10 @@ MonoBehaviour:
   - _enemy: {fileID: 11400000, guid: 9db5561c9f521814e97e9dc19d7501fa, type: 2}
     _count: 12
     _startDelay: 0
-    _spawnInterval: 2.2
+    _spawnInterval: 0.7
     _isGrouped: 0
   - _enemy: {fileID: 11400000, guid: 2459dd2620799bf418714391f6ae249a, type: 2}
     _count: 8
-    _startDelay: 20
+    _startDelay: 6.7
     _spawnInterval: 0
     _isGrouped: 1

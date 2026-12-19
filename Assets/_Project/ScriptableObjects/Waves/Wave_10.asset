@@ -15,51 +15,51 @@ MonoBehaviour:
   _groups:
   - _enemy: {fileID: 11400000, guid: 1a0e5fde4f95395468d4bd4473551de0, type: 2}
     _count: 1
-    _startDelay: 19.5
+    _startDelay: 6.5
     _spawnInterval: 0
     _isGrouped: 1
   - _enemy: {fileID: 11400000, guid: 9db5561c9f521814e97e9dc19d7501fa, type: 2}
     _count: 17
     _startDelay: 0
-    _spawnInterval: 2.9
+    _spawnInterval: 1
     _isGrouped: 0
   - _enemy: {fileID: 11400000, guid: 9db5561c9f521814e97e9dc19d7501fa, type: 2}
     _count: 17
-    _startDelay: 10.4
-    _spawnInterval: 2.9
+    _startDelay: 3.5
+    _spawnInterval: 1
     _isGrouped: 0
   - _enemy: {fileID: 11400000, guid: 9db5561c9f521814e97e9dc19d7501fa, type: 2}
     _count: 16
-    _startDelay: 20.8
-    _spawnInterval: 3.1
+    _startDelay: 6.9
+    _spawnInterval: 1
     _isGrouped: 0
+  - _enemy: {fileID: 11400000, guid: 2459dd2620799bf418714391f6ae249a, type: 2}
+    _count: 8
+    _startDelay: 3.2
+    _spawnInterval: 0
+    _isGrouped: 1
   - _enemy: {fileID: 11400000, guid: 2459dd2620799bf418714391f6ae249a, type: 2}
     _count: 8
     _startDelay: 9.7
     _spawnInterval: 0
     _isGrouped: 1
   - _enemy: {fileID: 11400000, guid: 2459dd2620799bf418714391f6ae249a, type: 2}
-    _count: 8
-    _startDelay: 29.2
+    _count: 7
+    _startDelay: 16.2
     _spawnInterval: 0
     _isGrouped: 1
   - _enemy: {fileID: 11400000, guid: 2459dd2620799bf418714391f6ae249a, type: 2}
     _count: 7
-    _startDelay: 48.7
-    _spawnInterval: 0
-    _isGrouped: 1
-  - _enemy: {fileID: 11400000, guid: 2459dd2620799bf418714391f6ae249a, type: 2}
-    _count: 7
-    _startDelay: 68.2
+    _startDelay: 22.7
     _spawnInterval: 0
     _isGrouped: 1
   - _enemy: {fileID: 11400000, guid: 883b25eea67b90e418559dea53969d7b, type: 2}
     _count: 8
     _startDelay: 0
-    _spawnInterval: 6.7
+    _spawnInterval: 2.2
     _isGrouped: 1
   - _enemy: {fileID: 11400000, guid: 883b25eea67b90e418559dea53969d7b, type: 2}
     _count: 7
-    _startDelay: 15.6
-    _spawnInterval: 7.8
+    _startDelay: 5.2
+    _spawnInterval: 2.6
     _isGrouped: 1

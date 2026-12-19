@@ -15,7 +15,9 @@ MonoBehaviour:
   _displayName: "Am\xE9lioration d'arme"
   _description: 
   _icon: {fileID: 0}
+  _rarity: 0
   _weight: 1
+  _minRound: 1
   _weapons:
   - _weapon: 0
     _displayName: Baguette magique
@@ -25,7 +27,7 @@ MonoBehaviour:
     _stats: 00000000010000000400000005000000i
   - _weapon: 2
     _displayName: "B\xE2ton magique"
-    _stats: 000000000100000002000000i
+    _stats: 000000000100000006000000i
   - _weapon: 3
     _displayName: Livre magique
     _stats: 000000000100000003000000i
@@ -46,23 +48,23 @@ MonoBehaviour:
     _stats: 000000000100000003000000i
   - _weapon: 9
     _displayName: Gant de l'infini
-    _stats: 000000000100000004000000i
+    _stats: 01000000i
   _rarities:
   - _rarity: 0
     _displayName: Commune
     _bonus: 0.1
     _statCount: 1
-    _weight: 60
+    _weight: 45
   - _rarity: 1
     _displayName: Rare
     _bonus: 0.15
     _statCount: 2
-    _weight: 25
+    _weight: 32
   - _rarity: 2
     _displayName: "\xC9pique"
     _bonus: 0.25
     _statCount: 2
-    _weight: 12
+    _weight: 20
   - _rarity: 3
     _displayName: "L\xE9gendaire"
     _bonus: 0.5

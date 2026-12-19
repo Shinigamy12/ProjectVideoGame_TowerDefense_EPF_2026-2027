@@ -2,7 +2,7 @@
 
 Tower defense 3D rendu en effet 2D (sprites, style cartoon), PC, solo, développé sous **Unity 6000.6** (URP, Input System, uGUI + TextMeshPro) par une équipe de 4 étudiants de l'EPF. Une seule map, victoire après 20 manches. Boucle d'une manche : tirage de cartes (1 parmi 3) → pose des défenses → vague d'ennemis.
 
-Les règles du projet sont dans deux documents, importés ci-dessous. **Ils font foi** : les relire avant d'écrire du code.
+Les règles du projet sont dans deux documents, importés ci-dessous. **Ils font foi** : le code écrit les suit.
 
 - Conventions (nommage, dossiers, Git, Input System, layers, sprites, plateau) : @docs/Conventions.md
 - Architecture (GameManager, phases, events, composants communs, cartes) : @docs/Architecture.md

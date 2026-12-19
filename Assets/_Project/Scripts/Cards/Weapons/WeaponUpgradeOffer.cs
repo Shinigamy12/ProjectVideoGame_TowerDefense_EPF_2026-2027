@@ -65,6 +65,7 @@ namespace _Project.Scripts.Cards.Weapons
             WeaponStat.Range => "Portée",
             WeaponStat.ExplosionRadius => "Rayon",
             WeaponStat.ProjectileSpeed => "Vitesse des projectiles",
+            WeaponStat.Width => "Largeur",
             _ => stat.ToString()
         };
     }

@@ -219,6 +219,18 @@ MonoBehaviour:
     m_Key: weapon.magic_sword
     m_Metadata:
       m_Items: []
+  - m_Id: 1600339827101696
+    m_Key: end.victory
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1600339902599168
+    m_Key: end.defeat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1600339902599169
+    m_Key: end.replay
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

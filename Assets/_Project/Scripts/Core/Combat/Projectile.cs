@@ -15,6 +15,8 @@ namespace _Project.Scripts.Core.Combat
         private float _currentLifeTime = 3f;
         
         protected float Speed => _speed;
+        // Attaque du tireur, pour les sous-classes qui infligent des dégâts autrement qu'à une cible (explosion)
+        protected AttackComponent Attack => _attack;
 
         protected void Initialize(AttackComponent attackComponent)
         {

@@ -24,14 +24,12 @@ namespace _Project.Scripts.Grid
         [Tooltip("Durée d'affichage du visuel de l'explosion, en secondes")]
         [SerializeField, Min(0.05f)] private float _explosionEffectDuration = 0.3f;
 
-        private AttackComponent _attack;
         private IDamageable _target;
         private Vector3 _lastTargetPosition;
 
         public void Launch(AttackComponent attack, IDamageable target)
         {
             Initialize(attack);
-            _attack = attack;
             _target = target;
             _lastTargetPosition = IsTargetValid() ? _target.transform.position : transform.position;
         }
@@ -69,7 +67,7 @@ namespace _Project.Scripts.Grid
         private void Explode(Vector3 center)
         {
             center.y = 0f;
-            AreaDamage.DealInRadius(_attack, center, _explosionRadius, _explosionLayers);
+            AreaDamage.DealInRadius(Attack, center, _explosionRadius, _explosionLayers);
 
             if (_explosionEffect != null)
             {

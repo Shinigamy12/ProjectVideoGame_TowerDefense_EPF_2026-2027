@@ -53,6 +53,20 @@ namespace _Project.Scripts.UI
             }
         }
 
+        // Le cooldown change à chaque image : lu ici plutôt que par un event (SCRUM-80)
+        private void Update()
+        {
+            if (_inventory == null) return;
+
+            for (int i = 0; i < _slots.Length; i++)
+            {
+                if (_slots[i] == null) continue;
+
+                Weapon weapon = _inventory.GetWeapon(i);
+                _slots[i].ShowCooldown(weapon != null ? weapon.CooldownRemaining : 0f, weapon != null ? weapon.Cooldown : 0f);
+            }
+        }
+
         private void OnWeaponChanged(int slot, Weapon weapon)
         {
             Refresh();

@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using _Project.Scripts.Cards.Weapons;
+using _Project.Scripts.Core;
 using _Project.Scripts.Core.Weapons;
 using UnityEngine;
 
@@ -71,7 +73,7 @@ namespace _Project.Scripts.Cards.Draw
             var drawn = new List<CardData>();
             foreach (T card in picked)
             {
-                drawn.Add(card.CreateDrawnCard(context));
+                drawn.Add(card.CreateDrawnCard(context, drawn));
             }
 
             CardsDrawn?.Invoke(drawn);
@@ -91,11 +93,13 @@ namespace _Project.Scripts.Cards.Draw
         public List<T> PickCards<T>(Predicate<T> filter = null, ICollection<T> avoided = null) where T : CardData
         {
             CardContext context = CreateContext();
+            // Sans GameManager (scène de test du tirage), aucune carte n'est bloquée par sa manche
+            int round = GameManager.Instance != null ? GameManager.Instance.CurrentRound : int.MaxValue;
             var candidates = new List<T>();
             foreach (CardData card in _cardPool)
             {
                 // card != null en premier : une référence d'asset supprimé n'est pas vraiment null pour C#, seulement pour Unity
-                if (card != null && card is T typedCard && card.CanBeDrawn(context) && (filter == null || filter(typedCard)))
+                if (card != null && card is T typedCard && round >= card.MinRound && card.CanBeDrawn(context) && (filter == null || filter(typedCard)))
                 {
                     candidates.Add(typedCard);
                 }
@@ -103,13 +107,38 @@ namespace _Project.Scripts.Cards.Draw
 
             if (avoided == null || avoided.Count == 0)
             {
-                return WeightedPicker.PickDistinct(candidates, card => card.Weight, _cardsPerDraw);
+                return PickByType(candidates, _cardsPerDraw, context);
             }
 
-            List<T> picked = WeightedPicker.PickDistinct(candidates.FindAll(card => !avoided.Contains(card)), card => card.Weight, _cardsPerDraw);
+            List<T> picked = PickByType(candidates.FindAll(card => !avoided.Contains(card)), _cardsPerDraw, context);
             if (picked.Count < _cardsPerDraw)
             {
-                picked.AddRange(WeightedPicker.PickDistinct(candidates.FindAll(avoided.Contains), card => card.Weight, _cardsPerDraw - picked.Count));
+                picked.AddRange(PickByType(candidates.FindAll(avoided.Contains), _cardsPerDraw - picked.Count, context));
+            }
+            return picked;
+        }
+
+        // Pour chaque carte, on tire d'abord son type (arme, amélioration, défense) à chances égales parmi les types
+        // qui ont encore une carte possible (1/3 chacun, 1/2 quand il n'y a plus d'arme), puis la carte du type selon son poids (SCRUM-80).
+        // Une carte ne ressort pas dans le même tirage, sauf si GetMaxCopiesPerDraw le permet (améliorations)
+        private static List<T> PickByType<T>(List<T> candidates, int count, CardContext context) where T : CardData
+        {
+            var copiesLeft = new Dictionary<T, int>();
+            foreach (T card in candidates)
+            {
+                int copies = card.GetMaxCopiesPerDraw(context);
+                if (card.Weight > 0f && copies > 0) copiesLeft.TryAdd(card, copies);
+            }
+
+            var picked = new List<T>(count);
+            while (picked.Count < count && copiesLeft.Count > 0)
+            {
+                List<CardType> types = copiesLeft.Keys.Select(card => card.Type).Distinct().ToList();
+                CardType type = types[UnityEngine.Random.Range(0, types.Count)];
+                T card = WeightedPicker.PickDistinct(copiesLeft.Keys.Where(c => c.Type == type), c => c.Weight, 1)[0];
+
+                picked.Add(card);
+                if (--copiesLeft[card] == 0) copiesLeft.Remove(card);
             }
             return picked;
         }
