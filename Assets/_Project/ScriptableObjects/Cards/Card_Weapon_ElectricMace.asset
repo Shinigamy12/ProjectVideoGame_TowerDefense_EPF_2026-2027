@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Card_Weapon_ElectricMace
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Cards.WeaponCardData
   _displayName: "Masse d'arme \xE9lectrique"
-  _description: "Une nouvelle arme pour la sorci\xE8re."
+  _description: "Coup lourd et \xE9lectrique sur une zone \xE0 c\xF4t\xE9 de la sorci\xE8re, vers la souris."
   _icon: {fileID: 21300000, guid: 73fa980f79c9462999b618feb97c076e, type: 3}
   _rarity: 0
   _weight: 1

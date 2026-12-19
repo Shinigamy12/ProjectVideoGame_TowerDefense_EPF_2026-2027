@@ -22,6 +22,8 @@ namespace _Project.Scripts.UI
         [SerializeField] private LocalizedString _highscoreLabel;
 
         private ScoreManager _scoreManager;
+        private string _scoreLine = string.Empty;
+        private int _shownSeconds = -1;
 
         private void OnEnable()
         {
@@ -51,6 +53,22 @@ namespace _Project.Scripts.UI
             _scoreManager = null;
         }
 
+        // Le temps de la partie est affiché devant le score, sur la même ligne
+        private void Update()
+        {
+            if (_scoreManager == null)
+            {
+                return;
+            }
+
+            int seconds = Mathf.FloorToInt(_scoreManager.RunTime);
+            if (seconds != _shownSeconds)
+            {
+                _shownSeconds = seconds;
+                RefreshScoreText();
+            }
+        }
+
         private void OnScoreChanged(int score)
         {
             UpdateArguments();
@@ -66,9 +84,16 @@ namespace _Project.Scripts.UI
 
         private void OnScoreLabelChanged(string text)
         {
+            _scoreLine = text;
+            RefreshScoreText();
+        }
+
+        private void RefreshScoreText()
+        {
             if (_scoreText != null)
             {
-                _scoreText.text = text;
+                int seconds = Mathf.Max(_shownSeconds, 0);
+                _scoreText.text = $"{seconds / 60:00}:{seconds % 60:00}   {_scoreLine}";
             }
         }
 

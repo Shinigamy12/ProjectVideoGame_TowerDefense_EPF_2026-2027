@@ -15,7 +15,7 @@ MonoBehaviour:
   _displayName: Squelette
   _prefab: {fileID: 4587369013466332587, guid: 06478e34d0694614b8292edcb84b09b3, type: 3}
   _moveSpeed: 1.5
-  _radius: 0.35
+  _radius: 0.455
   _maxHealth: 180
   _damage: 25
   _cooldown: 2

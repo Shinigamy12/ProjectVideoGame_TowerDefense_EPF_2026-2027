@@ -36,13 +36,13 @@ namespace _Project.Scripts.Player
         [SerializeField] private Camera _camera;
 
         [Tooltip("Marge à gauche et à droite de l'écran, en cases (demi-largeur du sprite)")]
-        [SerializeField, Range(0f, 5f)] private float _screenSideMargin = 0.6f;
+        [SerializeField, Range(0f, 5f)] private float _screenSideMargin = 0.8f;
 
         [Tooltip("Marge en bas de l'écran, en cases")]
         [SerializeField, Range(0f, 5f)] private float _screenBottomMargin = 0.2f;
 
         [Tooltip("Marge en haut de l'écran, en cases : hauteur du sprite, pour que la tête reste visible")]
-        [SerializeField, Range(0f, 5f)] private float _screenTopMargin = 2.2f;
+        [SerializeField, Range(0f, 5f)] private float _screenTopMargin = 2.9f;
 
         private CharacterController _characterController;
         private int _testCornerIndex;

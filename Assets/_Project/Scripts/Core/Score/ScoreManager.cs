@@ -23,10 +23,13 @@ namespace _Project.Scripts.Core.Score
         private GamePhase _previousPhase;
         private int _waveRound;
         private float _waveDuration;
+        private float _runTime;
         private int _score;
         private bool _isSaved;
 
         public int Score => _score;
+        // Durée de la partie en secondes, en temps du jeu : figée pendant la pause, le choix des cartes et après la fin
+        public float RunTime => _runTime;
         public int Highscore => Mathf.Max(ScoreSave.Highscore, _score);
 
         public event Action<int> ScoreChanged;
@@ -74,9 +77,18 @@ namespace _Project.Scripts.Core.Score
 
         private void Update()
         {
-            if (_gameManager != null && _gameManager.CurrentPhase == GamePhase.WaveDefense)
+            if (_gameManager == null)
+            {
+                return;
+            }
+
+            if (_gameManager.CurrentPhase == GamePhase.WaveDefense)
             {
                 _waveDuration += Time.deltaTime;
+            }
+            if (!_gameManager.IsGameOver)
+            {
+                _runTime += Time.deltaTime;
             }
         }
 

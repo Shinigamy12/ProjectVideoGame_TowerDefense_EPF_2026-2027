@@ -20,7 +20,7 @@ namespace _Project.Scripts.Cards.Weapons
             new(WeaponType.MagicStaff, "Bâton magique", WeaponStat.Damage, WeaponStat.AttackSpeed, WeaponStat.Width),
             new(WeaponType.MagicBook, "Livre magique", WeaponStat.Damage, WeaponStat.AttackSpeed, WeaponStat.ExplosionRadius),
             new(WeaponType.MagicSword, "Épée magique", WeaponStat.Damage, WeaponStat.AttackSpeed, WeaponStat.Range),
-            new(WeaponType.Tornado, "Tornade", WeaponStat.Damage, WeaponStat.AttackSpeed, WeaponStat.ExplosionRadius, WeaponStat.Range),
+            new(WeaponType.Tornado, "Tornade", WeaponStat.AttackSpeed, WeaponStat.ExplosionRadius),
             new(WeaponType.IceAxe, "Hache de glace", WeaponStat.Damage, WeaponStat.AttackSpeed, WeaponStat.Range),
             new(WeaponType.Fireball, "Boule de feu", WeaponStat.Damage, WeaponStat.AttackSpeed, WeaponStat.ExplosionRadius, WeaponStat.ProjectileSpeed),
             new(WeaponType.ElectricMace, "Masse d'arme électrique", WeaponStat.Damage, WeaponStat.AttackSpeed, WeaponStat.ExplosionRadius),
