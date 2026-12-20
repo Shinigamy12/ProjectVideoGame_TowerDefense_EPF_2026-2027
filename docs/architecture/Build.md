@@ -2,7 +2,7 @@
 
 ## Deux scènes de jeu
 
-- **`Scenes/Game`** : la vraie scène du jeu, lancée par « Nouvelle partie ». Tous les systèmes (GameManager, tirage, cartes, inventaires, grille et ses zones bloquées, sol `MapGround`, vagues, score, son, HUD, menu pause, écran de fin de partie, sorcière et ses armes), **sans aucun outil de test** : pas de F9 (`CardDrawTester`), pas de F11 (`NextPhaseCheat`), pas de victoire instantanée, pas de faux inventaire. Tour à 1 000 PV, non invincible. Ne la modifier que pour un changement voulu dans le jeu, en prévenant l'équipe (une personne à la fois, comme la scène principale).
+- **`Scenes/Game`** : la vraie scène du jeu, lancée par « Nouvelle partie ». Tous les systèmes (GameManager, tirage, cartes, inventaires, grille et ses zones bloquées, sol `MapGround`, vagues, score, son, HUD, menu pause, écran de fin de partie, sorcière et ses armes), **sans aucun outil de test** : pas de F9 (`CardDrawTester`), pas de F11 (`NextPhaseCheat`), pas de victoire instantanée au clavier, pas de faux inventaire (seul le [bouton invisible de victoire](#bouton-invisible-de-victoire) du HUD et du menu pause reste). Tour à 1 000 PV, non invincible. Ne la modifier que pour un changement voulu dans le jeu, en prévenant l'équipe (une personne à la fois, comme la scène principale).
 - **`Scenes/Tests/Test_Game`** : la même scène, avec les outils de test (F9, F11, `InstantVictoryCheat`, `WeaponInventoryTester`, `CheatPanel`). C'est là qu'on essaie le jeu complet. Un changement fait dans l'une est à refaire dans l'autre.
 - **`Scenes/Tutorial`** : une troisième copie, pour le tutoriel (4 manches, guide, pas d'écran de fin ; voir [Tutoriel](Tutorial.md)). Elle n'est pas synchronisée avec `Game`.
 - Le pool du `CardDrawer` des deux scènes contient toutes les cartes du projet (17). Après l'ajout d'une carte : menu ⋮ du `CardDrawer` > « Remplir avec toutes les cartes du projet », dans les deux scènes.
@@ -16,6 +16,14 @@
 **Réglages** : le `WeaponInventory` de la sorcière, le `DefenseInventory`, les 7 cartes de défense et `Card_Upgrade_Weapon`.
 
 **Pièges** : les clics sur le panneau passent aussi au jeu (tir de la sorcière, pose d'une défense en cours).
+
+## Bouton invisible de victoire
+
+**Rôle** : `InstantVictoryButton` (`Scripts/Core/Cheats`), sur l'objet `InstantVictoryButton` des prefabs `HUD` et `PauseMenu` (sous `Panel`) : un carré invisible de 60 × 60 dans le coin en bas à droite de l'écran (Image transparente, Button sans transition ni navigation). Un clic reprend le jeu s'il est en pause, puis déclenche la victoire (`TriggerVictory`) avec le score actuel : la vague en cours ne rapporte rien (voir [Score](Score.md#règles-du-score)). Présent dans toutes les scènes qui utilisent ces prefabs, `Game` compris.
+
+**Pièges** : dans le HUD, il est le premier enfant : là où il chevauche le bouton « Lancer la vague », c'est ce bouton qui reçoit le clic. Pendant le choix des cartes, l'écran des cartes le recouvre.
+
+**Tester** : en mode Play, cliquer tout en bas à droite de la vue Game, en vague puis dans le menu pause : écran de victoire, score inchangé.
 
 ## Cadrage, `CameraAspectFit`
 

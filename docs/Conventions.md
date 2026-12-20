@@ -101,7 +101,7 @@ Règle : tout abonnement à un event dans `OnEnable` a son désabonnement dans `
 | `Scripts/Core/Display` | `_Project.Scripts.Core.Display` | Affichage selon l'écran : cadrage de la caméra (CameraAspectFit) |
 | `Scripts/Core/Score` | `_Project.Scripts.Core.Score` | Score de la partie et meilleurs scores enregistrés (ScoreManager, ScoreSave) |
 | `Scripts/Core/Tower` | `_Project.Scripts.Core.Tower` | Tour centrale : défaite à sa mort, image selon ses PV (CentralTower, TowerDamageVisual) |
-| `Scripts/Core/Cheats` | `_Project.Scripts.Core.Cheats` | Raccourcis de test (NextPhaseCheat, InstantVictoryCheat) |
+| `Scripts/Core/Cheats` | `_Project.Scripts.Core.Cheats` | Raccourcis de test (NextPhaseCheat, InstantVictoryCheat, InstantVictoryButton) |
 | `Scripts/Cards` | `_Project.Scripts.Cards` | Base commune des cartes (CardData, CardContext, CardRarity) |
 | `Scripts/Cards/Draw` | `_Project.Scripts.Cards.Draw` | Tirage pondéré des cartes |
 | `Scripts/Cards/Choice` | `_Project.Scripts.Cards.Choice` | Écran de choix et affichage d'une carte (CardChoiceScreen, CardView) |

@@ -47,17 +47,26 @@ namespace _Project.Scripts.Audio
         [Tooltip("Jouée une fois à la défaite")]
         [SerializeField] private AudioClip _defeatJingle;
 
+        [Header("Pause")]
+        [Tooltip("Volume de la musique pendant la pause, en part du volume normal (0 : coupée, 1 : inchangée)")]
+        [SerializeField, Range(0f, 1f)] private float _pauseMusicVolume = 0.3f;
+
         [Header("Test")]
         [Tooltip("Effet joué par le menu « Test : jouer un effet » (clic droit sur le composant)")]
         [SerializeField] private AudioClip _testSfx;
+
+        private float _musicSourceVolume;
+        private float _musicLoopSourceVolume;
 
         private void Awake()
         {
             // La musique continue pendant la pause : seuls les effets se figent
             _musicSource.ignoreListenerPause = true;
+            _musicSourceVolume = _musicSource.volume;
             if (_musicLoopSource != null)
             {
                 _musicLoopSource.ignoreListenerPause = true;
+                _musicLoopSourceVolume = _musicLoopSource.volume;
             }
         }
 
@@ -140,6 +149,13 @@ namespace _Project.Scripts.Audio
         private void OnPauseChanged(bool isPaused)
         {
             AudioListener.pause = isPaused;
+
+            float factor = isPaused ? _pauseMusicVolume : 1f;
+            _musicSource.volume = _musicSourceVolume * factor;
+            if (_musicLoopSource != null)
+            {
+                _musicLoopSource.volume = _musicLoopSourceVolume * factor;
+            }
         }
 
         private void PlayWaveMusic()
