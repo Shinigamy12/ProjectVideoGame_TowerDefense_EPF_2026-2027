@@ -150,10 +150,13 @@ def sand_shape():
     return unary_union([beach] + lobes).difference(L.cliffs)
 
 def paint_ground(cv):
-    grass = texture(cv, (0.53, 0.74, 0.34), (0.40, 0.62, 0.27), (0.66, 0.82, 0.42), 3.5, 10, hatch=0.07)
+    grass = texture(cv, (0.76, 0.60, 0.28), (0.62, 0.50, 0.22), (0.88, 0.70, 0.36), 3.5, 10, hatch=0.07)
     # grandes nuances de prairie
     big = noise(cv.h, cv.w, 14 * PPT, 77, 2)[..., None]
     grass.rgb = np.clip(grass.rgb * (0.9 + 0.22 * big), 0, 1)
+    # plaques d'herbe sèche, ocre
+    dry = np.clip((noise(cv.h, cv.w, 6 * PPT, 78, 2) - 0.55) * 3, 0, 1)[..., None]
+    grass.rgb = grass.rgb * (1 - 0.55 * dry) + np.array((0.90, 0.52, 0.20)) * 0.55 * dry
     cv.c.set_source(cv.image(grass)); cv.c.paint()
 
 def paint_trails(cv):
@@ -161,8 +164,8 @@ def paint_trails(cv):
     trail = trail.difference(L.cliffs)
     # bord irrégulier
     trail = trail.buffer(0.15).simplify(0.05)
-    dirt = texture(cv, (0.70, 0.56, 0.36), (0.60, 0.46, 0.29), (0.80, 0.68, 0.47), 2.0, 20, hatch=0.08, geom=trail)
-    cv.fill(trail, (0.42, 0.55, 0.28, 0.35), jitter=0.06, seed=3)                     # herbe tassée autour
+    dirt = texture(cv, (0.56, 0.44, 0.32), (0.47, 0.36, 0.26), (0.66, 0.55, 0.42), 2.0, 20, hatch=0.08, geom=trail)
+    cv.fill(trail, (0.56, 0.42, 0.20, 0.35), jitter=0.06, seed=3)                     # herbe tassée autour
     cv.fill(trail.buffer(-0.18), cv.image(dirt), jitter=0.05, seed=4)
     for x, z in scatter(trail.buffer(-0.2), 3.0, 21):
         cv.disc(x, z, R.uniform(0.03, 0.07), (0.45, 0.36, 0.26, 0.7))
@@ -190,14 +193,20 @@ def paint_grass_details(cv, blocked):
         for k in range(R.integers(3, 6)):
             ang = math.radians(R.uniform(-35, 35))
             bx = x + R.uniform(-0.08, 0.08)
-            cv.line([(bx, z), (bx + math.sin(ang) * s * 0.6, z + math.cos(ang) * s)], 2.2, (0.26 * tone, 0.48 * tone, 0.19 * tone, 0.85))
+            cv.line([(bx, z), (bx + math.sin(ang) * s * 0.6, z + math.cos(ang) * s)], 2.2, (0.56 * tone, 0.40 * tone, 0.16 * tone, 0.85))
     # fleurs
-    for x, z in scatter(area, 0.55, 33):
-        col = [(0.98, 0.97, 0.92), (0.99, 0.86, 0.30), (0.93, 0.55, 0.62), (0.70, 0.62, 0.93)][R.integers(4)]
-        for k in range(5):
-            a = k * 2 * math.pi / 5
-            cv.disc(x + 0.06 * math.cos(a), z + 0.06 * math.sin(a), 0.045, (*col, 1))
-        cv.disc(x, z, 0.035, (0.95, 0.75, 0.2, 1))
+    for x, z in scatter(area, 0.12, 33):  # champignons
+        n = R.integers(1, 4)
+        for k in range(n):
+            mx, mz = x + R.uniform(-0.15, 0.15), z + R.uniform(-0.15, 0.15)
+            rr = R.uniform(0.07, 0.12)
+            red = R.random() < 0.5
+            cap = Point(mx, mz).buffer(rr)
+            cv.fill(affinity.translate(cap, 0.03, -0.03), (0, 0, 0, 0.2))
+            cv.fill(cap, (0.80, 0.22, 0.15, 1) if red else (0.66, 0.46, 0.28, 1)); cv.ink(cap, 1.4, seed=k, double=False)
+            if red:
+                for d in range(3): cv.disc(mx + R.uniform(-0.5, 0.5) * rr, mz + R.uniform(-0.5, 0.5) * rr, rr * 0.18, (1, 0.97, 0.9, 1))
+    paint_leaves(cv, area, 3.0, 34)
     # petits cailloux
     for x, z in scatter(area, 0.35, 35):
         p = L.blob(x, z, R.uniform(0.08, 0.16), R.uniform(0.06, 0.12), 0.2, 12, seed=int(x * 100 + z))
@@ -209,7 +218,7 @@ def paint_grass_details(cv, blocked):
 
 def paint_sand(cv, sand):
     tex = texture(cv, (0.91, 0.82, 0.60), (0.84, 0.73, 0.50), (0.96, 0.90, 0.72), 1.8, 40, hatch=0.05, grain=0.12, geom=sand)
-    cv.fill(sand.buffer(0.12), (0.62, 0.66, 0.36, 0.5), jitter=0.05, seed=8)
+    cv.fill(sand.buffer(0.12), (0.70, 0.56, 0.30, 0.5), jitter=0.05, seed=8)
     cv.fill(sand, cv.image(tex), jitter=0.04, seed=9)
     for x, z in scatter(sand, 4.0, 41):
         cv.disc(x, z, R.uniform(0.015, 0.035), (0.62, 0.52, 0.36, 0.6))
@@ -227,7 +236,7 @@ def paint_water(cv, water, seed=0):
     cv2.fillPoly(mask, [np.int32([np.subtract(cv.px(*q), (ox, oy)) for q in (p.exterior.coords)]) for p in (water.geoms if hasattr(water, 'geoms') else [water])], 255)
     dist = cv2.distanceTransform(mask, cv2.DIST_L2, 5) / PPT
     depth = np.clip(dist / 1.4, 0, 1)[..., None]
-    shallow, deep = np.array((0.49, 0.78, 0.86)), np.array((0.20, 0.47, 0.72))
+    shallow, deep = np.array((0.45, 0.70, 0.78)), np.array((0.17, 0.40, 0.62))
     rgb = shallow * (1 - depth) + deep * depth
     n = noise(h, w, 2.5 * PPT, seed + 50)[..., None]
     rgb = rgb * (0.92 + 0.16 * n)
@@ -242,6 +251,7 @@ def paint_water(cv, water, seed=0):
         cv.line(pts, 2.4, (0.92, 0.98, 1.0, R.uniform(0.45, 0.8)))
     for x, z in scatter(water.buffer(-0.25), 0.8, seed + 53):
         cv.disc(x, z, 0.03, (1, 1, 1, 0.8))
+    paint_leaves(cv, water.buffer(-0.3), 0.6, seed + 56, floating=True)
     # écume le long de la berge
     foam = water.buffer(-0.12)
     cv.path(foam, 0.03, seed + 54); cv.c.set_source_rgba(0.95, 0.99, 1, 0.7); cv.c.set_line_width(4.5)
@@ -252,7 +262,7 @@ def paint_pond_details(cv):
     for x, z in scatter(L.pond.buffer(-0.6), 0.45, 61, min_dist=0.7):  # nénuphars
         r = R.uniform(0.18, 0.3); a = R.uniform(0, 360)
         p = Point(x, z).buffer(r).difference(affinity.rotate(Polygon([(x, z), (x + r * 2, z - r * 0.4), (x + r * 2, z + r * 0.4)]), a, origin=(x, z)))
-        cv.fill(p, (0.36, 0.62, 0.28, 1)); cv.ink(p, 1.8, seed=int(x * 10), double=False)
+        cv.fill(p, (0.52, 0.58, 0.26, 1)); cv.ink(p, 1.8, seed=int(x * 10), double=False)
         if R.random() < 0.35: cv.disc(x + r * 0.2, z + r * 0.2, 0.08, (0.98, 0.75, 0.85, 1))
     ring = L.pond.exterior
     for t in np.linspace(0, 1, 40):  # roseaux
@@ -261,7 +271,7 @@ def paint_pond_details(cv):
         for k in range(R.integers(2, 5)):
             bx, bz = p.x + R.uniform(-0.25, 0.25), p.y + R.uniform(-0.25, 0.25)
             hgt = R.uniform(0.35, 0.6)
-            cv.line([(bx, bz), (bx + R.uniform(-0.08, 0.08), bz + hgt)], 2.4, (0.30, 0.48, 0.20, 1))
+            cv.line([(bx, bz), (bx + R.uniform(-0.08, 0.08), bz + hgt)], 2.4, (0.58, 0.52, 0.26, 1))
             if R.random() < 0.5:
                 cv.line([(bx, bz + hgt * 0.7), (bx, bz + hgt)], 5, (0.45, 0.30, 0.18, 1))
 
@@ -309,7 +319,7 @@ def boulders_in(cv, geom, seed, size=(0.6, 1.3), density=0.7, moss=True):
     pts.sort(key=lambda p: -p[1])  # du nord vers le sud : ceux du sud passent devant
     for i, (x, z) in enumerate(pts):
         rx = r.uniform(*size) / 2; rz = rx * r.uniform(0.7, 1.0)
-        b = L.blob(x, z, rx, rz, 0.22, 18, seed=seed * 100 + i, rot=r.uniform(0, 180)).intersection(geom.buffer(0.15))
+        b = L.blob(x, z, rx, rz, 0.22, 18, seed=seed * 100 + i, rot=r.uniform(0, 180)).intersection(geom.buffer(-0.04))
         if b.is_empty or b.area < 0.05: continue
         tone = r.uniform(-0.06, 0.06)
         cv.fill(b, (0.57 + tone, 0.53 + tone, 0.49 + tone, 1))
@@ -321,12 +331,12 @@ def boulders_in(cv, geom, seed, size=(0.6, 1.3), density=0.7, moss=True):
             cv.line([(x - rx * 0.3, z + rz * 0.2), (x, z - rz * 0.1), (x + rx * 0.15, z - rz * 0.4)], 1.4, (*INK, 0.7))
         if moss and r.random() < 0.35:
             m = L.blob(x - rx * 0.2, z + rz * 0.35, rx * 0.45, rz * 0.3, 0.3, 14, seed=i).intersection(b)
-            cv.fill(m, (0.42, 0.60, 0.27, 0.9))
+            cv.fill(m, (0.55, 0.56, 0.26, 0.9))
         cv.ink(b, 2.2, seed=seed + i, double=False)
     cv.ink(geom, 3.6, seed=seed + 7)
 
 def paint_pass(cv, geom, seed):
-    dirt = texture(cv, (0.72, 0.60, 0.42), (0.62, 0.50, 0.34), (0.82, 0.72, 0.54), 1.2, seed, hatch=0.08, grain=0.1, geom=geom)
+    dirt = texture(cv, (0.58, 0.48, 0.36), (0.49, 0.40, 0.30), (0.68, 0.59, 0.47), 1.2, seed, hatch=0.08, grain=0.1, geom=geom)
     cv.fill(geom, cv.image(dirt), jitter=0.03, seed=seed)
     for x, z in scatter(geom, 3.5, seed + 1):
         p = L.blob(x, z, R.uniform(0.05, 0.13), R.uniform(0.04, 0.1), 0.2, 10, seed=int(x * 50 + z * 7))
@@ -350,25 +360,44 @@ def paint_canopy(cv, trees, seed, bush=False):
         shapes.append((x, z, rad, unary_union(lobes + [Point(x, z).buffer(rad * 0.7)])))
     shapes.sort(key=lambda s: -s[1])
     for x, z, rad, s in shapes:  # ombres
-        cv.fill(affinity.translate(s, rad * 0.35, -rad * 0.45), (0.05, 0.12, 0.03, 0.30))
-    green = (0.30, 0.55, 0.24) if not bush else (0.36, 0.60, 0.27)
+        cv.fill(affinity.translate(s, rad * 0.35, -rad * 0.45), (0.12, 0.08, 0.03, 0.30))
     for i, (x, z, rad, s) in enumerate(shapes):
-        cv.fill(s, (*green, 1), jitter=0.01)
+        base, shade, light = AUTUMN[r.integers(len(AUTUMN))]
+        cv.fill(s, (*base, 1), jitter=0.01)
         dark = s.difference(affinity.translate(s, -rad * 0.18, rad * 0.22))
-        cv.fill(dark, (0.18, 0.38, 0.15, 0.55))
+        cv.fill(dark, (*shade, 0.6))
         for k in range(int(5 + rad * 6)):  # touffes de feuilles claires
             a = r.uniform(0, 2 * math.pi); d = r.uniform(0, rad * 0.6)
             lx, lz = x - rad * 0.15 + d * math.cos(a), z + rad * 0.15 + d * math.sin(a)
             leaf = Point(lx, lz).buffer(rad * r.uniform(0.18, 0.3)).intersection(s)
-            cv.fill(leaf, (0.48, 0.72, 0.33, 0.75))
-            cv.ink(leaf, 1.3, (0.12, 0.28, 0.10, 0.5), seed=k, double=False)
+            cv.fill(leaf, (*light, 0.75))
+            cv.ink(leaf, 1.3, (*shade, 0.6), seed=k, double=False)
         if not bush:
-            cv.disc(x - rad * 0.2, z + rad * 0.25, rad * 0.12, (0.62, 0.84, 0.45, 0.8))
-        if bush and r.random() < 0.4:
-            for k in range(4):
-                a = r.uniform(0, 2 * math.pi)
-                cv.disc(x + rad * 0.5 * math.cos(a), z + rad * 0.5 * math.sin(a), 0.05, (0.85, 0.15, 0.2, 1))
+            cv.disc(x - rad * 0.2, z + rad * 0.25, rad * 0.12, (min(1, light[0] + 0.1), min(1, light[1] + 0.1), min(1, light[2] + 0.1), 0.8))
         cv.ink(s, 2.8 if not bush else 2.2, seed=seed + i)
+
+# base, ombre, lumière
+AUTUMN = [
+    ((0.88, 0.50, 0.16), (0.55, 0.25, 0.08), (0.97, 0.70, 0.30)),   # orange
+    ((0.78, 0.24, 0.14), (0.46, 0.12, 0.07), (0.92, 0.42, 0.24)),   # rouge
+    ((0.90, 0.72, 0.22), (0.58, 0.42, 0.10), (0.98, 0.86, 0.42)),   # jaune
+    ((0.62, 0.42, 0.20), (0.36, 0.22, 0.10), (0.80, 0.58, 0.32)),   # brun
+    ((0.50, 0.56, 0.24), (0.28, 0.34, 0.12), (0.66, 0.70, 0.34)),   # encore vert
+]
+LEAF_COLORS = [(0.90, 0.48, 0.14), (0.80, 0.24, 0.12), (0.92, 0.72, 0.22), (0.62, 0.40, 0.18), (0.86, 0.36, 0.12)]
+
+def paint_leaves(cv, area, per_tile, seed, floating=False):
+    """Feuilles mortes éparpillées : une petite amande avec sa nervure."""
+    r = np.random.default_rng(abs(int(seed)))
+    for x, z in scatter(area, per_tile, seed):
+        size = r.uniform(0.07, 0.13); a = r.uniform(0, 180)
+        leaf = affinity.rotate(affinity.scale(Point(x, z).buffer(size), 1.0, 0.5), a, origin=(x, z))
+        col = LEAF_COLORS[r.integers(len(LEAF_COLORS))]
+        if floating:
+            cv.fill(affinity.translate(leaf, 0.04, -0.04), (0.05, 0.15, 0.25, 0.3))
+        cv.fill(leaf, (*col, 0.95))
+        ca, sa = math.cos(math.radians(a)), math.sin(math.radians(a))
+        cv.line([(x - ca * size * 0.8, z - sa * size * 0.8), (x + ca * size * 0.8, z + sa * size * 0.8)], 1.0, (*INK, 0.45))
 
 def tree_groups():
     """Regroupe les arbres qui se touchent : chaque bois est peint d'un bloc."""
@@ -399,9 +428,11 @@ def render(x0, z0, x1, z1):
     for i, g in enumerate(L.gravel.geoms if hasattr(L.gravel, 'geoms') else [L.gravel]):
         if cv.visible(g): paint_gravel(cv, g, 400 + i)
     for i, g in enumerate(L.cliffs.geoms if hasattr(L.cliffs, 'geoms') else [L.cliffs]):
-        if cv.visible(g): boulders_in(cv, g, 500 + i, size=(0.9, 1.9), density=1.0)
+        if cv.visible(g): boulders_in(cv, g, 500 + i, size=(0.9, 1.9), density=1.5)
     for i, g in enumerate(L.ROCKS):
         if cv.visible(g): boulders_in(cv, g, 600 + i, size=(1.2, 2.4), density=0.5)
+    under = unary_union([Point(x, z).buffer(r + 1.2) for x, z, r in L.TREES]).difference(obstacles().buffer(0.1))
+    paint_leaves(cv, under.intersection(cv.view), 9.0, 801)
     for i, grp in enumerate(tree_groups()):
         if any(cv.visible(Point(x, z).buffer(r)) for x, z, r in grp): paint_canopy(cv, grp, 700 + i)
     return cv

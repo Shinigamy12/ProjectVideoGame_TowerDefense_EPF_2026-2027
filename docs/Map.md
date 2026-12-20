@@ -35,7 +35,7 @@ Le plan ci-dessus montre la grille, les cases bloquées (brun : infranchissable,
 | Bois et bosquets | Forêt au nord-est, bois au nord, au nord-ouest, à l'ouest et à l'est, bosquets au sud et dans les coins | Infranchissable |
 | Tas de gravier | Vers (29, 21), (62, 23) et (46, 40) | Non constructible |
 
-Purement décoratifs (on peut construire dessus) : sentiers de terre des cols vers la tour, place pavée, plages de sable le long de l'eau, buissons, fleurs, cailloux.
+Purement décoratifs (on peut construire dessus) : sentiers de terre des cols vers la tour, place pavée, plages de sable le long de l'eau, buissons, feuilles mortes, champignons, cailloux.
 
 **Zones de la grille** : 191 zones rectangulaires (`GridComponent`, *Blocked Zones*), produites par le générateur (§5) et saisies dans les scènes `Game`, `Test_Game` et `Tutorial`. Elles ne se superposent pas. On ne les modifie pas à la main : on change le plan dans le générateur, puis on réexporte.
 
@@ -61,7 +61,7 @@ Calculés avec la même règle que `EnemyPathfinder` (8 directions, diagonale à
 ## 4. Construction dans Unity
 
 - **Sol** `MapGround` : le sprite `Sprites/Map_Ground_V2` (5 888 × 3 840 px, 64 px par case comme les sprites des ennemis et des défenses, *Max Size* 8192), posé à plat sur le sol (rotation X 90°, Y = 0,02, *Order in Layer* −100, pour passer sous les ennemis et les défenses). Même taille dans le monde que l'ancien sol (92 × 60 unités) : rien d'autre à régler.
-- **Décor** : tout est peint sur ce sol, dans le style crayonné des sprites (contour encré, hachures, ombres portées vers le bas à droite), sans sprite de décor ([Conventions, section 11](Conventions.md#11-zones-bloquées)). Pas de post-processing.
+- **Décor** : ambiance d'automne (arbres orange, rouges, jaunes et bruns, herbe orangée avec des plaques sèches plus vives, sentiers et cols en terre brune pour rester lisibles, feuilles mortes au sol et sur l'eau, champignons). Tout est peint sur ce sol, dans le style crayonné des sprites (contour encré, hachures, ombres portées vers le bas à droite), sans sprite de décor ([Conventions, section 11](Conventions.md#11-zones-bloquées)). Pas de post-processing.
 - **Ancien sol** : `Sprites/Map_Ground` (plan en aplats, 16 px par case) reste dans le projet, mais ses zones bloquées ne correspondent plus à la grille.
 
 ## 5. Modifier la map : le générateur
@@ -70,7 +70,7 @@ Le plan, la peinture et les zones viennent de scripts Python dans `Tools/MapGene
 
 - `layout.py` : le plan. Chaque élément est une forme en cases (rivière et affluent : courbes à largeur variable ; falaises ; cols ; ponts placés sur la rivière ; rochers ; mare ; arbres ; gravier ; sentiers). Il convertit les formes en cases, les cases en rectangles, et calcule les chemins. `python layout.py` affiche le nombre de zones, les cases inaccessibles (doit être 0) et les longueurs de chemin.
 - `plan.py` : écrit `plan_v2.png`, le plan du haut de ce document.
-- `paint.py` : peint le sol. `python paint.py 0 0 92 60 Map_Ground_V2.png` pour la map entière (environ 15 s), ou une fenêtre en cases pour essayer un réglage.
+- `paint.py` : peint le sol. Les couleurs d'automne sont regroupées en haut des fonctions (`AUTUMN` pour les feuillages, `LEAF_COLORS` pour les feuilles mortes, textures de l'herbe dans `paint_ground`). `python paint.py 0 0 92 60 Map_Ground_V2.png` pour la map entière (environ 15 s), ou une fenêtre en cases pour essayer un réglage.
 - `export_zones.py` : écrit `zones.json`, la liste des zones (position, taille, type) à saisir dans la grille des trois scènes.
 
 **Après un changement du plan** : relancer `layout.py` (0 case inaccessible), `plan.py`, `paint.py` et `export_zones.py`, remplacer `Sprites/Map_Ground_V2.png` et `docs/map_design.png`, saisir les nouvelles zones dans `Game`, `Test_Game` et `Tutorial`, et mettre à jour ce document. L'image du sol et les zones doivent toujours changer ensemble.
