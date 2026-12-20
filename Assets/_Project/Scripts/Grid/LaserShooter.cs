@@ -10,7 +10,7 @@ namespace _Project.Scripts.Grid
     {
         [Header("Salve")]
         [Tooltip("Nombre maximum d'ennemis touchés par salve (un laser par ennemi)")]
-        [SerializeField, Min(1)] private int _maxTargets = 20;
+        [SerializeField, Min(1)] private int _maxTargets = 10;
 
         [Tooltip("Point de départ des lasers (objet enfant vide). Vide : centre de la défense")]
         [SerializeField] private Transform _firePoint;

@@ -14,57 +14,62 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Enemies.WaveData
   _groups:
   - _enemy: {fileID: 11400000, guid: 2459dd2620799bf418714391f6ae249a, type: 2}
-    _count: 8
+    _count: 10
     _startDelay: 2.5
     _spawnInterval: 0
     _isGrouped: 1
   - _enemy: {fileID: 11400000, guid: 2459dd2620799bf418714391f6ae249a, type: 2}
-    _count: 8
+    _count: 10
     _startDelay: 7.4
     _spawnInterval: 0
     _isGrouped: 1
   - _enemy: {fileID: 11400000, guid: 2459dd2620799bf418714391f6ae249a, type: 2}
-    _count: 8
+    _count: 10
     _startDelay: 12.3
     _spawnInterval: 0
     _isGrouped: 1
   - _enemy: {fileID: 11400000, guid: 2459dd2620799bf418714391f6ae249a, type: 2}
-    _count: 8
+    _count: 10
     _startDelay: 17.2
     _spawnInterval: 0
     _isGrouped: 1
   - _enemy: {fileID: 11400000, guid: 2459dd2620799bf418714391f6ae249a, type: 2}
-    _count: 8
+    _count: 10
     _startDelay: 22.1
     _spawnInterval: 0
     _isGrouped: 1
   - _enemy: {fileID: 11400000, guid: 883b25eea67b90e418559dea53969d7b, type: 2}
-    _count: 13
+    _count: 17
     _startDelay: 0
     _spawnInterval: 1.2
     _isGrouped: 1
   - _enemy: {fileID: 11400000, guid: 883b25eea67b90e418559dea53969d7b, type: 2}
-    _count: 12
+    _count: 16
     _startDelay: 4.9
     _spawnInterval: 1.3
     _isGrouped: 1
   - _enemy: {fileID: 11400000, guid: 4ddb335850fe4ab458afde0861128262, type: 2}
-    _count: 6
+    _count: 8
     _startDelay: 0
     _spawnInterval: 2.9
     _isGrouped: 1
   - _enemy: {fileID: 11400000, guid: 4ddb335850fe4ab458afde0861128262, type: 2}
-    _count: 6
+    _count: 8
     _startDelay: 4.9
     _spawnInterval: 2.9
     _isGrouped: 1
   - _enemy: {fileID: 11400000, guid: 584efc87a70ce5c48a3de3d2721959f5, type: 2}
-    _count: 4
+    _count: 5
     _startDelay: 7.4
     _spawnInterval: 3.4
     _isGrouped: 0
   - _enemy: {fileID: 11400000, guid: 584efc87a70ce5c48a3de3d2721959f5, type: 2}
-    _count: 4
+    _count: 5
     _startDelay: 10.8
     _spawnInterval: 3.4
     _isGrouped: 0
+  - _enemy: {fileID: 11400000, guid: 92510d80879df1b45a4482ec0176d80a, type: 2}
+    _count: 8
+    _startDelay: 6
+    _spawnInterval: 2
+    _isGrouped: 1

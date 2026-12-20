@@ -258,14 +258,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Enemies.EnemySummoner
   _groups:
   - _type: {fileID: 11400000, guid: 7865a9b24bef44678d6eefbc2c30342b, type: 2}
-    _minCount: 5
-    _maxCount: 5
-  - _type: {fileID: 11400000, guid: 883b25eea67b90e418559dea53969d7b, type: 2}
-    _minCount: 10
-    _maxCount: 10
+    _minCount: 3
+    _maxCount: 3
   _interval: 10
   _radius: 4
-  _maxAlive: 0
+  _maxAlive: 3
   _pauseBefore: 0.75
   _pauseAfter: 0.75
 --- !u!114 &6542339147607012676

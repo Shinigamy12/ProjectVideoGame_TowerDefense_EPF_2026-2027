@@ -51,7 +51,7 @@ Une sous-classe de `Weapon` par arme, avec son prefab (`Prefabs/Weapons/Weapon_<
 
 **Rôle** : sous-classe en ligne droite de [`Projectile`](Combat.md#projectile), dans `Scripts/Weapons`, utilisée par les armes de la sorcière.
 
-**API publique** : lancement : `Launch(AttackComponent, direction, multiplicateur de vitesse)`. Direction fixe, à plat (la hauteur ne change pas). L'impact est cherché par un `SphereCast` entre la position de l'image précédente et la nouvelle, sur les layers réglés dans Target Layers (`Enemy`) : un tir rapide ne traverse pas une cible entre deux images. Sans rien toucher, il disparaît au bout de Max Life Time, qui sert de portée.
+**API publique** : lancement : `Launch(AttackComponent, direction, multiplicateur de vitesse)`. `StraightProjectile.LaunchSpread(prefab, origine, attaque, direction, nombre, angle, tourné vers la direction, multiplicateurs)` lance plusieurs tirs en éventail centré sur la direction, avec l'angle donné entre deux tirs voisins (un seul tir : droit vers la souris) ; c'est par lui que tirent la baguette, ses variations foudre et eau, le Desert Eagle et la boule de feu, qui ont chacun leur Spread Angle. Direction fixe, à plat (la hauteur ne change pas). L'impact est cherché par un `SphereCast` entre la position de l'image précédente et la nouvelle, sur les layers réglés dans Target Layers (`Enemy`) : un tir rapide ne traverse pas une cible entre deux images. Sans rien toucher, il disparaît au bout de Max Life Time, qui sert de portée.
 
 **Réglages** :
 - Hit Radius, 0,3 par défaut.
@@ -68,7 +68,7 @@ Une sous-classe de `Weapon` par arme, avec son prefab (`Prefabs/Weapons/Weapon_<
 
 **Rôle** : `MagicWand`, arme de départ. À chaque `TryUse`, un tir `StraightProjectile` part vers la souris depuis le point de tir (`Fire Point`, vide = position de l'arme) et s'arrête au premier ennemi touché. Après le choix d'une variation, c'est le mode de la variation qui tire (voir ci-dessous).
 
-**Réglages** : le prefab du tir et le point de tir ; dégâts (15) et cadence (0,4 s) dans son `AttackComponent`. Stats améliorables : dégâts, cadence (base `Weapon`) et vitesse du tir (`ProjectileSpeed`, lue à chaque tir : vitesse du prefab × (1 + bonus)). Prefabs : `Weapon_MagicWand` et son tir `Projectile_MagicWand`.
+**Réglages** : le prefab du tir et le point de tir ; dégâts (15) et cadence (0,4 s) dans son `AttackComponent`. Stats améliorables : dégâts, cadence (base `Weapon`), nombre de tirs (`ProjectileCount` : +1 tir par amélioration, en éventail centré sur la souris, Spread Angle degrés entre deux tirs voisins, 10 par défaut ; `Weapon.ProjectileCount` donne le total) et vitesse du tir (`ProjectileSpeed`, lue à chaque tir : vitesse du prefab × (1 + bonus)). Prefabs : `Weapon_MagicWand` et son tir `Projectile_MagicWand`.
 
 **Pièges** : souris juste sous la sorcière : pas de tir, le cooldown n'est pas consommé.
 
@@ -83,7 +83,7 @@ Une sous-classe de `Weapon` par arme, avec son prefab (`Prefabs/Weapons/Weapon_<
 - **Lumière** (`WandBeamMode`) : dégâts × 0,3, cooldown × 0,25. Rayon continu de Length (10) cases × (1 + bonus `ProjectileSpeed` : la vitesse du tir allonge le rayon) sur Width (0,4) case vers la souris, tant que l'attaque est maintenue : le visuel (`Effect_WandLight`, carré couché à plat étiré comme celui du bâton) suit la souris à chaque image (`Aim`), et à chaque fin de cooldown tous les ennemis traversés sont touchés (`Physics.OverlapBox`). Le visuel est créé une fois puis déplacé ; il se cache 0,1 s (temps réel) après le dernier `Aim` : attaque relâchée, autre arme, pause.
 - **Ombre** (`WandZoneMode`) : cooldown × 4. Envoie depuis la sorcière, vers la souris, une zone `Effect_WandShadow` (composant `BlackHole`, comme le livre, avec une vitesse : `BlackHole.SetVelocity`) de Radius (2 cases), qui avance comme un projectile à Speed (5) cases/s × (1 + bonus `ProjectileSpeed`), traverse les ennemis, reste Duration (2,5) s et blesse tous les ennemis du cercle toutes les Tick Interval (0,25) s. Portée : vitesse × durée (12,5 cases).
 - **Eau** (`WandProjectileMode`) : dégâts × 1,5, cooldown × 2,5. Vague `Projectile_WandWater`, large (Hit Radius 1,2, visuel élargi en conséquence), plus lente (vitesse 9) et qui traverse les ennemis (Max Hits 99, chacun touché une fois). Case Is Flat On Ground cochée : le tir part au ras du sol et sa racine est tournée vers la direction du tir ; son `Visual` est couché à plat (rotation X 90, Y = 0,3) et le sprite est dessiné pointé vers le haut de l'image. L'éclair, lui, reste debout avec `ProjectileFacing`.
-- Les modes de tir gardent le bonus de vitesse du tir (`ProjectileSpeed`) ; pour la lumière, il allonge le rayon. Sprites provisoires : `WandLightning_Placeholder`, `WandWave_Placeholder`, `WandShadow_Placeholder`, `WandLightBeam_Placeholder`.
+- Les modes de tir gardent le bonus de vitesse du tir (`ProjectileSpeed`) ; pour la lumière, il allonge le rayon. Toutes les variations gardent aussi le nombre de tirs (`ProjectileCount`), en éventail centré sur la souris (Spread Angle de chaque mode, 10° par défaut, réglé sur `WandVariationMode` ; `SpreadDirection` donne la direction de chaque tir) : plusieurs éclairs ou vagues, plusieurs zones d'ombre, et pour la lumière plusieurs rayons (un visuel par rayon ; chaque rayon touche ses ennemis, donc un ennemi traversé par deux rayons, près de la sorcière, est touché deux fois). Sprites provisoires : `WandLightning_Placeholder`, `WandWave_Placeholder`, `WandShadow_Placeholder`, `WandLightBeam_Placeholder`.
 
 **Pièges** : vague d'eau : debout et orientée par `ProjectileFacing`, la vague passait en partie sous le sol selon la direction (d'où Is Flat On Ground).
 
@@ -99,11 +99,11 @@ Une sous-classe de `Weapon` par arme, avec son prefab (`Prefabs/Weapons/Weapon_<
 
 **Rôle** : `Fireball`. Tir `StraightProjectile` vers la souris qui explose au premier ennemi touché (Explosion Radius du prefab : 2 cases) et touche tous les ennemis de la zone. Sans impact, il file au loin et disparaît. Dégâts et cadence moyens.
 
-**Réglages** : stats améliorables : dégâts, cadence, rayon d'explosion (`ExplosionRadius`) et vitesse du tir. Prefabs : `Weapon_Fireball`, `Projectile_Fireball` et le visuel `Explosion_Fireball`.
+**Réglages** : stats améliorables : dégâts, cadence, rayon d'explosion (`ExplosionRadius`), nombre de boules (`ProjectileCount` : +1 boule par amélioration, en éventail, Spread Angle de 15° par défaut) et vitesse du tir. Prefabs : `Weapon_Fireball`, `Projectile_Fireball` et le visuel `Explosion_Fireball`.
 
 ## Hache de glace
 
-**Rôle** : `IceAxe`. Chaque coup inflige ses dégâts à tous les ennemis d'un cercle centré sur la sorcière (Radius, 2,5 cases), sans viser avec la souris. Le coup part même sans ennemi dans le cercle et consomme le cooldown. Dégâts et cadence moyens.
+**Rôle** : `IceAxe`. Chaque coup inflige ses dégâts à tous les ennemis d'un cercle centré sur la sorcière (Radius, 3,5 cases), sans viser avec la souris. Le coup part même sans ennemi dans le cercle et consomme le cooldown. Gros dégâts (30), cadence lente (1,5 s).
 
 **Réglages** : stats améliorables : dégâts, cadence et portée (`Range` : rayon × (1 + bonus)). Visuel facultatif (Hit Effect, disque d'une case de diamètre agrandi au diamètre de la zone). Prefabs : `Weapon_IceAxe` et le visuel `Effect_IceAxe`.
 
@@ -131,7 +131,7 @@ Une sous-classe de `Weapon` par arme, avec son prefab (`Prefabs/Weapons/Weapon_<
 
 ## Bâton magique
 
-**Rôle** : `MagicStaff`. Gros rayon large et instantané, de la sorcière vers la souris (Length : 120 cases, il traverse toute la map d'où que parte la sorcière ; Width : 4 cases ; cooldown 4 s). Ce n'est pas un projectile : tous les ennemis dont le collider touche le rectangle du rayon (`Physics.OverlapBox`) sont touchés en une fois. Le coup part même sans ennemi. Dégâts forts, long cooldown.
+**Rôle** : `MagicStaff`. Gros rayon large et instantané, de la sorcière vers la souris (Length : 120 cases, il traverse toute la map d'où que parte la sorcière ; Width : 6 cases ; dégâts 120, cooldown 8 s). Ce n'est pas un projectile : tous les ennemis dont le collider touche le rectangle du rayon (`Physics.OverlapBox`) sont touchés en une fois. Le coup part même sans ennemi. Dégâts forts, long cooldown.
 
 **Réglages** : stats améliorables : dégâts, cadence et largeur (`Width` : largeur × (1 + bonus) ; le rayon traverse déjà la map, la longueur ne s'améliore pas). Visuel facultatif (Beam Effect, carré d'une case couché à plat, étiré à la taille du rayon et tourné vers la souris, affiché Beam Effect Duration secondes, réglé sur la durée de son son ; `SpriteFadeOut` sur la racine de l'effet l'efface en fondu sur ses Fade Duration dernières secondes ; son enfant `Visual` est à Y = 0,3 : plus bas, le sol recouvre la bande par endroits, en rayures). Prefabs : `Weapon_MagicStaff` et le visuel `Effect_MagicStaff` (sprite `Beam_Placeholder`).
 
@@ -159,7 +159,7 @@ Une sous-classe de `Weapon` par arme, avec son prefab (`Prefabs/Weapons/Weapon_<
 
 ## Tornade
 
-**Rôle** : `Tornado`. Crée une zone (`TornadoZone`, `Scripts/Weapons`) à la position de la souris, qui attire vers son centre tous les ennemis de son cercle (Radius : 3 cases) pendant Duration secondes (2), à Pull Speed cases par seconde (8), y compris ceux qui attaquent la tour ou un mur. Aucun dégât, long cooldown. Les ennemis sont déplacés par `EnemyMovement.PullTowards` ([Ennemis](Enemies.md#déplacement)), sans jamais entrer dans un mur, une zone infranchissable ni la base de la tour, et reprennent leur chemin dès que la tornade s'arrête. Un ennemi mort (animation de mort) n'est pas déplacé. Le temps de la zone suit `Time.deltaTime` : la pause et le choix des cartes la figent. Le coup part même sans ennemi.
+**Rôle** : `Tornado`. Crée une zone (`TornadoZone`, `Scripts/Weapons`) à la position de la souris, qui attire vers son centre tous les ennemis de son cercle (Radius : 4,5 cases) pendant Duration secondes (2), à Pull Speed cases par seconde (8), y compris ceux qui attaquent la tour ou un mur. Aucun dégât, long cooldown. Les ennemis sont déplacés par `EnemyMovement.PullTowards` ([Ennemis](Enemies.md#déplacement)), sans jamais entrer dans un mur, une zone infranchissable ni la base de la tour, et reprennent leur chemin dès que la tornade s'arrête. Un ennemi mort (animation de mort) n'est pas déplacé. Le temps de la zone suit `Time.deltaTime` : la pause et le choix des cartes la figent. Le coup part même sans ennemi.
 
 **Réglages** : stats améliorables : cadence et rayon (`ExplosionRadius` : rayon × (1 + bonus)) seulement (plus de dégâts ni de durée sur les cartes). `Range` (durée × (1 + bonus)) reste lu par l'arme. Visuel : le prefab de la zone fait une case de diamètre, agrandi au diamètre de la zone ; son enfant `Visual` (couché à plat, Y = 0,3) tourne sur lui-même (Spin Speed). Prefabs : `Weapon_Tornado` et la zone `Effect_Tornado` (sprite `Tornado_Placeholder`).
 
@@ -167,7 +167,7 @@ Une sous-classe de `Weapon` par arme, avec son prefab (`Prefabs/Weapons/Weapon_<
 
 ## Gant de l'infini
 
-**Rôle** : `InfinityGauntlet`. Tue la moitié des ennemis en vie (Kill Fraction : 0,5, arrondi au supérieur), choisis au hasard, sauf les boss (`EnemyData.IsBoss`). Les ennemis sont cherchés dans un rayon de Search Radius (120 cases : tout le plateau) autour de la sorcière, sur le layer `Enemy`. Chaque victime reçoit des dégâts égaux à ses PV restants : `Died` part comme pour une mort normale (vague, score, animation de mort). La souris ne sert pas à viser. Le coup part même sans ennemi. Long cooldown (30 s).
+**Rôle** : `InfinityGauntlet`. Tue la moitié des ennemis en vie (Kill Fraction : 0,5, arrondi au supérieur), choisis au hasard, sauf les boss (`EnemyData.IsBoss`). Les ennemis sont cherchés dans un rayon de Search Radius (120 cases : tout le plateau) autour de la sorcière, sur le layer `Enemy`. Chaque victime reçoit des dégâts égaux à ses PV restants : `Died` part comme pour une mort normale (vague, score, animation de mort). La souris ne sert pas à viser. Le coup part même sans ennemi. Long cooldown (45 s).
 
 **Réglages** : seule stat améliorable : la cadence. Pas de visuel pour l'instant. Prefab : `Weapon_InfinityGauntlet`.
 

@@ -217,7 +217,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0eac824acea423cb85c902c2a285474, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Grid.LaserShooter
-  _maxTargets: 20
+  _maxTargets: 10
   _firePoint: {fileID: 5222942683265670011}
   _beamPrefab: {fileID: 8042873643645474229, guid: 1ffa8b6aa3e044f49999e7bf986be3ba, type: 3}
   _beamDuration: 0.15
