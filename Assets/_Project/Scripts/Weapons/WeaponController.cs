@@ -1,6 +1,6 @@
+using _Project.Scripts.Core.Input;
 using _Project.Scripts.Core.Placement;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
 namespace _Project.Scripts.Weapons
@@ -82,7 +82,7 @@ namespace _Project.Scripts.Weapons
                 return;
             }
 
-            if (!isAttackPressed || IsPointerOverUI()) return;
+            if (!isAttackPressed || InteractiveUi.IsPointerOver(_pointAction.action.ReadValue<Vector2>())) return;
 
             Weapon weapon = _inventory.ActiveWeapon;
             if (weapon == null || Time.timeScale <= 0f || !TryGetAimPoint(out Vector3 aimPoint)) return;
@@ -105,9 +105,6 @@ namespace _Project.Scripts.Weapons
             aimPoint = default;
             return false;
         }
-
-        private static bool IsPointerOverUI() =>
-            EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
 
         // Pas de changement d'arme quand le jeu est figé (pause, tirage, fin de partie)
         private static bool CanSwitchWeapon => Time.timeScale > 0f;

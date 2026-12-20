@@ -87,6 +87,7 @@ Chaque tâche ajoute sa ligne ici, sous l'epic du ticket (Conventions, section 1
 - SCRUM-201 Piège à pics → [Defenses.md, Pièges](architecture/Defenses.md#pièges)
 - SCRUM-202 Lanceur de bombe magique → [Defenses.md, Pièges](architecture/Defenses.md#pièges)
 - SCRUM-203 Tour laser (légendaire) → [Defenses.md, Tour laser](architecture/Defenses.md#tour-laser)
+- SCRUM-209 Tour transparente quand une défense est cachée derrière (élargi à tous les éléments) → [Build.md, Transparence](architecture/Build.md#transparence-occlusionfader)
 
 ## SCRUM-57 Boucle de jeu
 
@@ -139,6 +140,7 @@ Chaque tâche ajoute sa ligne ici, sous l'epic du ticket (Conventions, section 1
 
 ## SCRUM-73 HUD en jeu
 
+- SCRUM-101 Habillage graphique du HUD → [UI.md, HUD](architecture/UI.md#hud)
 - SCRUM-142 Affichage des PV de la tour → [UI.md, Jauge des PV de la tour, TowerHealthBar](architecture/UI.md#jauge-des-pv-de-la-tour-towerhealthbar)
 - SCRUM-143 Affichage de la manche, de la phase et du bouton « Lancer la vague » → [UI.md, Manche, phase et bouton « Lancer la vague », RoundPhaseHud](architecture/UI.md#manche-phase-et-bouton--lancer-la-vague--roundphasehud)
 - SCRUM-144 Affichage du score et du highscore → [UI.md, Score et record, ScoreHud](architecture/UI.md#score-et-record-scorehud)

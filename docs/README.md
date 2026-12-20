@@ -32,7 +32,7 @@ Les documents techniques ne citent pas Jira : pour savoir quel ticket a produit 
 | [UI](architecture/UI.md) | HUD, menu pause, écran de fin de partie, menu principal, écran de chargement, paramètres | `Scripts/UI`, `Scripts/Core/Settings` |
 | [Score](architecture/Score.md) | Score de la partie et meilleurs scores | `Scripts/Core/Score` |
 | [Audio](architecture/Audio.md) | Mixer, AudioManager, musique et volumes, lecteur d'effets, sons des objets, des events et des boutons, liste des sons | `Scripts/Audio` |
-| [Build](architecture/Build.md) | Scènes de jeu, panneau de cheat, cadrage, build Windows | `Scripts/Core/Display` |
+| [Build](architecture/Build.md) | Scènes de jeu, panneau de cheat, cadrage, transparence des objets qui en cachent d'autres, build Windows | `Scripts/Core/Display` |
 
 ## Vue d'ensemble
 

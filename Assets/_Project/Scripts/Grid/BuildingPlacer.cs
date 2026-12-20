@@ -1,8 +1,8 @@
 using System;
 using _Project.Scripts.Core;
+using _Project.Scripts.Core.Input;
 using _Project.Scripts.Core.Placement;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
 namespace _Project.Scripts.Grid
@@ -167,7 +167,7 @@ namespace _Project.Scripts.Grid
                 return;
             }
 
-            if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+            if (InteractiveUi.IsPointerOver(_pointer.ScreenPosition))
             {
                 return;
             }
