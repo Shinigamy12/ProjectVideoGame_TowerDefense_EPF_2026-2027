@@ -80,7 +80,7 @@ Chaque tâche ajoute sa ligne ici, sous l'epic du ticket (Conventions, section 1
 - SCRUM-131 Comportement des défenses (portée, ciblage, tir) → [Defenses.md, Tir des défenses](architecture/Defenses.md#tir-des-défenses) ; [Defenses.md, HomingProjectile, projectile guidé](architecture/Defenses.md#homingprojectile-projectile-guidé)
 - SCRUM-132 Implémentation de l'interface bâtiment partagée → [Grid.md, Mode construction](architecture/Grid.md#mode-construction)
 - SCRUM-168 PV et destruction des murs → [Defenses.md, Defense](architecture/Defenses.md#defense) ; [Enemies.md, Chemin bloqué : attaque du mur le plus proche](architecture/Enemies.md#chemin-bloqué--attaque-du-mur-le-plus-proche)
-- SCRUM-180 Zones bloquées réglables dans l'Inspector de la grille → [Grid.md, Grille](architecture/Grid.md#grille) ; [Map.md, 2. Zones bloquées](Map.md#2-zones-bloquées)
+- SCRUM-180 Zones bloquées réglables dans l'Inspector de la grille → [Grid.md, Grille](architecture/Grid.md#grille) ; [Map.md, 2. Éléments et zones bloquées](Map.md#2-éléments-et-zones-bloquées)
 - SCRUM-198 Création des défenses restantes (archer, sorcier, laser, bombe, pics) → [Defenses.md, Liste des défenses](architecture/Defenses.md#liste-des-défenses) ; [Defenses.md, Prefabs](architecture/Defenses.md#prefabs)
 - SCRUM-199 Tour d'archer magique → [Defenses.md, Prefabs](architecture/Defenses.md#prefabs)
 - SCRUM-200 Tour de sorcier → [Defenses.md, Prefabs](architecture/Defenses.md#prefabs) ; [Defenses.md, HomingProjectile, projectile guidé](architecture/Defenses.md#homingprojectile-projectile-guidé)
@@ -129,10 +129,11 @@ Chaque tâche ajoute sa ligne ici, sous l'epic du ticket (Conventions, section 1
 
 - SCRUM-79 Système de vagues → [Waves.md, Gestionnaire de vagues](architecture/Waves.md#gestionnaire-de-vagues)
 - SCRUM-80 Équilibrage → [Equilibrage.md, Bâtiments](Equilibrage.md#bâtiments) ; [Equilibrage.md, Ennemis](Equilibrage.md#ennemis) ; [Equilibrage.md, Progression des 20 manches](Equilibrage.md#progression-des-20-manches) ; [Build.md, Panneau de cheat](architecture/Build.md#panneau-de-cheat)
-- SCRUM-81 Décors de la map et post-processing → [Map.md, 5. Pour la suite](Map.md#5-pour-la-suite)
+- SCRUM-81 Décors de la map et post-processing → [Map.md, 4. Construction dans Unity](Map.md#4-construction-dans-unity)
 - SCRUM-82 Musique d'ambiance en jeu → [Audio.md, AudioManager](architecture/Audio.md#audiomanager)
-- SCRUM-138 Design papier de la map → [Map.md, 1. Principe](Map.md#1-principe) ; [Map.md, 2. Zones bloquées](Map.md#2-zones-bloquées)
-- SCRUM-139 Construction de la map dans Unity (formes primitives) → [Map.md, 2. Zones bloquées](Map.md#2-zones-bloquées)
+- SCRUM-138 Design papier de la map → [Map.md, 1. Principe](Map.md#1-principe) ; [Map.md, 2. Éléments et zones bloquées](Map.md#2-éléments-et-zones-bloquées)
+- SCRUM-139 Construction de la map dans Unity (formes primitives) → [Map.md, 4. Construction dans Unity](Map.md#4-construction-dans-unity)
+- SCRUM-214 Map V2 : nouveau plan et décor détaillé → [Map.md, 2. Éléments et zones bloquées](Map.md#2-éléments-et-zones-bloquées) ; [Map.md, 5. Modifier la map : le générateur](Map.md#5-modifier-la-map--le-générateur)
 - SCRUM-140 Format de données des vagues (WaveData) → [Waves.md, Vagues en données](architecture/Waves.md#vagues-en-données)
 - SCRUM-141 Conception de la progression des 20 manches → [Waves.md, Progression des 20 manches](architecture/Waves.md#progression-des-20-manches) ; [Equilibrage.md, Progression des 20 manches](Equilibrage.md#progression-des-20-manches)
 
