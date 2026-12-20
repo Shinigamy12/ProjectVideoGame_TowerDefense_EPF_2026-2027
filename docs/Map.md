@@ -1,6 +1,6 @@
-# Map unique (SCRUM-138)
+# Map unique
 
-Design de l'unique carte du jeu. Ce document sert de référence pour la construction dans Unity (SCRUM-139), le décor (SCRUM-81) et la composition des vagues (SCRUM-141).
+Design de l'unique carte du jeu. Ce document sert de référence pour la construction dans Unity, le décor et la composition des vagues.
 
 ![Plan de la map](map_design.png)
 
@@ -10,7 +10,7 @@ Design de l'unique carte du jeu. Ce document sert de référence pour la constru
 
 - **Plateau** : 92 × 60 cases, dont une bordure cachée de 4 cases (apparition des ennemis). Zone visible et jouable : 84 × 52 cases. Tour au centre, base de 4 × 4 cases (cases 44 à 47 en x, 28 à 31 en z).
 - **Repère** : les cases sont numérotées depuis le coin bas-gauche, x de 0 à 91 (colonnes), z de 0 à 59 (lignes). Le bas du plan (z petit) est le côté caméra.
-- **Apparition de tous les côtés (SCRUM-141)** : les ennemis apparaissent n'importe où sur le bord du plateau, sud compris (voir Architecture §12, « Gestionnaire de vagues »). Le §3 décrit les trois entrées du design d'origine (ouest, est, nord).
+- **Apparition de tous les côtés** : les ennemis apparaissent n'importe où sur le bord du plateau, sud compris (voir [Vagues, « Gestionnaire de vagues »](architecture/Waves.md#gestionnaire-de-vagues)). Le §3 décrit les trois entrées du design d'origine (ouest, est, nord).
 - **Quatre goulets** : le centre est fermé par deux crêtes rocheuses (ouest et est) et une rivière (nord). On n'y entre que par un col de chaque côté et deux ponts sur la rivière. Les tours posées autour d'un goulet couvrent toute une entrée.
 - **Ponts et cols non constructibles** : on ne peut pas y poser de mur, ils restent toujours ouverts. Un mur posé ailleurs force un détour mais ne ferme jamais une entrée.
 - **Le nord arrive plus tard** : les ennemis du nord font le détour par un pont (63 cases contre 42 pour l'ouest et l'est). Utile pour décaler les groupes d'une vague mélangée.
@@ -19,7 +19,7 @@ Design de l'unique carte du jeu. Ce document sert de référence pour la constru
 
 ## 2. Zones bloquées
 
-À saisir dans l'Inspector de la grille (`GridComponent`, *Blocked Zones*, SCRUM-180). Position = case du coin bas-gauche (x, z), taille en cases. Aucune zone ne se superpose.
+À saisir dans l'Inspector de la grille (`GridComponent`, *Blocked Zones*). Position = case du coin bas-gauche (x, z), taille en cases. Aucune zone ne se superpose.
 
 | Zone | Rôle | Position (x, z) | Taille | Type |
 |---|---|---|---|---|
@@ -43,7 +43,7 @@ Design de l'unique carte du jeu. Ce document sert de référence pour la constru
 | Cailloux ouest | Cailloux | (28, 20) | 3 × 3 | NotBuildable |
 | Cailloux est | Cailloux | (61, 22) | 3 × 3 | NotBuildable |
 
-## 3. Entrées des ennemis (design d'origine, remplacé par l'apparition sur tout le bord, SCRUM-141)
+## 3. Entrées des ennemis (design d'origine, remplacé par l'apparition sur tout le bord)
 
 Points d'apparition du gestionnaire de vagues (`WaveManager`, *Spawn Points*), dans la bordure cachée. Position monde = case − (46, 30) + 0,5.
 
@@ -63,6 +63,6 @@ Calculée avec la même règle que `EnemyPathfinder` (8 directions, diagonale à
 
 ## 5. Pour la suite
 
-- **SCRUM-139 (construction)** : fait dans `Test_Tristan` . Zones du §2 saisies dans la grille, points d'apparition du §3 placés sous `EnemySpawner`, et sol `MapGround` : le sprite `Sprites/Map_Ground` (le plan sans texte, 16 px par case, 1472 × 960 px), posé à plat sur le sol (rotation X 90°, Y = 0,02, *Order in Layer* −100, pour passer sous les ennemis et les défenses). Reporté dans `Game` et `Test_Game` (SCRUM-153).
-- **SCRUM-81 (décor)** : le sol `Map_Ground` est le décor définitif de la map, peint d'après le plan (Conventions §11 : décor peint sur le sol, le moins de sprites possible). Pas de post-processing (abandonné). Si un élément qui bloque bouge, mettre à jour le §2 et l'image du sol ensemble.
-- **SCRUM-141 (vagues)** : les ennemis rapides (serpents, araignées, sapeurs) par l'ouest et l'est arrivent vite ; le nord sert à décaler une partie de la vague. Fait : voir Architecture §12, « Progression des 20 manches ». Finalement, chaque groupe apparaît à un endroit tiré au hasard sur tout le bord, sud compris : les ennemis du sud entrent directement dans la plaine du sud, sans passer par un col ni un pont.
+- **Construction** : fait dans `Test_Tristan`. Zones du §2 saisies dans la grille, points d'apparition du §3 placés sous `EnemySpawner`, et sol `MapGround` : le sprite `Sprites/Map_Ground` (le plan sans texte, 16 px par case, 1472 × 960 px), posé à plat sur le sol (rotation X 90°, Y = 0,02, *Order in Layer* −100, pour passer sous les ennemis et les défenses). Reporté dans `Game` et `Test_Game`.
+- **Décor** : le sol `Map_Ground` est le décor définitif de la map, peint d'après le plan ([Conventions, section 11](Conventions.md#11-zones-bloquées) : décor peint sur le sol, le moins de sprites possible). Pas de post-processing (abandonné). Si un élément qui bloque bouge, mettre à jour le §2 et l'image du sol ensemble.
+- **Vagues** : les ennemis rapides (serpents, araignées, sapeurs) par l'ouest et l'est arrivent vite ; le nord sert à décaler une partie de la vague. Fait : voir [Vagues, « Progression des 20 manches »](architecture/Waves.md#progression-des-20-manches). Finalement, chaque groupe apparaît à un endroit tiré au hasard sur tout le bord, sud compris : les ennemis du sud entrent directement dans la plaine du sud, sans passer par un col ni un pont.

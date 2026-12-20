@@ -1,0 +1,118 @@
+# Interface : HUD, menus et paramètres
+
+Le code est dans `Scripts/UI`, les prefabs dans `Prefabs/UI`. Les réglages enregistrés sont dans `Scripts/Core/Settings`.
+
+## HUD
+
+**Rôle** : le prefab est `Prefabs/UI/HUD`. Le HUD est un Canvas posé dans la scène (Screen Space - Overlay, Canvas Scaler en *Scale With Screen Size*, 1920 × 1080, Match 0,5) : il garde la même taille quelle que soit la résolution.
+
+**À relier dans Unity** :
+- **Références à brancher dans chaque scène** (objets de la scène, que le prefab ne peut pas garder) : `TowerHealthBar` > Tower Health (la `Tower`), `WeaponBar` > Inventory (le `WeaponInventory` de la sorcière), `DefenseInventoryPanel` > Inventory (le `DefenseInventory`) et Building Placer (le composant `BuildingPlacer` de `Grid` : champ typé `MonoBehaviour`, glisser le titre du composant depuis un second Inspector, pas l'objet `Grid`, sinon Unity prend le premier script de l'objet). Un champ oublié est signalé dans la console au lancement.
+- **EventSystem** : une scène avec le HUD a un EventSystem dont l'*Input System UI Input Module* pointe vers `GameInputActions` ([Conventions, section 7](../Conventions.md#7-contrôles-input-system)).
+
+**Tester** : **Test du HUD, `HudTester`** (`Scripts/UI`) : clic droit > « Test : ajouter les cartes de défense » applique l'effet de chaque carte de la liste Test Cards (`Apply`, donc 10 murs et 2 pièges par carte) à l'inventaire des défenses. Dans `Test_Jonah` : objets `WeaponInventory` (prefabs d'armes), `DefenseInventory` et `HudTester` ; menus de test de `WeaponInventory` (« ajouter une arme annexe au hasard », « arme suivante ») pour la barre d'armes.
+
+### Jauge des PV de la tour, `TowerHealthBar`
+
+**Rôle** : sur un Slider en haut au centre, non interactif et sans poignée. Écoute `DamageTaken` du `HealthComponent` de la tour et affiche la part des PV restants (`normalizedValue` : indépendant du Min et du Max réglés sur le Slider), avec le texte « PV / PV max » arrondi au supérieur ([Points de vie](Combat.md#points-de-vie)).
+
+**Réglages** : Tower Health (le `HealthComponent` de la tour), Bar (le Slider), Health Text (facultatif : vide, la jauge s'affiche sans texte).
+
+**À relier dans Unity** : **Référence à la tour** : la tour est un objet de la scène, le prefab `HUD` ne peut donc pas la garder. Dans chaque scène, glisser la `Tower` de la **Hierarchy** dans Tower Health (pas le prefab `Tower` du dossier Project : la jauge écouterait une tour qui n'est pas en jeu). Ne pas appliquer ce champ au prefab (Overrides > Apply All) : il reste propre à la scène.
+
+**Pièges** : lit aussi l'état au `Start`, car `SetMaxHealth` remet les PV au maximum sans event (même piège que `TowerDamageVisual`, voir [Tour](Tower.md#towerdamagevisual)).
+
+**Tester** : en mode Play, clic droit sur le `TowerDamageVisual` de la tour > « Test : retirer 35 % des PV » : la jauge passe à 650 / 1000, puis 300 / 1000, puis 0 / 1000 (défaite).
+
+### Manche, phase et bouton « Lancer la vague », `RoundPhaseHud`
+
+**Rôle** : sur la racine du prefab `HUD` (pas sur le bouton : caché par `SetActive(false)`, le script s'arrêterait avec lui). En haut à gauche, « Manche 3 / 20 » (`RoundText`) et la phase en français (`PhaseText` : Tirage des cartes, Pose des défenses, Vague en cours, Victoire !, Défaite). En bas à droite, `StartWaveButton`, affiché seulement en phase de pose et grisé pendant la pause ; son clic, branché dans le code (`onClick.AddListener`), appelle `GameManager.StartWave()`.
+
+**À relier dans Unity** : **Pas de référence à régler** : `RoundPhaseHud` passe par `GameManager.Instance` (le prefab ne peut pas garder le `GameManager` de la scène). Les trois champs pointent vers des enfants du prefab : rien à rebrancher par scène. S'abonne à `RoundStarted`, `PhaseChanged` et `PauseChanged`, et affiche l'état actuel dès son activation. Sans `GameManager` dans la scène, il l'écrit dans la console.
+
+**Pièges** :
+- **Clic sur le bouton pendant la pose d'une défense** : `BuildingPlacer` ignore les clics sur l'interface (aucune défense posée sous le bouton) et annule la pose au changement de phase.
+- **Textes encore en dur** : la manche, la phase et le bouton de `RoundPhaseHud` sont écrits en français dans le code : à passer dans la table `UI` ([Conventions, section 13](../Conventions.md#13-textes-affichés-et-traduction)).
+
+**Tester** : en mode Play, clic droit sur le `GameManager` (ou F11 si `NextPhaseCheat` est dans la scène) : « Tirages terminés » fait apparaître le bouton ; un clic lance la vague et le cache ; « Vague terminée » passe à la manche suivante ; « Pause / reprise » grise le bouton. **Affichage de test** : `RoundPhaseDisplay` (scène `Test_Bastien`) affiche la manche et le nom technique de la phase pour les tests ; le HUD le remplace dans le jeu.
+
+### Score et record, `ScoreHud`
+
+**Rôle** : sur la racine du prefab `HUD`, en haut à droite (`ScoreText`, `HighscoreText`). Passe par `ScoreManager.Instance` ([Score](Score.md#scoremanager)) et écoute `ScoreChanged`. Le record affiché est le plus grand entre le record enregistré et le score en cours : il monte en direct quand on le bat. **Temps de la partie** : affiché devant le score, sur la même ligne (« 03:12   Score : 375 », minutes:secondes), lu dans `ScoreManager.RunTime` et rafraîchi chaque seconde dans `Update` ; `ScoreText` élargi à 560 px.
+
+**Réglages** : textes traduits par la table `UI` : champs `LocalizedString` Score Label (`hud.score`, « Score : {0} ») et Highscore Label (`hud.highscore`, « Record : {0} ») ; le nombre est passé dans `Arguments`, et l'event `StringChanged` du package écrit le texte (aussi au changement de langue).
+
+### Barre d'armes, `WeaponBar`
+
+**Rôle** : objet `WeaponBar` en bas au centre (Horizontal Layout Group), 4 cases `Slot1` à `Slot4` dans l'ordre des emplacements (1 = baguette). Chaque case a un `WeaponSlotView` (fond `Image`, icône `Icon` à gauche (`Weapon.Icon`, cachée pour une case vide) et texte `Name`, couleurs Active Color violet pour l'arme en main, Idle Color noir transparent sinon) et un texte `Number` fixe (1 à 4, la touche).
+
+**API publique** :
+- **Cooldown** : sur chaque case, un cadran sombre (`CooldownFill`, Image *Filled Radial 360*) posé sur l'icône se vide pendant la recharge, avec les secondes restantes au centre (`CooldownText` : une décimale sous 10 s) ; quand l'arme est prête, le cadran disparaît et l'icône prend un contour blanc (composant `Outline` de `Icon`). `WeaponBar` relit `Weapon.CooldownRemaining` et `Cooldown` à chaque image (`Update`) et appelle `WeaponSlotView.ShowCooldown`. Le cooldown suit le temps du jeu : il est figé pendant la pause et le choix des cartes.
+- `WeaponBar` écoute `WeaponAdded` et `ActiveWeaponChanged` de `WeaponInventory`, ainsi que `LocalizationSettings.SelectedLocaleChanged`, et relit tout au `Start` (la baguette est ajoutée dans l'`Awake` de l'inventaire, parfois avant l'abonnement).
+- Noms traduits : clé `weapon.<type>` de la table `UI`, construite depuis `WeaponType` (`MagicWand` → `weapon.magic_wand`).
+
+**Pièges** : une arme ajoutée à l'enum doit avoir sa clé, sinon la case affiche « No translation found ».
+
+### Liste des défenses dans le HUD
+
+`DefenseInventoryPanel` (`DefenseInventoryView`, voir [Cartes](Cards.md#liste-des-défenses)), en haut à droite sous le score (ancre top-right).
+
+## Menu pause
+
+**Rôle** : prefab `Prefabs/UI/PauseMenu`, code `Scripts/UI/PauseMenu.cs`. Un Canvas à part, posé dans la scène à côté du HUD : Screen Space - Overlay, Sort Order 100 (au-dessus du HUD et de l'écran de choix des cartes), Canvas Scaler comme le HUD (1920 × 1080, Match 0,5).
+
+**API publique** :
+- **Ouvrir / fermer** : l'action `Pause` (Échap, Start) appelle `GameManager.TogglePause()`. Après la fin de partie, `SetPaused` ne fait rien : le menu ne s'ouvre pas.
+- **Affichage** : `PauseMenu` écoute `PauseChanged` et affiche ou cache l'enfant `Panel` (fond sombre plein écran qui bloque les clics vers le jeu, et la fenêtre). Il suit donc aussi une pause lancée ailleurs (clic droit « Pause / reprise » sur le `GameManager`). À l'ouverture, « Reprendre » est sélectionné pour la manette.
+- **Reprendre** : `SetPaused(false)`. Pendant un tirage de cartes, le jeu reste figé jusqu'au choix ([Core](Core.md#le-gamemanager)).
+- **Paramètres** : le bouton cache la fenêtre et ouvre le panneau `SettingsMenu` (prefab imbriqué, enfant de `Panel`, voir [« Paramètres »](#paramètres)) ; « Retour » ou Échap le ferment et réaffichent la fenêtre. Pendant l'attente d'une touche (onglet Commandes), Échap annule l'attente sans fermer le menu.
+- **Retour au menu** : charge la scène *Main Menu Scene* (nom, à mettre dans les Build Settings). Champ vide : le bouton est caché (scènes de test). Dans `Game` et `Test_Game`, il vaut `MainMenu`. Le `GameManager` remet `Time.timeScale` à 1 quand la scène est déchargée.
+
+**Réglages** :
+- **Textes** : traduits par la table `UI` ([Conventions, section 13](../Conventions.md#13-textes-affichés-et-traduction)).
+- **Graphismes** : `Sprites/UI_PausePanel` (papier) et `Sprites/UI_Button` (bois clair), même style crayonné que les sprites du jeu, 100 pixels par unité, bordures réglées pour le mode *Sliced* (le centre s'étire, les coins non). Textes en TextMeshPro, couleur de l'encre des dessins (#2A211E).
+
+**À relier dans Unity** : glisser le prefab dans la Hierarchy. Il faut un EventSystem dont l'*Input System UI Input Module* pointe vers `GameInputActions` ([Conventions, section 7](../Conventions.md#7-contrôles-input-system)) ; `Test_Tristan` en a un.
+
+**Tester** : dans `Test_Tristan`, en mode Play, Échap ouvre le menu (ennemis, tirs et sons figés), Échap ou « Reprendre » le ferme.
+
+## Écran de fin de partie
+
+**Rôle** : `GameOverMenu`, `Scripts/UI`, prefab `Prefabs/UI/GameOverMenu` (copie du menu pause, sans Paramètres), dans `Game` et `Test_Game` sous `--- UI ---`. Écoute `PhaseChanged` : en `Victory` ou `Defeat`, affiche son `Panel` avec « Victoire ! » ou « Défaite » (clés `end.victory`, `end.defeat` de la table `UI`) et deux boutons : « Rejouer » (`end.replay`, recharge la scène : la partie repart à la manche 1) et « Menu principal » (*Main Menu Scene*, `MainMenu`). Évite de rester bloqué sur le jeu figé en fin de partie. Version minimale : le score, le record et le tableau des scores restent à faire.
+
+**Tester** : clic droit sur le composant > « Test : afficher la victoire » ou « Test : afficher la défaite », en mode Play.
+
+## Menu principal
+
+**Rôle** : scène `Scenes/MainMenu`, première des Build Settings, puis la scène de jeu `Scenes/Game` ([Build](Build.md)).
+
+- **Scène** : une caméra, un EventSystem (module branché sur `GameInputActions`), et le Canvas `MainMenu` (Screen Space - Overlay, 1920 × 1080, Match 0,5) : fond `Sprites/Menu_Background` (illustration peinte, sans effet crayon : duel de magie entre la sorcière, ses défenses derrière elle, et son ex devant la horde, la tour au centre ; `AspectRatioFitter` en *Envelope Parent* : il remplit l'écran quel que soit le format), titre `Sprites/Menu_Title` (« Skibidi Tower ») en haut, colonne de boutons sur un panneau papier à gauche, panneau des paramètres caché.
+- **`MainMenu`** (`Scripts/UI`), sur le Canvas : « Nouvelle partie » charge *Game Scene* (`Game`) : la scène est rechargée de zéro, donc la partie repart à la manche 1. « Paramètres » cache les boutons et ouvre `SettingsMenu`. « Quitter » ferme le jeu (`Application.Quit`), ou arrête le mode Play dans l'éditeur. Le premier bouton est sélectionné pour la manette.
+
+**Tester** : ouvrir `MainMenu`, mode Play : Paramètres (changer chaque réglage, la langue change tous les textes), Retour, Nouvelle partie, Échap, Paramètres depuis la pause, Retour au menu, Quitter. Relancer le mode Play : les réglages sont gardés.
+
+## Paramètres
+
+**Rôle** : **`SettingsMenu`** (`Scripts/UI`), prefab `Prefabs/UI/SettingsMenu`, utilisé par le menu principal et le menu pause. Fond sombre plein écran, fenêtre papier, quatre onglets (boutons *Tab Buttons* et pages *Pages*, même ordre), bouton « Retour » (event `Closed`). Chaque changement est appliqué et enregistré tout de suite.
+
+**API publique** :
+- **Graphismes** : résolution (résolutions de l'écran, sans doublon), plein écran, qualité (niveaux de Project Settings > Quality), synchro verticale.
+- **Commandes** : une ligne `RebindRow` par action (déplacement haut, bas, gauche, droite ; attaquer ; interagir ; arme précédente, suivante ; armes 1 à 4 ; pause ; poser, annuler la pose), colonne clavier / souris et colonne manette. Clic sur une touche : « ... », puis la touche suivante devient la nouvelle (Échap annule). La ligne trouve la touche à changer par son chemin (`<Keyboard>`, `<Mouse>` ou `<Gamepad>`), car les groupes du fichier d'actions ne sont pas tous remplis ; pour le déplacement, c'est la touche de la partie du composite (`up`…), la première (ZQSD, pas les flèches). Sans touche pour un appareil (armes 1 à 4 à la manette, stick du déplacement), le bouton affiche « — » et reste grisé. « Réinitialiser » remet toutes les touches d'origine.
+- **Langue** : liste des langues de la table (nom dans la langue elle-même : « Français », « English »).
+- **Son** : Volume général, Musique, Effets (0 à 1), via l'`AudioManager` de la scène s'il y en a un (`SetVolume`), sinon seulement enregistrés (`AudioManager.SaveVolume`, voir [Audio](Audio.md)).
+
+**Réglages** : **Graphismes de l'interface** : `UI_PausePanel` (papier), `UI_Button` (bois), `UI_Field` (fond des listes et des cases), `UI_Check` (coche), `UI_Knob` (poignée), `UI_SliderFill` (remplissage violet), même style crayonné, en mode *Sliced* pour ceux qui s'étirent.
+
+**Pièges** : la résolution et le plein écran n'ont pas d'effet dans l'éditeur : à tester dans un build.
+
+## Réglages enregistrés
+
+**Rôle** : **`GameSettings`** (`Scripts/Core/Settings`, classe statique) : enregistre graphismes et touches dans les PlayerPrefs (`Settings.*`) et les réapplique au lancement, avant le chargement de la première scène (`RuntimeInitializeOnLoadMethod`).
+
+**API publique** : les touches sont des *binding overrides* de `InputSystem.actions` (`SaveBindingOverridesAsJson`), le fichier d'actions n'est pas modifié. La langue est enregistrée par le package Localization (*PlayerPref Locale Selector*, clé `selected-locale`) ; sans langue enregistrée, le jeu démarre en français. Les volumes sont gardés par l'`AudioManager`.
+
+## Traduction
+
+**Rôle** : package Unity Localization, langues `fr` et `en`, table `UI` ([Conventions, section 13](../Conventions.md#13-textes-affichés-et-traduction)). *Initialize Synchronously* est coché : les textes sont dans la bonne langue dès la première image.
+
+**Pièges** : **Build** : le package range les tables dans les Addressables. Avant un build, Window > Asset Management > Addressables > Groups > Build > New Build > Default Build Script (sinon les textes restent ceux de l'aperçu).
