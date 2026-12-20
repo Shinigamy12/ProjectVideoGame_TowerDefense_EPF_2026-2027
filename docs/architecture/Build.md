@@ -68,7 +68,7 @@ Elles redeviennent opaques en fondu quand plus rien n'est caché.
 
 **Réglages** :
 - **Build Settings** : `MainMenu`, `Game` puis `Tutorial`, rien d'autre. Plateforme Windows, x86_64.
-- **Player Settings** : Product Name « No Ex Allowed », Company Name « EPF Student », version 0.1.0, icône `Sprites/Icon_Game` (la tour, 512 × 512, fond transparent). Plein écran fenêtré à la résolution de l'écran.
+- **Player Settings** : Product Name « No Ex Allowed », Company Name « EPF Student », version 1.0.0 (même numéro que le tag Git de la version), icône `Sprites/Icon_Game` (la tour, 512 × 512, fond transparent). Plein écran fenêtré à la résolution de l'écran.
 
 **Pièges** : les PlayerPrefs (réglages, meilleurs scores) dépendent de ces deux noms : les changer repart de réglages vides.
 
