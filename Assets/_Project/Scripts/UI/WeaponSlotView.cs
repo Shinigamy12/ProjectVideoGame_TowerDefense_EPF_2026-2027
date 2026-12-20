@@ -22,9 +22,6 @@ namespace _Project.Scripts.UI
         [Tooltip("Secondes restantes avant que l'arme soit prête, au centre du cadran. Facultatif")]
         [SerializeField] private TextMeshProUGUI _cooldownText;
 
-        [Tooltip("Contour (composant Outline de l'icône) activé quand l'arme est prête. Facultatif")]
-        [SerializeField] private Behaviour _readyOutline;
-
         [Header("Couleurs")]
         [Tooltip("Fond quand l'arme de cette case est en main")]
         [SerializeField] private Color _activeColor = new Color(0.55f, 0.35f, 0.85f, 1f);
@@ -70,11 +67,6 @@ namespace _Project.Scripts.UI
                 {
                     _cooldownText.text = remaining >= 10f ? Mathf.CeilToInt(remaining).ToString() : remaining.ToString("0.0");
                 }
-            }
-
-            if (_readyOutline != null)
-            {
-                _readyOutline.enabled = !isCharging && duration > 0f;
             }
         }
     }

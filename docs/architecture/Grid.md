@@ -38,7 +38,7 @@ Le code est dans `Scripts/Grid`, et l'interface dans `Scripts/Core/Placement`. L
 
 **Rôle** : `GridPointer`, sur le même objet que la grille. Il lance un rayon depuis la caméra sur le layer `Ground`, à partir de l'action `Point`.
 
-**API publique** : à lire : `HasHoveredCell` (la souris vise le plateau) et `HoveredCell`.
+**API publique** : à lire : `HasHoveredCell` (la souris vise le plateau), `HoveredCell` et `ScreenPosition` (position de la souris à l'écran, lue dans l'action `Point`).
 
 **Réglages** : la grille, la caméra, l'action `Point`, les layers du rayon (Ground uniquement).
 
@@ -48,7 +48,7 @@ Le code est dans `Scripts/Grid`, et l'interface dans `Scripts/Core/Placement`. L
 
 **API publique** :
 - `StartBuilding(prefab)` : refusé hors de la phase `PlacementDefense` ou si le prefab n'a pas de composant `IGridOccupant`. Crée un aperçu (copie du prefab, colliders et scripts désactivés) qui suit la souris de case en case, centré sur la case visée, vert si `CanPlace` le permet, rouge sinon. Appelé pendant une pose, il remplace l'aperçu sans déclencher `BuildCancelled`.
-- Clic gauche (`BuildConfirm`) : si la pose est possible, crée la défense au centre de l'empreinte, lui transmet la tour centrale (`SetCentralTower`), l'enregistre dans la grille (`TryOccupy`), arrête la pose puis déclenche `DefenseBuilt`. Ignoré pendant la pause, au-dessus d'un élément d'interface, et sur l'image même où la pose a commencé (le clic sur une carte ne pose pas la défense).
+- Clic gauche (`BuildConfirm`) : si la pose est possible, crée la défense au centre de l'empreinte, lui transmet la tour centrale (`SetCentralTower`), l'enregistre dans la grille (`TryOccupy`), arrête la pose puis déclenche `DefenseBuilt`. Ignoré pendant la pause, au-dessus d'un élément d'interface cliquable et actif (`InteractiveUi`, voir [Armes, WeaponController](Weapons.md#weaponcontroller) : la barre de vie, le score et les textes du HUD n'empêchent pas la pose), et sur l'image même où la pose a commencé (le clic sur une carte ne pose pas la défense).
 - Clic droit (`BuildCancel`), `CancelBuilding()` ou changement de phase : arrête la pose, puis déclenche `BuildCancelled`.
 - Une pose = une défense. Pour poser plusieurs bâtiments (une carte de murs), la liste des défenses rappelle `StartBuilding` après chaque `DefenseBuilt`.
 - **Côté liste des défenses** : fait par `DefenseInventoryView` ([Cartes, « Pose depuis la liste des défenses »](Cards.md#pose-depuis-la-liste-des-défenses)) : au clic sur une ligne, `StartBuilding(carte.BuildingPrefab)` ; sur `DefenseBuilt`, `DefenseInventory.Remove(carte)` ; sur `BuildCancelled`, sortie de la sélection.

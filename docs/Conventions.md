@@ -96,7 +96,7 @@ Règle : tout abonnement à un event dans `OnEnable` a son désabonnement dans `
 | `Scripts/Core/Weapons` | `_Project.Scripts.Core.Weapons` | Contrat avec le système d'armes (IWeaponInventory, WeaponType, WeaponStat) |
 | `Scripts/Core/Health` | `_Project.Scripts.Core.Health` | Système de PV commun : interface cible attaquable, composant PV |
 | `Scripts/Core/Combat` | `_Project.Scripts.Core.Combat` | Composants Ciblage, Attaque, Projectile |
-| `Scripts/Core/Input` | `_Project.Scripts.Core.Input` | Exemple de lecture des contrôles (InputTester), voir [section 7](#7-contrôles-input-system) |
+| `Scripts/Core/Input` | `_Project.Scripts.Core.Input` | Exemple de lecture des contrôles (InputTester), voir [section 7](#7-contrôles-input-system) ; test « le clic va-t-il à l'interface ? » partagé par le tir et la pose (InteractiveUi) |
 | `Scripts/Core/Settings` | `_Project.Scripts.Core.Settings` | Réglages du joueur enregistrés (GameSettings : graphismes, touches) |
 | `Scripts/Core/Display` | `_Project.Scripts.Core.Display` | Affichage selon l'écran : cadrage de la caméra (CameraAspectFit) |
 | `Scripts/Core/Score` | `_Project.Scripts.Core.Score` | Score de la partie et meilleurs scores enregistrés (ScoreManager, ScoreSave) |
@@ -231,7 +231,7 @@ Le dépôt utilise le `.gitignore` Unity standard. Ne jamais versionner les doss
 - **Import** : *Texture Type* = Sprite (2D and UI), *Sprite Mode* = Single, *Pivot* = Bottom, *Generate Mip Maps* coché (dans Advanced). Sans les mip maps, les traits fins se cassent quand le sprite est affiché en petit.
 - **Pivot en bas** pour tout ce qui est posé au sol (tour, défenses, ennemis, sorcière) : posé à Y = 0, l'objet touche le sol.
 - **Pivot au centre** pour ce qui vole (projectiles) : le sprite est centré sur la position de l'objet.
-- **Posé à plat au sol** (pièges) : le `Visual` a une **Rotation X de 90°**, comme une dalle, et non l'angle de la caméra ; légèrement au-dessus du sol (Y ≈ 0,02 à 0,2) pour ne pas disparaître dedans. Un objet debout posé sur le piège (la bombe) garde la rotation de la caméra.
+- **Posé à plat au sol** (pièges) : le `Visual` a une **Rotation X de 90°**, comme une dalle, et non l'angle de la caméra ; légèrement au-dessus du sol (Y ≈ 0,02 à 0,2) pour ne pas disparaître dedans. Un objet debout posé sur le piège (la bombe) garde la rotation de la caméra. Tous les sprites du piège ont un *Order in Layer* de **-1** : sinon, posés plus haut que le pied des ennemis, ils sont dessinés par-dessus l'ennemi qui marche dessus.
 - **Rendu en sprite, même sans visuel définitif** : les visuels provisoires sont des sprites, jamais des formes 3D (cube, sphère). Un sprite provisoire peut être généré par Unity (clic droit > Create > 2D > Sprites > Circle ou Square) et se nomme `<Objet>_Placeholder` (exemple : `Projectile_Placeholder`), à remplacer.
 - **Collider ou pas** : le collider sert de hitbox et n'est jamais visible. Il est sur la racine quand l'objet doit être trouvé par la physique (cibles des tours et des ennemis : `Physics.OverlapSphere`). Un projectile guidé n'en a pas : il touche par distance.
 - **Format** : PNG à fond transparent, rangé dans `Assets/_Project/Sprites/`. Prévoir des traits épais : les sprites sont affichés petits à l'écran.

@@ -36,9 +36,11 @@ Une sous-classe de `Weapon` par arme, avec son prefab (`Prefabs/Weapons/Weapon_<
 **API publique** :
 - Touches 1 à 4 (actions `Weapon1` à `Weapon4`) et molette (actions `Previous` / `Next`) pour choisir l'arme, ignorées quand le jeu est figé.
 - Tir continu : tant que `Attack` est maintenue, l'arme active reçoit `Aim` à chaque image et `TryUse` dès qu'elle est prête, vers la souris (action `Point`, intersection avec le plan Y = 0).
-- Pas de tir au-dessus d'un élément d'interface, ni pendant une pose (`IBuildingPlacer.IsBuilding`) : après la pose, il faut relâcher le clic avant de tirer.
+- Pas de tir au-dessus d'un élément d'interface cliquable et actif (bouton, carte, entrée de l'inventaire des défenses : ce qui réagit au clic), ni pendant une pose (`IBuildingPlacer.IsBuilding`) : après la pose, il faut relâcher le clic avant de tirer.
 
 **Réglages** : l'inventaire, la caméra, le `BuildingPlacer` (facultatif) et les actions.
+
+**Pièges** : le test est fait par `InteractiveUi.IsPointerOver(position à l'écran)` (`Scripts/Core/Input`), partagé avec la pose des défenses ([Grid, Mode construction](Grid.md#mode-construction)). Un élément du HUD bloque le clic seulement s'il réagit au clic (composant `IPointerClickHandler` ou `IPointerDownHandler`, comme un `Button`) et qu'il est actif. Un `Selectable` non interactif (la barre de vie, un `Slider` sans *Interactable*) laisse passer le tir, comme les textes et les images. Seul l'élément du dessus compte : c'est lui qui recevrait le clic. Contrairement à `IsPointerOverGameObject`, le test lance un rayon neuf : il est juste aussi dans un callback de l'Input System.
 
 ## Tester les armes
 

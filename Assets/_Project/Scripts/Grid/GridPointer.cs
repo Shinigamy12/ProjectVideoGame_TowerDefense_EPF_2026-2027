@@ -27,6 +27,7 @@ namespace _Project.Scripts.Grid
 
         public bool HasHoveredCell => _hasHoveredCell;
         public Vector2Int HoveredCell => _hoveredCell;
+        public Vector2 ScreenPosition => _pointAction.action.ReadValue<Vector2>();
 
         private void Awake()
         {
