@@ -101,7 +101,7 @@ Chaque carte dit si elle peut sortir avec `CanBeDrawn(CardContext)` (vrai par d�
 - `CanReroll` est faux après `Offer` : le bouton est caché pour le tirage des variations. Il est grisé quand le stock est vide, et ignoré pendant la pause et l'animation d'un choix.
 - La carte modèle d'amélioration est exclue comme les autres : une amélioration affichée ne revient pas à la relance, sauf pour compléter.
 
-**Réglages** : Rerolls Per Game dans l'inspector du `CardChoiceScreen`, 3 par défaut ; `RerollsLeft` pour le lire. Animation : les cartes affichées disparaissent (Reroll Duration, 0,25 s), puis les nouvelles apparaissent l'une après l'autre, comme à l'ouverture. Le bouton et les cartes ne répondent pas pendant ce temps.
+**Réglages** : Rerolls Per Game dans l'inspector du `CardChoiceScreen`, 3 par défaut ; `RerollsLeft` pour le lire. Animation : les cartes affichées disparaissent (Reroll Duration, 0,25 s), puis les nouvelles apparaissent l'une après l'autre, comme à l'ouverture. Le bouton et les cartes ne répondent pas pendant ce temps. Habillage : même bouton bois que le reste de l'interface (`Sprites/UI_Button`, mode *Sliced*), texte en encre foncée (`#2A211E`), gras, taille automatique (16 à 28 pt) sans retour à la ligne (*Overflow* = *Ellipsis*).
 
 **Tester** : F9 puis « Relancer ».
 
