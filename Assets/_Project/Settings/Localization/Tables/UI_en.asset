@@ -234,6 +234,50 @@ MonoBehaviour:
     m_Localized: Play again
     m_Metadata:
       m_Items: []
+  - m_Id: 2038551711510528
+    m_Localized: "Loading\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2038551749259264
+    m_Localized: 'Tip: walls block the path; if every way is closed, enemies break the nearest wall.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2038551749259265
+    m_Localized: 'Tip: switch weapons with 1 to 4 or the mouse wheel; a weapon reloads even when it is not in hand.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2038551749259266
+    m_Localized: 'Tip: the sapper rushes at your walls and blows them up.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2038551749259267
+    m_Localized: 'Tip: the necromancer summons skeletons, take her down first.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2038551749259268
+    m_Localized: 'Tip: after 5 upgrades, your wand can take a variation (lightning, light, shadow or water).'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2038551749259269
+    m_Localized: 'Tip: you can reroll a card draw 3 times per game.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2038551749259270
+    m_Localized: 'Tip: the tornado gathers enemies, follow up with an area weapon.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2038551749259271
+    m_Localized: 'Tip: the laser tower hits up to 20 enemies at once.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2038551749259272
+    m_Localized: 'Tip: press Escape to pause the game at any time.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2038551749259273
+    m_Localized: 'Tip: the rarer the card, the bigger its bonus.'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

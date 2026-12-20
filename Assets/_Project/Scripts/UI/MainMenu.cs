@@ -1,6 +1,5 @@
 ﻿using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace _Project.Scripts.UI
@@ -44,7 +43,7 @@ namespace _Project.Scripts.UI
             Select(_newGameButton);
         }
 
-        // Une nouvelle partie repart toujours de la manche 1 : la scène est rechargée de zéro
+        // Une nouvelle partie repart toujours de la manche 1 : la scène est rechargée de zéro (écran de chargement, SCRUM-207)
         private void StartNewGame()
         {
             if (!Application.CanStreamedLevelBeLoaded(_gameScene))
@@ -53,7 +52,7 @@ namespace _Project.Scripts.UI
                 return;
             }
 
-            SceneManager.LoadScene(_gameScene);
+            SceneLoader.Load(_gameScene);
         }
 
         private void OpenSettings()

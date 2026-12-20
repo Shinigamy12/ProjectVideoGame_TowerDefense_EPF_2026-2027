@@ -3,7 +3,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.Localization;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace _Project.Scripts.UI
@@ -84,7 +83,7 @@ namespace _Project.Scripts.UI
         // Recharger la scène repart à la manche 1 ; le GameManager remet Time.timeScale à 1 au déchargement
         private void Replay()
         {
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            SceneLoader.Reload();
         }
 
         private void ReturnToMainMenu()
@@ -95,7 +94,7 @@ namespace _Project.Scripts.UI
                 return;
             }
 
-            SceneManager.LoadScene(_mainMenuScene);
+            SceneLoader.Load(_mainMenuScene);
         }
 
         [ContextMenu("Test : afficher la victoire")]

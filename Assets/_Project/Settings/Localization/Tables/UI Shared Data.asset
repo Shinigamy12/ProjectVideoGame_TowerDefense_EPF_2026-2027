@@ -231,6 +231,50 @@ MonoBehaviour:
     m_Key: end.replay
     m_Metadata:
       m_Items: []
+  - m_Id: 2038551711510528
+    m_Key: loading.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2038551749259264
+    m_Key: loading.tip.01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2038551749259265
+    m_Key: loading.tip.02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2038551749259266
+    m_Key: loading.tip.03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2038551749259267
+    m_Key: loading.tip.04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2038551749259268
+    m_Key: loading.tip.05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2038551749259269
+    m_Key: loading.tip.06
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2038551749259270
+    m_Key: loading.tip.07
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2038551749259271
+    m_Key: loading.tip.08
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2038551749259272
+    m_Key: loading.tip.09
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2038551749259273
+    m_Key: loading.tip.10
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

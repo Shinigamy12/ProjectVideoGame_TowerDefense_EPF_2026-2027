@@ -2,7 +2,6 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace _Project.Scripts.UI
@@ -138,7 +137,7 @@ namespace _Project.Scripts.UI
                 return;
             }
 
-            SceneManager.LoadScene(_mainMenuScene);
+            SceneLoader.Load(_mainMenuScene);
         }
     }
 }
