@@ -476,6 +476,7 @@ Transform:
   - {fileID: 1954552759}
   - {fileID: 203302806}
   - {fileID: 1780086611}
+  - {fileID: 697841095}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &314871650
@@ -951,6 +952,92 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1001 &697841094
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 297757977}
+    m_Modifications:
+    - target: {fileID: 2654309234475290098, guid: 237fc32862214ec439c4a61b2718c076, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 3.83196
+      objectReference: {fileID: 0}
+    - target: {fileID: 2654309234475290098, guid: 237fc32862214ec439c4a61b2718c076, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2654309234475290098, guid: 237fc32862214ec439c4a61b2718c076, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -3.7257
+      objectReference: {fileID: 0}
+    - target: {fileID: 2654309234475290098, guid: 237fc32862214ec439c4a61b2718c076, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2654309234475290098, guid: 237fc32862214ec439c4a61b2718c076, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2654309234475290098, guid: 237fc32862214ec439c4a61b2718c076, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2654309234475290098, guid: 237fc32862214ec439c4a61b2718c076, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2654309234475290098, guid: 237fc32862214ec439c4a61b2718c076, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2654309234475290098, guid: 237fc32862214ec439c4a61b2718c076, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2654309234475290098, guid: 237fc32862214ec439c4a61b2718c076, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5836735435746408443, guid: 237fc32862214ec439c4a61b2718c076, type: 3}
+      propertyPath: _cardDrawer
+      value: 
+      objectReference: {fileID: 1070116373}
+    - target: {fileID: 5836735435746408443, guid: 237fc32862214ec439c4a61b2718c076, type: 3}
+      propertyPath: _towerHealth
+      value: 
+      objectReference: {fileID: 1932965707}
+    - target: {fileID: 5836735435746408443, guid: 237fc32862214ec439c4a61b2718c076, type: 3}
+      propertyPath: _waveManager
+      value: 
+      objectReference: {fileID: 743325125}
+    - target: {fileID: 5836735435746408443, guid: 237fc32862214ec439c4a61b2718c076, type: 3}
+      propertyPath: _buildingPlacer
+      value: 
+      objectReference: {fileID: 824528741}
+    - target: {fileID: 5836735435746408443, guid: 237fc32862214ec439c4a61b2718c076, type: 3}
+      propertyPath: _weaponInventory
+      value: 
+      objectReference: {fileID: 53278165}
+    - target: {fileID: 5836735435746408443, guid: 237fc32862214ec439c4a61b2718c076, type: 3}
+      propertyPath: _cardChoiceScreen
+      value: 
+      objectReference: {fileID: 314871655}
+    - target: {fileID: 6790279426504842443, guid: 237fc32862214ec439c4a61b2718c076, type: 3}
+      propertyPath: m_Name
+      value: GameAudio
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 237fc32862214ec439c4a61b2718c076, type: 3}
+--- !u!4 &697841095 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2654309234475290098, guid: 237fc32862214ec439c4a61b2718c076, type: 3}
+  m_PrefabInstance: {fileID: 697841094}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &716420901
 GameObject:
   m_ObjectHideFlags: 0
@@ -2055,7 +2142,7 @@ MonoBehaviour:
   _calmMusic: {fileID: 0}
   _waveMusic: {fileID: 0}
   _victoryJingle: {fileID: 0}
-  _defeatJingle: {fileID: 0}
+  _defeatJingle: {fileID: 8300000, guid: fed51acba994e6d4abca4b23152d8bc8, type: 3}
   _testSfx: {fileID: 0}
 --- !u!4 &1780086611
 Transform:
@@ -2725,6 +2812,7 @@ GameObject:
   - component: {fileID: 2112873768}
   - component: {fileID: 2112873767}
   - component: {fileID: 2112873769}
+  - component: {fileID: 2112873770}
   m_Layer: 5
   m_Name: RerollButton
   m_TagString: Untagged
@@ -2834,6 +2922,32 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &2112873770
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2112873765}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b6572e647b54962b3830c77086df41a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Audio.UiButtonSfx
+  _hover:
+    _clips:
+    - {fileID: 8300000, guid: 7b132fd762139264bbc8bc9d6228882a, type: 3}
+    - {fileID: 8300000, guid: efc279ab1f69a024daeff82db4ad2f4d, type: 3}
+    - {fileID: 8300000, guid: bb607e01375050e4d8875d839884f58d, type: 3}
+    - {fileID: 8300000, guid: 907dd32057824584a917054a774d41ac, type: 3}
+    - {fileID: 8300000, guid: a4679ee7fe8103c42a0809d8c967bc8d, type: 3}
+    _volume: 1
+  _click:
+    _clips:
+    - {fileID: 8300000, guid: 7fe6e2cae40db8d4cb6758be9fb562dc, type: 3}
+    - {fileID: 8300000, guid: 63a42c7a1bdec1146972e33eda78428b, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    _volume: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
