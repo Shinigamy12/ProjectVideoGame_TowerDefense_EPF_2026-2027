@@ -39,7 +39,7 @@ namespace _Project.Scripts.Cards.Defenses
         private void Update()
         {
             GameManager gameManager = GameManager.Instance;
-            if (!GameSettings.IsAutoStartWaveOn || gameManager == null
+            if (!GameSettings.IsAutoStartWaveOn || gameManager == null || gameManager.IsTutorialRunning
                 || gameManager.CurrentPhase != GamePhase.PlacementDefense
                 || gameManager.IsPaused || gameManager.IsGameplayFrozen
                 || _inventory == null || _inventory.Cards.Count > 0 || Placer == null || Placer.IsBuilding)

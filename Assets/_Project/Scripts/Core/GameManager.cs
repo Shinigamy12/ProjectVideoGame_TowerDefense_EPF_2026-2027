@@ -30,6 +30,8 @@ namespace _Project.Scripts.Core
         public bool IsGameplayFrozen => _isGameplayFrozen || _isTutorialFrozen;
         // Faux pour une victoire immédiate (triche) : la vague en cours ne rapporte pas de points
         public bool IsLastWaveWon { get; private set; }
+        // Le tutoriel guide le joueur pas à pas : la vague ne part pas seule quand l'inventaire est vide
+        public bool IsTutorialRunning { get; private set; }
         public bool IsGameOver => _currentPhase == GamePhase.Victory || _currentPhase == GamePhase.Defeat;
 
         public event Action<GamePhase> PhaseChanged;
@@ -187,6 +189,8 @@ namespace _Project.Scripts.Core
             _isTutorialFrozen = isFrozen;
             UpdateTimeScale();
         }
+
+        public void SetTutorialRunning(bool isRunning) => IsTutorialRunning = isRunning;
 
         // Seul endroit qui écrit Time.timeScale : la pause, le gel et la fin de partie ne s'annulent pas entre eux
         private void UpdateTimeScale()

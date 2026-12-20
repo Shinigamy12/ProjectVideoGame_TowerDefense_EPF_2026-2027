@@ -434,6 +434,10 @@ MonoBehaviour:
     m_Localized: Vague automatique
     m_Metadata:
       m_Items: []
+  - m_Id: 2246504557973504
+    m_Localized: "Remerciements sp\xE9ciaux"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

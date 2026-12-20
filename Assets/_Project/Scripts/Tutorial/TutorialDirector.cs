@@ -121,6 +121,7 @@ namespace _Project.Scripts.Tutorial
             if (_gameManager != null)
             {
                 _gameManager.PhaseChanged += OnPhaseChanged;
+                _gameManager.SetTutorialRunning(true);
             }
 
             if (_cardScreen != null) _cardScreen.CardPicked += OnCardPicked;
@@ -135,6 +136,7 @@ namespace _Project.Scripts.Tutorial
             {
                 _gameManager.PhaseChanged -= OnPhaseChanged;
                 _gameManager.SetTutorialFrozen(false);
+                _gameManager.SetTutorialRunning(false);
             }
 
             if (_cardScreen != null) _cardScreen.CardPicked -= OnCardPicked;
