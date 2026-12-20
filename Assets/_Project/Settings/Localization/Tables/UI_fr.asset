@@ -286,6 +286,34 @@ MonoBehaviour:
     m_Localized: Aucun score pour l'instant
     m_Metadata:
       m_Items: []
+  - m_Id: 2056284998135808
+    m_Localized: "Cr\xE9dits"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2056285027495936
+    m_Localized: "Cr\xE9dits"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2056285027495937
+    m_Localized: "\xC9quipe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2056285027495938
+    m_Localized: Encadrement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2056285027495939
+    m_Localized: Graphismes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2056285027495940
+    m_Localized: Sons et musiques
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2056285027495941
+    m_Localized: Outils et polices
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

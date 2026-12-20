@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47c7ead5f7bd4e54bba9f35d32415083, type: 3}
+  m_Name: Credits
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.UI.CreditsData
+  Header: "No Ex Allowed\n<size=70%>EPF, 5e ann\xE9e, 2026-2027</size>"
+  Sections:
+  - TitleKey: credits.team
+    Entries:
+    - Name: Bastien Conrad
+      Detail: "R\xF4les \xE0 compl\xE9ter"
+    - Name: Jonah Couvreux
+      Detail: "R\xF4les \xE0 compl\xE9ter"
+    - Name: Tristan Dhersin
+      Detail: "R\xF4les \xE0 compl\xE9ter"
+    - Name: Valentine Hochon
+      Detail: "R\xF4les \xE0 compl\xE9ter"
+  - TitleKey: credits.supervision
+    Entries:
+    - Name: David Bilemdjian
+      Detail: "Module de d\xE9veloppement d'un jeu vid\xE9o"
+  - TitleKey: credits.art
+    Entries:
+    - Name: "L'\xE9quipe No Ex Allowed"
+      Detail: "Personnages, ennemis, d\xE9fenses, armes, cartes, menus et illustrations"
+  - TitleKey: credits.sound
+    Entries:
+    - Name: Effets sonores et musiques
+      Detail: "Sources et licences \xE0 compl\xE9ter"
+  - TitleKey: credits.tools
+    Entries:
+    - Name: Unity 6
+      Detail: Universal Render Pipeline, Input System, Localization
+    - Name: TextMeshPro
+      Detail: Unity Technologies
+    - Name: Liberation Sans
+      Detail: Police sous licence SIL Open Font License 1.1
