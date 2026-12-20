@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Card_Building_Laser
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Cards.Defenses.BuildingCardData
   _displayName: Tour Laser
-  _description: "Toutes les 3 s, un laser frappe chacun des 20 ennemis les plus proches de la tour, o\xF9 qu'ils soient."
+  _description: "Toutes les 6 s, un laser frappe chacun des 10 ennemis les plus proches de la tour, o\xF9 qu'ils soient."
   _icon: {fileID: 21300000, guid: 6dadfd34f4d34fb8a3b6d58c9736c28e, type: 3}
   _rarity: 3
   _weight: 0.2

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using UnityEngine;
 
 namespace _Project.Scripts.Core
@@ -28,6 +28,8 @@ namespace _Project.Scripts.Core
         public int MaxRounds => _maxRounds;
         public bool IsPaused => _isPaused;
         public bool IsGameplayFrozen => _isGameplayFrozen || _isTutorialFrozen;
+        // Faux pour une victoire immédiate (triche) : la vague en cours ne rapporte pas de points
+        public bool IsLastWaveWon { get; private set; }
         public bool IsGameOver => _currentPhase == GamePhase.Victory || _currentPhase == GamePhase.Defeat;
 
         public event Action<GamePhase> PhaseChanged;
@@ -101,6 +103,7 @@ namespace _Project.Scripts.Core
 
             if (_currentRound >= _maxRounds)
             {
+                IsLastWaveWon = true;
                 TriggerVictory();
                 return;
             }

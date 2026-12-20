@@ -15,23 +15,23 @@ MonoBehaviour:
   _groups:
   - _enemy: {fileID: 11400000, guid: 1a0e5fde4f95395468d4bd4473551de0, type: 2}
     _count: 1
-    _startDelay: 6.5
+    _startDelay: 0
     _spawnInterval: 0
     _isGrouped: 1
   - _enemy: {fileID: 11400000, guid: 9db5561c9f521814e97e9dc19d7501fa, type: 2}
     _count: 22
     _startDelay: 0
-    _spawnInterval: 1
+    _spawnInterval: 0.9
     _isGrouped: 0
   - _enemy: {fileID: 11400000, guid: 9db5561c9f521814e97e9dc19d7501fa, type: 2}
     _count: 22
     _startDelay: 3.5
-    _spawnInterval: 1
+    _spawnInterval: 0.8
     _isGrouped: 0
   - _enemy: {fileID: 11400000, guid: 9db5561c9f521814e97e9dc19d7501fa, type: 2}
     _count: 21
     _startDelay: 6.9
-    _spawnInterval: 1
+    _spawnInterval: 0.7
     _isGrouped: 0
   - _enemy: {fileID: 11400000, guid: 2459dd2620799bf418714391f6ae249a, type: 2}
     _count: 10
@@ -45,21 +45,21 @@ MonoBehaviour:
     _isGrouped: 1
   - _enemy: {fileID: 11400000, guid: 2459dd2620799bf418714391f6ae249a, type: 2}
     _count: 9
-    _startDelay: 16.2
+    _startDelay: 15.1
     _spawnInterval: 0
     _isGrouped: 1
   - _enemy: {fileID: 11400000, guid: 2459dd2620799bf418714391f6ae249a, type: 2}
     _count: 9
-    _startDelay: 22.7
+    _startDelay: 19
     _spawnInterval: 0
     _isGrouped: 1
   - _enemy: {fileID: 11400000, guid: 883b25eea67b90e418559dea53969d7b, type: 2}
     _count: 10
     _startDelay: 0
-    _spawnInterval: 2.2
+    _spawnInterval: 1.9
     _isGrouped: 1
   - _enemy: {fileID: 11400000, guid: 883b25eea67b90e418559dea53969d7b, type: 2}
     _count: 9
     _startDelay: 5.2
-    _spawnInterval: 2.6
+    _spawnInterval: 2
     _isGrouped: 1

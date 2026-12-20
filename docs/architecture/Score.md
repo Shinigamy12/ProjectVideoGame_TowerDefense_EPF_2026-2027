@@ -6,7 +6,7 @@ Code dans `Scripts/Core/Score`. Décision d'équipe (14/12) : le score se gagne 
 
 - **Formule d'une vague gagnée** : `100 × numéro de la manche` (score fixe du niveau) + **bonus de rapidité**, de 100 points (vague finie instantanément) à 0 (vague de 60 s ou plus), jamais négatif. Exemple : manche 3 finie en 15 s = 300 + 75 = 375. Les trois nombres sont réglables sur le `ScoreManager` (Points Per Round, Max Time Bonus, Reference Wave Duration), à équilibrer.
 - **Temps mesuré** : seulement la phase de vague (`WaveDefense`), du clic sur « Lancer la vague » à la fin de la vague. Le temps de pose ne compte pas. Le chronomètre additionne `Time.deltaTime` : il s'arrête pendant la pause et le choix des cartes.
-- **Défaite** : la vague en cours ne rapporte rien ; le total des vagues gagnées est gardé. **Partie abandonnée** (retour au menu) : rien n'est enregistré.
+- **Défaite** : la vague en cours ne rapporte rien ; le total des vagues gagnées est gardé. **Partie abandonnée** (retour au menu) : rien n'est enregistré. **Victoire immédiate** (bouton invisible, `InstantVictoryCheat`) : le score actuel est enregistré, la vague en cours ne rapporte rien (`GameManager.IsLastWaveWon` n'est vrai que pour la vraie dernière vague gagnée).
 
 ## ScoreManager
 

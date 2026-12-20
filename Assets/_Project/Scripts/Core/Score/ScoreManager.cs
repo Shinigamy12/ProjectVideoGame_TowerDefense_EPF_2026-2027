@@ -103,7 +103,8 @@ namespace _Project.Scripts.Core.Score
                 _waveRound = _gameManager.CurrentRound;
                 _waveDuration = 0f;
             }
-            else if (_previousPhase == GamePhase.WaveDefense && phase != GamePhase.Defeat)
+            else if (_previousPhase == GamePhase.WaveDefense && phase != GamePhase.Defeat
+                && (phase != GamePhase.Victory || _gameManager.IsLastWaveWon))
             {
                 AddWaveScore();
             }

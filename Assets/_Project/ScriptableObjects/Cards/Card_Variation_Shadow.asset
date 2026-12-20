@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Card_Variation_Shadow
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Cards.Weapons.WandVariationCardData
   _displayName: Baguette d'ombre
-  _description: "Variation d\xE9finitive de la baguette"
+  _description: "Envoie un nuage d'ombre lent qui blesse tous les ennemis qu'il traverse. Choix d\xE9finitif."
   _icon: {fileID: 21300000, guid: 183df7c6e2494769909c78bb3f9441c3, type: 3}
   _rarity: 0
   _weight: 1

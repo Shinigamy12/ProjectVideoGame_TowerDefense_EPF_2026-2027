@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Card_Variation_Lightning
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Cards.Weapons.WandVariationCardData
   _displayName: Baguette de foudre
-  _description: "Variation d\xE9finitive de la baguette"
+  _description: "Tire des \xE9clairs tr\xE8s rapides qui font peu de d\xE9g\xE2ts. Choix d\xE9finitif."
   _icon: {fileID: 21300000, guid: 2fd1a320124f4004bb7f9deaf7ca52ff, type: 3}
   _rarity: 0
   _weight: 1
