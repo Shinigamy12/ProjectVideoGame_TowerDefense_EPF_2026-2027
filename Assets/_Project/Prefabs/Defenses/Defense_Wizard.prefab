@@ -136,6 +136,7 @@ GameObject:
   - component: {fileID: 7133254785052843417}
   - component: {fileID: 840250932089661133}
   - component: {fileID: 5242613925899460546}
+  - component: {fileID: 8431164106585486558}
   m_Layer: 0
   m_Name: Defense_Wizard
   m_TagString: Untagged
@@ -217,3 +218,31 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Grid.DefenseShooter
   _projectilePrefab: {fileID: 6769317885653124567, guid: cd98a5c162dbc83479b931ac45bb8dfd, type: 3}
   _firePoint: {fileID: 5222942683265670011}
+--- !u!114 &8431164106585486558
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5604636690499845874}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c32eec84a0ec425eb6ec03d3ee8bb0dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Audio.SfxOnEvents
+  _attack:
+    _clips:
+    - {fileID: 8300000, guid: ea11ba098332d294c98b77cbcc213d2a, type: 3}
+    _volume: 1
+  _damage:
+    _clips: []
+    _volume: 1
+  _death:
+    _clips: []
+    _volume: 1
+  _appear:
+    _clips: []
+    _volume: 1
+  _disappear:
+    _clips: []
+    _volume: 1

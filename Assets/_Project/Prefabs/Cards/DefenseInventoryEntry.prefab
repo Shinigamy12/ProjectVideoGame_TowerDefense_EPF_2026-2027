@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 5252854883377578428}
   - component: {fileID: 6605841243526775215}
   - component: {fileID: 8941529801061480357}
+  - component: {fileID: 8217072661474195110}
   m_Layer: 5
   m_Name: DefenseInventoryEntry
   m_TagString: Untagged
@@ -121,6 +122,29 @@ MonoBehaviour:
   _iconImage: {fileID: 8350679379921311725}
   _nameText: {fileID: 5588641479166073329}
   _countText: {fileID: 3257062958621013277}
+--- !u!114 &8217072661474195110
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1311527676543558929}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b6572e647b54962b3830c77086df41a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Audio.UiButtonSfx
+  _hover:
+    _clips:
+    - {fileID: 8300000, guid: 7b132fd762139264bbc8bc9d6228882a, type: 3}
+    - {fileID: 8300000, guid: efc279ab1f69a024daeff82db4ad2f4d, type: 3}
+    - {fileID: 8300000, guid: bb607e01375050e4d8875d839884f58d, type: 3}
+    - {fileID: 8300000, guid: 907dd32057824584a917054a774d41ac, type: 3}
+    - {fileID: 8300000, guid: efc279ab1f69a024daeff82db4ad2f4d, type: 3}
+    _volume: 1
+  _click:
+    _clips: []
+    _volume: 1
 --- !u!1 &1681963714703298376
 GameObject:
   m_ObjectHideFlags: 0

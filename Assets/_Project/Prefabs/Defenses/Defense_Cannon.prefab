@@ -230,6 +230,7 @@ GameObject:
   - component: {fileID: 840250932089661133}
   - component: {fileID: 5242613925899460546}
   - component: {fileID: 4815162342108765434}
+  - component: {fileID: 3317147471438039105}
   m_Layer: 0
   m_Name: Defense_Cannon
   m_TagString: Untagged
@@ -325,3 +326,31 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Grid.DefenseAim
   _barrel: {fileID: 4815162342108765433}
   _turnSpeed: 360
+--- !u!114 &3317147471438039105
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5604636690499845874}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c32eec84a0ec425eb6ec03d3ee8bb0dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Audio.SfxOnEvents
+  _attack:
+    _clips:
+    - {fileID: 8300000, guid: 2cc9653e0d76c654e838bf12513d4ac8, type: 3}
+    _volume: 1
+  _damage:
+    _clips: []
+    _volume: 1
+  _death:
+    _clips: []
+    _volume: 1
+  _appear:
+    _clips: []
+    _volume: 1
+  _disappear:
+    _clips: []
+    _volume: 1

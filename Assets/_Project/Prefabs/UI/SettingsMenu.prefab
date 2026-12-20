@@ -75,7 +75,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4280164650
   m_fontColor: {r: 0.16470589, g: 0.12941177, b: 0.11764706, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -88,7 +88,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -875,7 +875,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4280164650
   m_fontColor: {r: 0.16470589, g: 0.12941177, b: 0.11764706, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -888,7 +888,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -1244,7 +1244,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Option A
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1266,7 +1266,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -1460,6 +1460,7 @@ GameObject:
   - component: {fileID: 7760231041301303092}
   - component: {fileID: 4539562055130233132}
   - component: {fileID: 6285977887896593065}
+  - component: {fileID: 7159023101607099453}
   m_Layer: 0
   m_Name: Keyboard
   m_TagString: Untagged
@@ -1569,6 +1570,32 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &7159023101607099453
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 806040223256749865}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b6572e647b54962b3830c77086df41a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Audio.UiButtonSfx
+  _hover:
+    _clips:
+    - {fileID: 8300000, guid: 7b132fd762139264bbc8bc9d6228882a, type: 3}
+    - {fileID: 8300000, guid: efc279ab1f69a024daeff82db4ad2f4d, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    - {fileID: 8300000, guid: 907dd32057824584a917054a774d41ac, type: 3}
+    - {fileID: 8300000, guid: a4679ee7fe8103c42a0809d8c967bc8d, type: 3}
+    _volume: 1
+  _click:
+    _clips:
+    - {fileID: 8300000, guid: 7fe6e2cae40db8d4cb6758be9fb562dc, type: 3}
+    - {fileID: 8300000, guid: 63a42c7a1bdec1146972e33eda78428b, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    _volume: 1
 --- !u!1 &921545983658977139
 GameObject:
   m_ObjectHideFlags: 0
@@ -1962,6 +1989,7 @@ GameObject:
   - component: {fileID: 8588125790700141004}
   - component: {fileID: 3316230846015699738}
   - component: {fileID: 8062412954708649716}
+  - component: {fileID: 5901694903584585063}
   m_Layer: 0
   m_Name: Tab_0
   m_TagString: Untagged
@@ -2071,6 +2099,32 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &5901694903584585063
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1042227399076347243}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b6572e647b54962b3830c77086df41a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Audio.UiButtonSfx
+  _hover:
+    _clips:
+    - {fileID: 8300000, guid: 7b132fd762139264bbc8bc9d6228882a, type: 3}
+    - {fileID: 8300000, guid: efc279ab1f69a024daeff82db4ad2f4d, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    - {fileID: 8300000, guid: 907dd32057824584a917054a774d41ac, type: 3}
+    - {fileID: 8300000, guid: a4679ee7fe8103c42a0809d8c967bc8d, type: 3}
+    _volume: 1
+  _click:
+    _clips:
+    - {fileID: 8300000, guid: 7fe6e2cae40db8d4cb6758be9fb562dc, type: 3}
+    - {fileID: 8300000, guid: 63a42c7a1bdec1146972e33eda78428b, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    _volume: 1
 --- !u!1 &1157153206069761818
 GameObject:
   m_ObjectHideFlags: 0
@@ -2140,6 +2194,7 @@ GameObject:
   - component: {fileID: 5073547727371555661}
   - component: {fileID: 2825401939977088511}
   - component: {fileID: 4901824412230747682}
+  - component: {fileID: 3027527633801450817}
   m_Layer: 0
   m_Name: Keyboard
   m_TagString: Untagged
@@ -2249,6 +2304,32 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &3027527633801450817
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1240134991143322111}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b6572e647b54962b3830c77086df41a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Audio.UiButtonSfx
+  _hover:
+    _clips:
+    - {fileID: 8300000, guid: 7b132fd762139264bbc8bc9d6228882a, type: 3}
+    - {fileID: 8300000, guid: efc279ab1f69a024daeff82db4ad2f4d, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    - {fileID: 8300000, guid: 907dd32057824584a917054a774d41ac, type: 3}
+    - {fileID: 8300000, guid: a4679ee7fe8103c42a0809d8c967bc8d, type: 3}
+    _volume: 1
+  _click:
+    _clips:
+    - {fileID: 8300000, guid: 7fe6e2cae40db8d4cb6758be9fb562dc, type: 3}
+    - {fileID: 8300000, guid: 63a42c7a1bdec1146972e33eda78428b, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    _volume: 1
 --- !u!1 &1282808015062510984
 GameObject:
   m_ObjectHideFlags: 0
@@ -2261,6 +2342,7 @@ GameObject:
   - component: {fileID: 6632980847513292180}
   - component: {fileID: 6185868001741344561}
   - component: {fileID: 6026306351768881471}
+  - component: {fileID: 8239554967364054629}
   m_Layer: 0
   m_Name: Tab_3
   m_TagString: Untagged
@@ -2370,6 +2452,32 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &8239554967364054629
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1282808015062510984}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b6572e647b54962b3830c77086df41a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Audio.UiButtonSfx
+  _hover:
+    _clips:
+    - {fileID: 8300000, guid: 7b132fd762139264bbc8bc9d6228882a, type: 3}
+    - {fileID: 8300000, guid: efc279ab1f69a024daeff82db4ad2f4d, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    - {fileID: 8300000, guid: 907dd32057824584a917054a774d41ac, type: 3}
+    - {fileID: 8300000, guid: a4679ee7fe8103c42a0809d8c967bc8d, type: 3}
+    _volume: 1
+  _click:
+    _clips:
+    - {fileID: 8300000, guid: 7fe6e2cae40db8d4cb6758be9fb562dc, type: 3}
+    - {fileID: 8300000, guid: 63a42c7a1bdec1146972e33eda78428b, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    _volume: 1
 --- !u!1 &1326647940953931049
 GameObject:
   m_ObjectHideFlags: 0
@@ -2382,6 +2490,7 @@ GameObject:
   - component: {fileID: 7955391154135032906}
   - component: {fileID: 8076188555870185712}
   - component: {fileID: 7806957475573131522}
+  - component: {fileID: 131575835710036398}
   m_Layer: 0
   m_Name: Keyboard
   m_TagString: Untagged
@@ -2491,6 +2600,32 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &131575835710036398
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1326647940953931049}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b6572e647b54962b3830c77086df41a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Audio.UiButtonSfx
+  _hover:
+    _clips:
+    - {fileID: 8300000, guid: 7b132fd762139264bbc8bc9d6228882a, type: 3}
+    - {fileID: 8300000, guid: efc279ab1f69a024daeff82db4ad2f4d, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    - {fileID: 8300000, guid: 907dd32057824584a917054a774d41ac, type: 3}
+    - {fileID: 8300000, guid: a4679ee7fe8103c42a0809d8c967bc8d, type: 3}
+    _volume: 1
+  _click:
+    _clips:
+    - {fileID: 8300000, guid: 7fe6e2cae40db8d4cb6758be9fb562dc, type: 3}
+    - {fileID: 8300000, guid: 63a42c7a1bdec1146972e33eda78428b, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    _volume: 1
 --- !u!1 &1347947736195284061
 GameObject:
   m_ObjectHideFlags: 0
@@ -3186,6 +3321,7 @@ GameObject:
   - component: {fileID: 3829845501318188008}
   - component: {fileID: 3044873205280204335}
   - component: {fileID: 4446414663296853825}
+  - component: {fileID: 6095254270585725789}
   m_Layer: 0
   m_Name: Keyboard
   m_TagString: Untagged
@@ -3295,6 +3431,32 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &6095254270585725789
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1649275952137246451}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b6572e647b54962b3830c77086df41a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Audio.UiButtonSfx
+  _hover:
+    _clips:
+    - {fileID: 8300000, guid: 7b132fd762139264bbc8bc9d6228882a, type: 3}
+    - {fileID: 8300000, guid: efc279ab1f69a024daeff82db4ad2f4d, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    - {fileID: 8300000, guid: 907dd32057824584a917054a774d41ac, type: 3}
+    - {fileID: 8300000, guid: a4679ee7fe8103c42a0809d8c967bc8d, type: 3}
+    _volume: 1
+  _click:
+    _clips:
+    - {fileID: 8300000, guid: 7fe6e2cae40db8d4cb6758be9fb562dc, type: 3}
+    - {fileID: 8300000, guid: 63a42c7a1bdec1146972e33eda78428b, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    _volume: 1
 --- !u!1 &1699081917186856057
 GameObject:
   m_ObjectHideFlags: 0
@@ -3693,7 +3855,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4280164650
   m_fontColor: {r: 0.16470589, g: 0.12941177, b: 0.11764706, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -3706,7 +3868,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -5876,6 +6038,7 @@ GameObject:
   - component: {fileID: 8255695223763862794}
   - component: {fileID: 4499756692485565254}
   - component: {fileID: 2143996136498833991}
+  - component: {fileID: 7100619778168654627}
   m_Layer: 0
   m_Name: Gamepad
   m_TagString: Untagged
@@ -5985,6 +6148,32 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &7100619778168654627
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2665133678965472171}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b6572e647b54962b3830c77086df41a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Audio.UiButtonSfx
+  _hover:
+    _clips:
+    - {fileID: 8300000, guid: 7b132fd762139264bbc8bc9d6228882a, type: 3}
+    - {fileID: 8300000, guid: efc279ab1f69a024daeff82db4ad2f4d, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    - {fileID: 8300000, guid: 907dd32057824584a917054a774d41ac, type: 3}
+    - {fileID: 8300000, guid: a4679ee7fe8103c42a0809d8c967bc8d, type: 3}
+    _volume: 1
+  _click:
+    _clips:
+    - {fileID: 8300000, guid: 7fe6e2cae40db8d4cb6758be9fb562dc, type: 3}
+    - {fileID: 8300000, guid: 63a42c7a1bdec1146972e33eda78428b, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    _volume: 1
 --- !u!1 &2673659388008220125
 GameObject:
   m_ObjectHideFlags: 0
@@ -6250,6 +6439,7 @@ GameObject:
   - component: {fileID: 1482401067259231105}
   - component: {fileID: 5719468509200409161}
   - component: {fileID: 6494611938123153043}
+  - component: {fileID: 1062011411441632526}
   m_Layer: 0
   m_Name: Keyboard
   m_TagString: Untagged
@@ -6359,6 +6549,32 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1062011411441632526
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2751310782073341212}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b6572e647b54962b3830c77086df41a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Audio.UiButtonSfx
+  _hover:
+    _clips:
+    - {fileID: 8300000, guid: 7b132fd762139264bbc8bc9d6228882a, type: 3}
+    - {fileID: 8300000, guid: efc279ab1f69a024daeff82db4ad2f4d, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    - {fileID: 8300000, guid: 907dd32057824584a917054a774d41ac, type: 3}
+    - {fileID: 8300000, guid: a4679ee7fe8103c42a0809d8c967bc8d, type: 3}
+    _volume: 1
+  _click:
+    _clips:
+    - {fileID: 8300000, guid: 7fe6e2cae40db8d4cb6758be9fb562dc, type: 3}
+    - {fileID: 8300000, guid: 63a42c7a1bdec1146972e33eda78428b, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    _volume: 1
 --- !u!1 &2812438586227965393
 GameObject:
   m_ObjectHideFlags: 0
@@ -6371,6 +6587,7 @@ GameObject:
   - component: {fileID: 7467576387708241592}
   - component: {fileID: 4023045354461772283}
   - component: {fileID: 2695177625412794327}
+  - component: {fileID: 575499743503703315}
   m_Layer: 0
   m_Name: Gamepad
   m_TagString: Untagged
@@ -6480,6 +6697,32 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &575499743503703315
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2812438586227965393}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b6572e647b54962b3830c77086df41a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Audio.UiButtonSfx
+  _hover:
+    _clips:
+    - {fileID: 8300000, guid: 7b132fd762139264bbc8bc9d6228882a, type: 3}
+    - {fileID: 8300000, guid: efc279ab1f69a024daeff82db4ad2f4d, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    - {fileID: 8300000, guid: 907dd32057824584a917054a774d41ac, type: 3}
+    - {fileID: 8300000, guid: a4679ee7fe8103c42a0809d8c967bc8d, type: 3}
+    _volume: 1
+  _click:
+    _clips:
+    - {fileID: 8300000, guid: 7fe6e2cae40db8d4cb6758be9fb562dc, type: 3}
+    - {fileID: 8300000, guid: 63a42c7a1bdec1146972e33eda78428b, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    _volume: 1
 --- !u!1 &2817422826848699106
 GameObject:
   m_ObjectHideFlags: 0
@@ -6692,7 +6935,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4280164650
   m_fontColor: {r: 0.16470589, g: 0.12941177, b: 0.11764706, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -6705,7 +6948,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -7371,7 +7614,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4280164650
   m_fontColor: {r: 0.16470589, g: 0.12941177, b: 0.11764706, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -7384,7 +7627,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -7761,7 +8004,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4280164650
   m_fontColor: {r: 0.16470589, g: 0.12941177, b: 0.11764706, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -7774,7 +8017,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -8378,7 +8621,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4280164650
   m_fontColor: {r: 0.16470589, g: 0.12941177, b: 0.11764706, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -8391,7 +8634,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -8560,6 +8803,7 @@ GameObject:
   - component: {fileID: 6105444242756649417}
   - component: {fileID: 1977266506268837527}
   - component: {fileID: 6340639805992698352}
+  - component: {fileID: 6783993085905951192}
   m_Layer: 0
   m_Name: Back
   m_TagString: Untagged
@@ -8669,6 +8913,31 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &6783993085905951192
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3452177247468854173}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b6572e647b54962b3830c77086df41a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Audio.UiButtonSfx
+  _hover:
+    _clips:
+    - {fileID: 8300000, guid: 7b132fd762139264bbc8bc9d6228882a, type: 3}
+    - {fileID: 8300000, guid: efc279ab1f69a024daeff82db4ad2f4d, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    - {fileID: 8300000, guid: 907dd32057824584a917054a774d41ac, type: 3}
+    - {fileID: 8300000, guid: a4679ee7fe8103c42a0809d8c967bc8d, type: 3}
+    _volume: 1
+  _click:
+    _clips:
+    - {fileID: 8300000, guid: e0940da7ac3a22347bcc83f2f5072e43, type: 3}
+    - {fileID: 8300000, guid: 99d15e5c566fa0d41b804a74d02eaacb, type: 3}
+    _volume: 1
 --- !u!1 &3452627561252786159
 GameObject:
   m_ObjectHideFlags: 0
@@ -8681,6 +8950,7 @@ GameObject:
   - component: {fileID: 6255870721242587396}
   - component: {fileID: 3633351748277146391}
   - component: {fileID: 8114831989047858661}
+  - component: {fileID: 7049631829302337835}
   m_Layer: 0
   m_Name: Keyboard
   m_TagString: Untagged
@@ -8790,6 +9060,32 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &7049631829302337835
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3452627561252786159}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b6572e647b54962b3830c77086df41a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Audio.UiButtonSfx
+  _hover:
+    _clips:
+    - {fileID: 8300000, guid: 7b132fd762139264bbc8bc9d6228882a, type: 3}
+    - {fileID: 8300000, guid: efc279ab1f69a024daeff82db4ad2f4d, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    - {fileID: 8300000, guid: 907dd32057824584a917054a774d41ac, type: 3}
+    - {fileID: 8300000, guid: a4679ee7fe8103c42a0809d8c967bc8d, type: 3}
+    _volume: 1
+  _click:
+    _clips:
+    - {fileID: 8300000, guid: 7fe6e2cae40db8d4cb6758be9fb562dc, type: 3}
+    - {fileID: 8300000, guid: 63a42c7a1bdec1146972e33eda78428b, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    _volume: 1
 --- !u!1 &3590997312548374393
 GameObject:
   m_ObjectHideFlags: 0
@@ -8859,6 +9155,7 @@ GameObject:
   - component: {fileID: 9222455714851887901}
   - component: {fileID: 4321488942567426574}
   - component: {fileID: 1193697563820224736}
+  - component: {fileID: 3890604161635365968}
   m_Layer: 0
   m_Name: Gamepad
   m_TagString: Untagged
@@ -8968,6 +9265,32 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &3890604161635365968
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3613750293411450347}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b6572e647b54962b3830c77086df41a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Audio.UiButtonSfx
+  _hover:
+    _clips:
+    - {fileID: 8300000, guid: 7b132fd762139264bbc8bc9d6228882a, type: 3}
+    - {fileID: 8300000, guid: efc279ab1f69a024daeff82db4ad2f4d, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    - {fileID: 8300000, guid: 907dd32057824584a917054a774d41ac, type: 3}
+    - {fileID: 8300000, guid: a4679ee7fe8103c42a0809d8c967bc8d, type: 3}
+    _volume: 1
+  _click:
+    _clips:
+    - {fileID: 8300000, guid: 7fe6e2cae40db8d4cb6758be9fb562dc, type: 3}
+    - {fileID: 8300000, guid: 63a42c7a1bdec1146972e33eda78428b, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    _volume: 1
 --- !u!1 &3701522747254955123
 GameObject:
   m_ObjectHideFlags: 0
@@ -9158,6 +9481,7 @@ GameObject:
   - component: {fileID: 800699500029313932}
   - component: {fileID: 935018365460758792}
   - component: {fileID: 3858536757890366306}
+  - component: {fileID: 5908620624097563004}
   m_Layer: 0
   m_Name: Gamepad
   m_TagString: Untagged
@@ -9267,6 +9591,32 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &5908620624097563004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3723487479701875037}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b6572e647b54962b3830c77086df41a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Audio.UiButtonSfx
+  _hover:
+    _clips:
+    - {fileID: 8300000, guid: 7b132fd762139264bbc8bc9d6228882a, type: 3}
+    - {fileID: 8300000, guid: efc279ab1f69a024daeff82db4ad2f4d, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    - {fileID: 8300000, guid: 907dd32057824584a917054a774d41ac, type: 3}
+    - {fileID: 8300000, guid: a4679ee7fe8103c42a0809d8c967bc8d, type: 3}
+    _volume: 1
+  _click:
+    _clips:
+    - {fileID: 8300000, guid: 7fe6e2cae40db8d4cb6758be9fb562dc, type: 3}
+    - {fileID: 8300000, guid: 63a42c7a1bdec1146972e33eda78428b, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    _volume: 1
 --- !u!1 &3733559176519546207
 GameObject:
   m_ObjectHideFlags: 0
@@ -9279,6 +9629,7 @@ GameObject:
   - component: {fileID: 751973877846536798}
   - component: {fileID: 2575979940056975035}
   - component: {fileID: 998462156830489453}
+  - component: {fileID: 6089803620007760697}
   m_Layer: 0
   m_Name: Gamepad
   m_TagString: Untagged
@@ -9388,6 +9739,32 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &6089803620007760697
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3733559176519546207}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b6572e647b54962b3830c77086df41a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Audio.UiButtonSfx
+  _hover:
+    _clips:
+    - {fileID: 8300000, guid: 7b132fd762139264bbc8bc9d6228882a, type: 3}
+    - {fileID: 8300000, guid: efc279ab1f69a024daeff82db4ad2f4d, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    - {fileID: 8300000, guid: 907dd32057824584a917054a774d41ac, type: 3}
+    - {fileID: 8300000, guid: a4679ee7fe8103c42a0809d8c967bc8d, type: 3}
+    _volume: 1
+  _click:
+    _clips:
+    - {fileID: 8300000, guid: 7fe6e2cae40db8d4cb6758be9fb562dc, type: 3}
+    - {fileID: 8300000, guid: 63a42c7a1bdec1146972e33eda78428b, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    _volume: 1
 --- !u!1 &3746025057829751928
 GameObject:
   m_ObjectHideFlags: 0
@@ -9550,6 +9927,7 @@ GameObject:
   - component: {fileID: 4939668120093307735}
   - component: {fileID: 8601276054952510306}
   - component: {fileID: 3705094325999361945}
+  - component: {fileID: 4079530598043042161}
   m_Layer: 0
   m_Name: ResetBindings
   m_TagString: Untagged
@@ -9659,6 +10037,32 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &4079530598043042161
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3819241392301289035}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b6572e647b54962b3830c77086df41a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Audio.UiButtonSfx
+  _hover:
+    _clips:
+    - {fileID: 8300000, guid: 7b132fd762139264bbc8bc9d6228882a, type: 3}
+    - {fileID: 8300000, guid: efc279ab1f69a024daeff82db4ad2f4d, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    - {fileID: 8300000, guid: 907dd32057824584a917054a774d41ac, type: 3}
+    - {fileID: 8300000, guid: a4679ee7fe8103c42a0809d8c967bc8d, type: 3}
+    _volume: 1
+  _click:
+    _clips:
+    - {fileID: 8300000, guid: 7fe6e2cae40db8d4cb6758be9fb562dc, type: 3}
+    - {fileID: 8300000, guid: 63a42c7a1bdec1146972e33eda78428b, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    _volume: 1
 --- !u!1 &3824190511389029567
 GameObject:
   m_ObjectHideFlags: 0
@@ -10059,7 +10463,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4280164650
   m_fontColor: {r: 0.16470589, g: 0.12941177, b: 0.11764706, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -10072,7 +10476,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -10174,6 +10578,7 @@ GameObject:
   - component: {fileID: 5636027688864321425}
   - component: {fileID: 4205304474486471530}
   - component: {fileID: 8784964168078038134}
+  - component: {fileID: 8063829349153499641}
   m_Layer: 0
   m_Name: Gamepad
   m_TagString: Untagged
@@ -10283,6 +10688,32 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &8063829349153499641
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4062421133047225262}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b6572e647b54962b3830c77086df41a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Audio.UiButtonSfx
+  _hover:
+    _clips:
+    - {fileID: 8300000, guid: 7b132fd762139264bbc8bc9d6228882a, type: 3}
+    - {fileID: 8300000, guid: efc279ab1f69a024daeff82db4ad2f4d, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    - {fileID: 8300000, guid: 907dd32057824584a917054a774d41ac, type: 3}
+    - {fileID: 8300000, guid: a4679ee7fe8103c42a0809d8c967bc8d, type: 3}
+    _volume: 1
+  _click:
+    _clips:
+    - {fileID: 8300000, guid: 7fe6e2cae40db8d4cb6758be9fb562dc, type: 3}
+    - {fileID: 8300000, guid: 63a42c7a1bdec1146972e33eda78428b, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    _volume: 1
 --- !u!1 &4086185280657185115
 GameObject:
   m_ObjectHideFlags: 0
@@ -10618,7 +11049,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4280164650
   m_fontColor: {r: 0.16470589, g: 0.12941177, b: 0.11764706, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -10631,7 +11062,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -10733,6 +11164,7 @@ GameObject:
   - component: {fileID: 7527832388726303183}
   - component: {fileID: 6670432880694707287}
   - component: {fileID: 2767527241457047055}
+  - component: {fileID: 4837452528703348374}
   m_Layer: 0
   m_Name: Tab_1
   m_TagString: Untagged
@@ -10842,6 +11274,32 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &4837452528703348374
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4224201840220009255}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b6572e647b54962b3830c77086df41a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Audio.UiButtonSfx
+  _hover:
+    _clips:
+    - {fileID: 8300000, guid: 7b132fd762139264bbc8bc9d6228882a, type: 3}
+    - {fileID: 8300000, guid: efc279ab1f69a024daeff82db4ad2f4d, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    - {fileID: 8300000, guid: 907dd32057824584a917054a774d41ac, type: 3}
+    - {fileID: 8300000, guid: a4679ee7fe8103c42a0809d8c967bc8d, type: 3}
+    _volume: 1
+  _click:
+    _clips:
+    - {fileID: 8300000, guid: 7fe6e2cae40db8d4cb6758be9fb562dc, type: 3}
+    - {fileID: 8300000, guid: 63a42c7a1bdec1146972e33eda78428b, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    _volume: 1
 --- !u!1 &4282931285006955402
 GameObject:
   m_ObjectHideFlags: 0
@@ -10929,6 +11387,7 @@ GameObject:
   - component: {fileID: 7835446153625661789}
   - component: {fileID: 2777373901591839109}
   - component: {fileID: 2895251458446194589}
+  - component: {fileID: 2553451253244007654}
   m_Layer: 0
   m_Name: Keyboard
   m_TagString: Untagged
@@ -11038,6 +11497,32 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &2553451253244007654
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4404518867714142449}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b6572e647b54962b3830c77086df41a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Audio.UiButtonSfx
+  _hover:
+    _clips:
+    - {fileID: 8300000, guid: 7b132fd762139264bbc8bc9d6228882a, type: 3}
+    - {fileID: 8300000, guid: efc279ab1f69a024daeff82db4ad2f4d, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    - {fileID: 8300000, guid: 907dd32057824584a917054a774d41ac, type: 3}
+    - {fileID: 8300000, guid: a4679ee7fe8103c42a0809d8c967bc8d, type: 3}
+    _volume: 1
+  _click:
+    _clips:
+    - {fileID: 8300000, guid: 7fe6e2cae40db8d4cb6758be9fb562dc, type: 3}
+    - {fileID: 8300000, guid: 63a42c7a1bdec1146972e33eda78428b, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    _volume: 1
 --- !u!1 &4431933657986024556
 GameObject:
   m_ObjectHideFlags: 0
@@ -11050,6 +11535,7 @@ GameObject:
   - component: {fileID: 5816919474123447982}
   - component: {fileID: 4624570898263043248}
   - component: {fileID: 4899868164468930973}
+  - component: {fileID: 461903149025841126}
   m_Layer: 0
   m_Name: Keyboard
   m_TagString: Untagged
@@ -11159,6 +11645,32 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &461903149025841126
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4431933657986024556}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b6572e647b54962b3830c77086df41a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Audio.UiButtonSfx
+  _hover:
+    _clips:
+    - {fileID: 8300000, guid: 7b132fd762139264bbc8bc9d6228882a, type: 3}
+    - {fileID: 8300000, guid: efc279ab1f69a024daeff82db4ad2f4d, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    - {fileID: 8300000, guid: 907dd32057824584a917054a774d41ac, type: 3}
+    - {fileID: 8300000, guid: a4679ee7fe8103c42a0809d8c967bc8d, type: 3}
+    _volume: 1
+  _click:
+    _clips:
+    - {fileID: 8300000, guid: 7fe6e2cae40db8d4cb6758be9fb562dc, type: 3}
+    - {fileID: 8300000, guid: 63a42c7a1bdec1146972e33eda78428b, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    _volume: 1
 --- !u!1 &4494988183304793960
 GameObject:
   m_ObjectHideFlags: 0
@@ -12223,6 +12735,7 @@ GameObject:
   - component: {fileID: 1516951928321747072}
   - component: {fileID: 8955735935346075369}
   - component: {fileID: 5129339286812922026}
+  - component: {fileID: 3205801879863334622}
   m_Layer: 0
   m_Name: Keyboard
   m_TagString: Untagged
@@ -12332,6 +12845,32 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &3205801879863334622
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4908247282654657375}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b6572e647b54962b3830c77086df41a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Audio.UiButtonSfx
+  _hover:
+    _clips:
+    - {fileID: 8300000, guid: 7b132fd762139264bbc8bc9d6228882a, type: 3}
+    - {fileID: 8300000, guid: efc279ab1f69a024daeff82db4ad2f4d, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    - {fileID: 8300000, guid: 907dd32057824584a917054a774d41ac, type: 3}
+    - {fileID: 8300000, guid: a4679ee7fe8103c42a0809d8c967bc8d, type: 3}
+    _volume: 1
+  _click:
+    _clips:
+    - {fileID: 8300000, guid: 7fe6e2cae40db8d4cb6758be9fb562dc, type: 3}
+    - {fileID: 8300000, guid: 63a42c7a1bdec1146972e33eda78428b, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    _volume: 1
 --- !u!1 &4951039759274002965
 GameObject:
   m_ObjectHideFlags: 0
@@ -12344,6 +12883,7 @@ GameObject:
   - component: {fileID: 8967944664325221329}
   - component: {fileID: 2089749668288325486}
   - component: {fileID: 1093532991604414497}
+  - component: {fileID: 7560019627262938986}
   m_Layer: 0
   m_Name: Gamepad
   m_TagString: Untagged
@@ -12453,6 +12993,32 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &7560019627262938986
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4951039759274002965}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b6572e647b54962b3830c77086df41a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Audio.UiButtonSfx
+  _hover:
+    _clips:
+    - {fileID: 8300000, guid: 7b132fd762139264bbc8bc9d6228882a, type: 3}
+    - {fileID: 8300000, guid: efc279ab1f69a024daeff82db4ad2f4d, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    - {fileID: 8300000, guid: 907dd32057824584a917054a774d41ac, type: 3}
+    - {fileID: 8300000, guid: a4679ee7fe8103c42a0809d8c967bc8d, type: 3}
+    _volume: 1
+  _click:
+    _clips:
+    - {fileID: 8300000, guid: 7fe6e2cae40db8d4cb6758be9fb562dc, type: 3}
+    - {fileID: 8300000, guid: 63a42c7a1bdec1146972e33eda78428b, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    _volume: 1
 --- !u!1 &5033813148045569374
 GameObject:
   m_ObjectHideFlags: 0
@@ -12653,6 +13219,7 @@ GameObject:
   - component: {fileID: 8064549128931240341}
   - component: {fileID: 442913323569415536}
   - component: {fileID: 197461125630540123}
+  - component: {fileID: 4104391697157082947}
   m_Layer: 0
   m_Name: Keyboard
   m_TagString: Untagged
@@ -12762,6 +13329,32 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &4104391697157082947
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5139459170531393266}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b6572e647b54962b3830c77086df41a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Audio.UiButtonSfx
+  _hover:
+    _clips:
+    - {fileID: 8300000, guid: 7b132fd762139264bbc8bc9d6228882a, type: 3}
+    - {fileID: 8300000, guid: efc279ab1f69a024daeff82db4ad2f4d, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    - {fileID: 8300000, guid: 907dd32057824584a917054a774d41ac, type: 3}
+    - {fileID: 8300000, guid: a4679ee7fe8103c42a0809d8c967bc8d, type: 3}
+    _volume: 1
+  _click:
+    _clips:
+    - {fileID: 8300000, guid: 7fe6e2cae40db8d4cb6758be9fb562dc, type: 3}
+    - {fileID: 8300000, guid: 63a42c7a1bdec1146972e33eda78428b, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    _volume: 1
 --- !u!1 &5156013438598801926
 GameObject:
   m_ObjectHideFlags: 0
@@ -12952,6 +13545,7 @@ GameObject:
   - component: {fileID: 3713210290517517513}
   - component: {fileID: 5728090983437244334}
   - component: {fileID: 1776137299198795207}
+  - component: {fileID: 2528351650689641630}
   m_Layer: 0
   m_Name: Keyboard
   m_TagString: Untagged
@@ -13061,6 +13655,32 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &2528351650689641630
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5156622340115158698}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b6572e647b54962b3830c77086df41a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Audio.UiButtonSfx
+  _hover:
+    _clips:
+    - {fileID: 8300000, guid: 7b132fd762139264bbc8bc9d6228882a, type: 3}
+    - {fileID: 8300000, guid: efc279ab1f69a024daeff82db4ad2f4d, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    - {fileID: 8300000, guid: 907dd32057824584a917054a774d41ac, type: 3}
+    - {fileID: 8300000, guid: a4679ee7fe8103c42a0809d8c967bc8d, type: 3}
+    _volume: 1
+  _click:
+    _clips:
+    - {fileID: 8300000, guid: 7fe6e2cae40db8d4cb6758be9fb562dc, type: 3}
+    - {fileID: 8300000, guid: 63a42c7a1bdec1146972e33eda78428b, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    _volume: 1
 --- !u!1 &5219613992909523674
 GameObject:
   m_ObjectHideFlags: 0
@@ -13073,6 +13693,7 @@ GameObject:
   - component: {fileID: 635945691497373670}
   - component: {fileID: 1956608913162842320}
   - component: {fileID: 3713195304423659981}
+  - component: {fileID: 2478120628935242293}
   m_Layer: 0
   m_Name: Gamepad
   m_TagString: Untagged
@@ -13182,6 +13803,32 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &2478120628935242293
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5219613992909523674}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b6572e647b54962b3830c77086df41a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Audio.UiButtonSfx
+  _hover:
+    _clips:
+    - {fileID: 8300000, guid: 7b132fd762139264bbc8bc9d6228882a, type: 3}
+    - {fileID: 8300000, guid: efc279ab1f69a024daeff82db4ad2f4d, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    - {fileID: 8300000, guid: 907dd32057824584a917054a774d41ac, type: 3}
+    - {fileID: 8300000, guid: a4679ee7fe8103c42a0809d8c967bc8d, type: 3}
+    _volume: 1
+  _click:
+    _clips:
+    - {fileID: 8300000, guid: 7fe6e2cae40db8d4cb6758be9fb562dc, type: 3}
+    - {fileID: 8300000, guid: 63a42c7a1bdec1146972e33eda78428b, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    _volume: 1
 --- !u!1 &5246078470219657441
 GameObject:
   m_ObjectHideFlags: 0
@@ -13194,6 +13841,7 @@ GameObject:
   - component: {fileID: 3382467664335167020}
   - component: {fileID: 5663812711808765158}
   - component: {fileID: 1220141333214719004}
+  - component: {fileID: 4443055281532633547}
   m_Layer: 0
   m_Name: Keyboard
   m_TagString: Untagged
@@ -13303,6 +13951,32 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &4443055281532633547
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5246078470219657441}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b6572e647b54962b3830c77086df41a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Audio.UiButtonSfx
+  _hover:
+    _clips:
+    - {fileID: 8300000, guid: 7b132fd762139264bbc8bc9d6228882a, type: 3}
+    - {fileID: 8300000, guid: efc279ab1f69a024daeff82db4ad2f4d, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    - {fileID: 8300000, guid: 907dd32057824584a917054a774d41ac, type: 3}
+    - {fileID: 8300000, guid: a4679ee7fe8103c42a0809d8c967bc8d, type: 3}
+    _volume: 1
+  _click:
+    _clips:
+    - {fileID: 8300000, guid: 7fe6e2cae40db8d4cb6758be9fb562dc, type: 3}
+    - {fileID: 8300000, guid: 63a42c7a1bdec1146972e33eda78428b, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    _volume: 1
 --- !u!1 &5315400874560045664
 GameObject:
   m_ObjectHideFlags: 0
@@ -13315,6 +13989,7 @@ GameObject:
   - component: {fileID: 5587616985422962456}
   - component: {fileID: 4615414919479319849}
   - component: {fileID: 8837495810483760142}
+  - component: {fileID: 781483714414623522}
   m_Layer: 0
   m_Name: Gamepad
   m_TagString: Untagged
@@ -13424,6 +14099,32 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &781483714414623522
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5315400874560045664}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b6572e647b54962b3830c77086df41a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Audio.UiButtonSfx
+  _hover:
+    _clips:
+    - {fileID: 8300000, guid: 7b132fd762139264bbc8bc9d6228882a, type: 3}
+    - {fileID: 8300000, guid: efc279ab1f69a024daeff82db4ad2f4d, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    - {fileID: 8300000, guid: 907dd32057824584a917054a774d41ac, type: 3}
+    - {fileID: 8300000, guid: a4679ee7fe8103c42a0809d8c967bc8d, type: 3}
+    _volume: 1
+  _click:
+    _clips:
+    - {fileID: 8300000, guid: 7fe6e2cae40db8d4cb6758be9fb562dc, type: 3}
+    - {fileID: 8300000, guid: 63a42c7a1bdec1146972e33eda78428b, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    _volume: 1
 --- !u!1 &5320858660216202859
 GameObject:
   m_ObjectHideFlags: 0
@@ -13970,7 +14671,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Option A
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -13992,7 +14693,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -14459,6 +15160,7 @@ GameObject:
   - component: {fileID: 7365213655561749729}
   - component: {fileID: 7239302932342573928}
   - component: {fileID: 192774407937997237}
+  - component: {fileID: 7990883524520088391}
   m_Layer: 0
   m_Name: Gamepad
   m_TagString: Untagged
@@ -14568,6 +15270,32 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &7990883524520088391
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5855149418475944194}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b6572e647b54962b3830c77086df41a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Audio.UiButtonSfx
+  _hover:
+    _clips:
+    - {fileID: 8300000, guid: 7b132fd762139264bbc8bc9d6228882a, type: 3}
+    - {fileID: 8300000, guid: efc279ab1f69a024daeff82db4ad2f4d, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    - {fileID: 8300000, guid: 907dd32057824584a917054a774d41ac, type: 3}
+    - {fileID: 8300000, guid: a4679ee7fe8103c42a0809d8c967bc8d, type: 3}
+    _volume: 1
+  _click:
+    _clips:
+    - {fileID: 8300000, guid: 7fe6e2cae40db8d4cb6758be9fb562dc, type: 3}
+    - {fileID: 8300000, guid: 63a42c7a1bdec1146972e33eda78428b, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    _volume: 1
 --- !u!1 &5881332791704373763
 GameObject:
   m_ObjectHideFlags: 0
@@ -14655,6 +15383,7 @@ GameObject:
   - component: {fileID: 8129008830403001929}
   - component: {fileID: 4629566442400599117}
   - component: {fileID: 8045793343345316000}
+  - component: {fileID: 3147316584795557272}
   m_Layer: 0
   m_Name: Gamepad
   m_TagString: Untagged
@@ -14764,6 +15493,32 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &3147316584795557272
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6078911462836102464}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b6572e647b54962b3830c77086df41a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Audio.UiButtonSfx
+  _hover:
+    _clips:
+    - {fileID: 8300000, guid: 7b132fd762139264bbc8bc9d6228882a, type: 3}
+    - {fileID: 8300000, guid: efc279ab1f69a024daeff82db4ad2f4d, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    - {fileID: 8300000, guid: 907dd32057824584a917054a774d41ac, type: 3}
+    - {fileID: 8300000, guid: a4679ee7fe8103c42a0809d8c967bc8d, type: 3}
+    _volume: 1
+  _click:
+    _clips:
+    - {fileID: 8300000, guid: 7fe6e2cae40db8d4cb6758be9fb562dc, type: 3}
+    - {fileID: 8300000, guid: 63a42c7a1bdec1146972e33eda78428b, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    _volume: 1
 --- !u!1 &6093112134726136414
 GameObject:
   m_ObjectHideFlags: 0
@@ -16527,6 +17282,7 @@ GameObject:
   - component: {fileID: 7555512715279439220}
   - component: {fileID: 5925341411453511080}
   - component: {fileID: 1038552374188253037}
+  - component: {fileID: 4836184954549304662}
   m_Layer: 0
   m_Name: Gamepad
   m_TagString: Untagged
@@ -16636,6 +17392,32 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &4836184954549304662
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6960275002239334288}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b6572e647b54962b3830c77086df41a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Audio.UiButtonSfx
+  _hover:
+    _clips:
+    - {fileID: 8300000, guid: 7b132fd762139264bbc8bc9d6228882a, type: 3}
+    - {fileID: 8300000, guid: efc279ab1f69a024daeff82db4ad2f4d, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    - {fileID: 8300000, guid: 907dd32057824584a917054a774d41ac, type: 3}
+    - {fileID: 8300000, guid: a4679ee7fe8103c42a0809d8c967bc8d, type: 3}
+    _volume: 1
+  _click:
+    _clips:
+    - {fileID: 8300000, guid: 7fe6e2cae40db8d4cb6758be9fb562dc, type: 3}
+    - {fileID: 8300000, guid: 63a42c7a1bdec1146972e33eda78428b, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    _volume: 1
 --- !u!1 &6986829493755769450
 GameObject:
   m_ObjectHideFlags: 0
@@ -16648,6 +17430,7 @@ GameObject:
   - component: {fileID: 3034093698802968751}
   - component: {fileID: 7423143486536892082}
   - component: {fileID: 1694334273325882820}
+  - component: {fileID: 2117183264686460172}
   m_Layer: 0
   m_Name: Gamepad
   m_TagString: Untagged
@@ -16757,6 +17540,32 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &2117183264686460172
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6986829493755769450}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b6572e647b54962b3830c77086df41a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Audio.UiButtonSfx
+  _hover:
+    _clips:
+    - {fileID: 8300000, guid: 7b132fd762139264bbc8bc9d6228882a, type: 3}
+    - {fileID: 8300000, guid: efc279ab1f69a024daeff82db4ad2f4d, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    - {fileID: 8300000, guid: 907dd32057824584a917054a774d41ac, type: 3}
+    - {fileID: 8300000, guid: a4679ee7fe8103c42a0809d8c967bc8d, type: 3}
+    _volume: 1
+  _click:
+    _clips:
+    - {fileID: 8300000, guid: 7fe6e2cae40db8d4cb6758be9fb562dc, type: 3}
+    - {fileID: 8300000, guid: 63a42c7a1bdec1146972e33eda78428b, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    _volume: 1
 --- !u!1 &7000010169821414476
 GameObject:
   m_ObjectHideFlags: 0
@@ -17536,6 +18345,7 @@ GameObject:
   - component: {fileID: 6505997976552952}
   - component: {fileID: 5299111093746048037}
   - component: {fileID: 8707216512876594990}
+  - component: {fileID: 468103414951507943}
   m_Layer: 0
   m_Name: Keyboard
   m_TagString: Untagged
@@ -17645,6 +18455,32 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &468103414951507943
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7279170755671075057}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b6572e647b54962b3830c77086df41a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Audio.UiButtonSfx
+  _hover:
+    _clips:
+    - {fileID: 8300000, guid: 7b132fd762139264bbc8bc9d6228882a, type: 3}
+    - {fileID: 8300000, guid: efc279ab1f69a024daeff82db4ad2f4d, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    - {fileID: 8300000, guid: 907dd32057824584a917054a774d41ac, type: 3}
+    - {fileID: 8300000, guid: a4679ee7fe8103c42a0809d8c967bc8d, type: 3}
+    _volume: 1
+  _click:
+    _clips:
+    - {fileID: 8300000, guid: 7fe6e2cae40db8d4cb6758be9fb562dc, type: 3}
+    - {fileID: 8300000, guid: 63a42c7a1bdec1146972e33eda78428b, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    _volume: 1
 --- !u!1 &7285587531969371212
 GameObject:
   m_ObjectHideFlags: 0
@@ -17783,6 +18619,7 @@ GameObject:
   - component: {fileID: 8709762304498397194}
   - component: {fileID: 91559737977212259}
   - component: {fileID: 4275185850800145185}
+  - component: {fileID: 4412327415168830088}
   m_Layer: 0
   m_Name: Keyboard
   m_TagString: Untagged
@@ -17892,6 +18729,32 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &4412327415168830088
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7365665421652083171}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b6572e647b54962b3830c77086df41a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Audio.UiButtonSfx
+  _hover:
+    _clips:
+    - {fileID: 8300000, guid: 7b132fd762139264bbc8bc9d6228882a, type: 3}
+    - {fileID: 8300000, guid: efc279ab1f69a024daeff82db4ad2f4d, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    - {fileID: 8300000, guid: 907dd32057824584a917054a774d41ac, type: 3}
+    - {fileID: 8300000, guid: a4679ee7fe8103c42a0809d8c967bc8d, type: 3}
+    _volume: 1
+  _click:
+    _clips:
+    - {fileID: 8300000, guid: 7fe6e2cae40db8d4cb6758be9fb562dc, type: 3}
+    - {fileID: 8300000, guid: 63a42c7a1bdec1146972e33eda78428b, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    _volume: 1
 --- !u!1 &7382320400808477487
 GameObject:
   m_ObjectHideFlags: 0
@@ -17904,6 +18767,7 @@ GameObject:
   - component: {fileID: 5704368337414510710}
   - component: {fileID: 4091552628040126449}
   - component: {fileID: 7992439318222732533}
+  - component: {fileID: 167007303889194821}
   m_Layer: 0
   m_Name: Gamepad
   m_TagString: Untagged
@@ -18013,6 +18877,32 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &167007303889194821
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7382320400808477487}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b6572e647b54962b3830c77086df41a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Audio.UiButtonSfx
+  _hover:
+    _clips:
+    - {fileID: 8300000, guid: 7b132fd762139264bbc8bc9d6228882a, type: 3}
+    - {fileID: 8300000, guid: efc279ab1f69a024daeff82db4ad2f4d, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    - {fileID: 8300000, guid: 907dd32057824584a917054a774d41ac, type: 3}
+    - {fileID: 8300000, guid: a4679ee7fe8103c42a0809d8c967bc8d, type: 3}
+    _volume: 1
+  _click:
+    _clips:
+    - {fileID: 8300000, guid: 7fe6e2cae40db8d4cb6758be9fb562dc, type: 3}
+    - {fileID: 8300000, guid: 63a42c7a1bdec1146972e33eda78428b, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    _volume: 1
 --- !u!1 &7433467941375386419
 GameObject:
   m_ObjectHideFlags: 0
@@ -18449,6 +19339,7 @@ GameObject:
   - component: {fileID: 2832669222873023252}
   - component: {fileID: 273948863736246853}
   - component: {fileID: 2253596182926855894}
+  - component: {fileID: 7533698638785489862}
   m_Layer: 0
   m_Name: Keyboard
   m_TagString: Untagged
@@ -18558,6 +19449,32 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &7533698638785489862
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7782381579280708257}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b6572e647b54962b3830c77086df41a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Audio.UiButtonSfx
+  _hover:
+    _clips:
+    - {fileID: 8300000, guid: 7b132fd762139264bbc8bc9d6228882a, type: 3}
+    - {fileID: 8300000, guid: efc279ab1f69a024daeff82db4ad2f4d, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    - {fileID: 8300000, guid: 907dd32057824584a917054a774d41ac, type: 3}
+    - {fileID: 8300000, guid: a4679ee7fe8103c42a0809d8c967bc8d, type: 3}
+    _volume: 1
+  _click:
+    _clips:
+    - {fileID: 8300000, guid: 7fe6e2cae40db8d4cb6758be9fb562dc, type: 3}
+    - {fileID: 8300000, guid: 63a42c7a1bdec1146972e33eda78428b, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    _volume: 1
 --- !u!1 &7785993741175563348
 GameObject:
   m_ObjectHideFlags: 0
@@ -18642,6 +19559,7 @@ GameObject:
   - component: {fileID: 3442814605022038103}
   - component: {fileID: 7032690508640290171}
   - component: {fileID: 3115098353491224434}
+  - component: {fileID: 6672427531480226189}
   m_Layer: 0
   m_Name: Gamepad
   m_TagString: Untagged
@@ -18751,6 +19669,32 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &6672427531480226189
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7992883424103891457}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b6572e647b54962b3830c77086df41a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Audio.UiButtonSfx
+  _hover:
+    _clips:
+    - {fileID: 8300000, guid: 7b132fd762139264bbc8bc9d6228882a, type: 3}
+    - {fileID: 8300000, guid: efc279ab1f69a024daeff82db4ad2f4d, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    - {fileID: 8300000, guid: 907dd32057824584a917054a774d41ac, type: 3}
+    - {fileID: 8300000, guid: a4679ee7fe8103c42a0809d8c967bc8d, type: 3}
+    _volume: 1
+  _click:
+    _clips:
+    - {fileID: 8300000, guid: 7fe6e2cae40db8d4cb6758be9fb562dc, type: 3}
+    - {fileID: 8300000, guid: 63a42c7a1bdec1146972e33eda78428b, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    _volume: 1
 --- !u!1 &8021037755752273481
 GameObject:
   m_ObjectHideFlags: 0
@@ -19272,6 +20216,7 @@ GameObject:
   - component: {fileID: 4896704635623363637}
   - component: {fileID: 5380887213623125631}
   - component: {fileID: 528644553520944328}
+  - component: {fileID: 1072653567896241994}
   m_Layer: 0
   m_Name: Tab_2
   m_TagString: Untagged
@@ -19381,6 +20326,32 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1072653567896241994
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8347729321403941764}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b6572e647b54962b3830c77086df41a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Audio.UiButtonSfx
+  _hover:
+    _clips:
+    - {fileID: 8300000, guid: 7b132fd762139264bbc8bc9d6228882a, type: 3}
+    - {fileID: 8300000, guid: efc279ab1f69a024daeff82db4ad2f4d, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    - {fileID: 8300000, guid: 907dd32057824584a917054a774d41ac, type: 3}
+    - {fileID: 8300000, guid: a4679ee7fe8103c42a0809d8c967bc8d, type: 3}
+    _volume: 1
+  _click:
+    _clips:
+    - {fileID: 8300000, guid: 7fe6e2cae40db8d4cb6758be9fb562dc, type: 3}
+    - {fileID: 8300000, guid: 63a42c7a1bdec1146972e33eda78428b, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    _volume: 1
 --- !u!1 &8399841471486124085
 GameObject:
   m_ObjectHideFlags: 0
@@ -19770,7 +20741,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4280164650
   m_fontColor: {r: 0.16470589, g: 0.12941177, b: 0.11764706, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -19783,7 +20754,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2

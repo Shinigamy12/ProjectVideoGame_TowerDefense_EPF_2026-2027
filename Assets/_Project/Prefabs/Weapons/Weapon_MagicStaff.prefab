@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 6742850861270331839}
   - component: {fileID: 6760406988445978340}
   - component: {fileID: 6414431072346961300}
+  - component: {fileID: 5513029881009097356}
   m_Layer: 0
   m_Name: Weapon_MagicStaff
   m_TagString: Untagged
@@ -68,3 +69,31 @@ MonoBehaviour:
     m_Bits: 64
   _beamEffect: {fileID: 4366022377878643318, guid: 98944b940d0dcf147bbb572446e50afd, type: 3}
   _beamEffectDuration: 0.5
+--- !u!114 &5513029881009097356
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7506627336026145638}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c32eec84a0ec425eb6ec03d3ee8bb0dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Audio.SfxOnEvents
+  _attack:
+    _clips:
+    - {fileID: 8300000, guid: 3a9ccccf3ee41ab458454509065b5ee2, type: 3}
+    _volume: 1
+  _damage:
+    _clips: []
+    _volume: 1
+  _death:
+    _clips: []
+    _volume: 1
+  _appear:
+    _clips: []
+    _volume: 1
+  _disappear:
+    _clips: []
+    _volume: 1
