@@ -15,6 +15,19 @@ namespace _Project.Scripts.Cards.Defenses
         [SerializeField] private TextMeshProUGUI _nameText;
         [SerializeField] private TextMeshProUGUI _countText;
 
+        [Header("Sélection")]
+        [Tooltip("Fond de la ligne, teinté quand la défense est en cours de pose. Facultatif")]
+        [SerializeField] private Image _background;
+
+        [Tooltip("Cadre doré affiché quand la défense est en cours de pose (Sprites/UI_SlotActive, Ignore Layout coché). Facultatif")]
+        [SerializeField] private GameObject _activeFrame;
+
+        [Tooltip("Couleur du fond quand la défense est sélectionnée pour la pose")]
+        [SerializeField] private Color _activeColor = new Color(1f, 0.97f, 0.86f, 1f);
+
+        [Tooltip("Couleur du fond au repos")]
+        [SerializeField] private Color _idleColor = Color.white;
+
         private BuildingCardData _card;
 
         public BuildingCardData Card => _card;
@@ -32,6 +45,20 @@ namespace _Project.Scripts.Cards.Defenses
             _iconImage.sprite = card.Icon;
             // Une Image sans sprite affiche un carré blanc : on la cache tant que la carte n'a pas d'icône
             _iconImage.enabled = card.Icon != null;
+            SetSelected(false);
+        }
+
+        public void SetSelected(bool isSelected)
+        {
+            if (_background != null)
+            {
+                _background.color = isSelected ? _activeColor : _idleColor;
+            }
+
+            if (_activeFrame != null)
+            {
+                _activeFrame.SetActive(isSelected);
+            }
         }
     }
 }
