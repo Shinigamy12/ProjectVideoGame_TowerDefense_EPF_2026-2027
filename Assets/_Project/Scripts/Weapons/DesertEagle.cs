@@ -15,8 +15,6 @@ namespace _Project.Scripts.Weapons
         [Tooltip("Angle entre deux balles voisines quand il y en a plusieurs, en degrés")]
         [SerializeField, Range(0f, 45f)] private float _spreadAngle = 10f;
 
-        public int ProjectileCount => 1 + Mathf.RoundToInt(GetBonus(WeaponStat.ProjectileCount));
-
         public override bool TryUse(Vector3 aimPoint)
         {
             if (_projectilePrefab == null)
@@ -32,15 +30,8 @@ namespace _Project.Scripts.Weapons
 
             if (!Attack.TryAttack()) return false;
 
-            int count = ProjectileCount;
-            float speedMultiplier = 1f + GetBonus(WeaponStat.ProjectileSpeed);
-            float firstAngle = -_spreadAngle * (count - 1) / 2f;
-            for (int i = 0; i < count; i++)
-            {
-                Vector3 shotDirection = Quaternion.Euler(0f, firstAngle + _spreadAngle * i, 0f) * direction;
-                StraightProjectile projectile = Instantiate(_projectilePrefab, origin, Quaternion.identity);
-                projectile.Launch(Attack, shotDirection, speedMultiplier);
-            }
+            StraightProjectile.LaunchSpread(_projectilePrefab, origin, Attack, direction, ProjectileCount, _spreadAngle,
+                false, 1f + GetBonus(WeaponStat.ProjectileSpeed));
             return true;
         }
     }

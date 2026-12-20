@@ -22,7 +22,7 @@ MonoBehaviour:
   - _weapon: 0
     _displayName: Baguette magique
     _icon: {fileID: 21300000, guid: f12c3de2a67b47a8ba2e2d8f1fea9b10, type: 3}
-    _stats: 000000000100000005000000i
+    _stats: 00000000010000000400000005000000i
   - _weapon: 1
     _displayName: Desert Eagle
     _icon: {fileID: 21300000, guid: c943b84a358a45698acd105fa122cf39, type: 3}
@@ -50,7 +50,7 @@ MonoBehaviour:
   - _weapon: 7
     _displayName: Boule de feu
     _icon: {fileID: 21300000, guid: b62af1548c8d4412bca23be2589616e8, type: 3}
-    _stats: 00000000010000000300000005000000i
+    _stats: 0000000001000000030000000400000005000000i
   - _weapon: 8
     _displayName: "Masse d'arme \xE9lectrique"
     _icon: {fileID: 21300000, guid: 73fa980f79c9462999b618feb97c076e, type: 3}

@@ -38,3 +38,8 @@ MonoBehaviour:
     _startDelay: 3.5
     _spawnInterval: 2.6
     _isGrouped: 0
+  - _enemy: {fileID: 11400000, guid: 883b25eea67b90e418559dea53969d7b, type: 2}
+    _count: 4
+    _startDelay: 8
+    _spawnInterval: 1.5
+    _isGrouped: 1

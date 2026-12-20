@@ -7,7 +7,7 @@ Le code est dans `Scripts/Cards`, rangé par thème : la base commune à la raci
 **Rôle** : **`CardData`** : classe abstraite (`ScriptableObject`) commune à toutes les cartes : nom affiché, description, icône et poids pour le tirage. Chaque carte a aussi une rareté (`Rarity`, champ de l'inspector, commune par défaut ; une amélioration la tire au hasard) et un type (`Type` : `Weapon`, `Upgrade`, `Building` ou `Variation`, donné par sa classe).
 
 **API publique** :
-- **Quatre types de cartes** : `WeaponCardData` (une arme), `WeaponUpgradeCardData` (carte modèle d'amélioration, voir « Cartes d'amélioration »), `WandVariationCardData` (variation de la baguette, voir [« Variations de la baguette »](#variations-de-la-baguette)) et `BuildingCardData` (prefab du bâtiment, qui doit implémenter `IGridOccupant` : vérifié dans `OnValidate` ; nombre de bâtiments donnés, Building Count, 1 par défaut : son effet appelle `DefenseInventory.Add` autant de fois). Création : clic droit > Create > Cards.
+- **Quatre types de cartes** : `WeaponCardData` (une arme), `WeaponUpgradeCardData` (carte modèle d'amélioration, voir « Cartes d'amélioration »), `WandVariationCardData` (variation de la baguette, voir [« Variations de la baguette »](#variations-de-la-baguette)) et `BuildingCardData` (prefab du bâtiment, qui doit implémenter `IGridOccupant` : vérifié dans `OnValidate` ; nombre de bâtiments donnés, Building Count, 1 par défaut : son effet appelle `DefenseInventory.Add` autant de fois ; nombre maximum de ces bâtiments obtenus dans une partie, Max Owned, 0 = pas de limite : au-delà, la carte ne sort plus du tirage, voir « Tirage »). Création : clic droit > Create > Cards.
 - **Identifiant** : pas de champ id, une carte est désignée par la référence à son asset.
 - **Effet** : méthode abstraite `Apply(CardContext)`. Un asset ne peut pas référencer un objet de la scène : le système de cartes construit un `CardContext` (l'`IWeaponInventory` et le `DefenseInventory`) et le passe à la carte choisie. Ajouter une cible = ajouter une propriété au contexte, sans toucher aux cartes. Effets : une carte d'arme appelle `AddWeapon`, une amélioration `UpgradeWeapon` pour chacune de ses stats, une carte de bâtiment `DefenseInventory.Add`. Si la cible manque dans le contexte, la carte écrit un avertissement.
 
@@ -71,7 +71,7 @@ Un seul asset dans le pool, `Card_Upgrade_Weapon` (`WeaponUpgradeCardData`). C'e
 
 ### Cartes impossibles
 
-Chaque carte dit si elle peut sortir avec `CanBeDrawn(CardContext)` (vrai par défaut). Le `CardDrawer` écarte automatiquement les cartes qui renvoient faux, à chaque tirage : la boucle de jeu n'a rien à faire. Il lit l'état du jeu dans le champ Weapon Inventory de son inspector (un composant qui implémente `IWeaponInventory`). Une carte d'arme ne sort pas si le joueur a déjà l'arme (`HasWeapon`) ou s'il n'a plus d'emplacement d'arme annexe libre (`HasFreeSideSlot`, 3 emplacements, la baguette a le sien). Champ vide : aucune carte n'est écartée. Une carte d'amélioration ne sort que si le joueur possède une arme améliorable.
+Chaque carte dit si elle peut sortir avec `CanBeDrawn(CardContext)` (vrai par défaut). Le `CardDrawer` écarte automatiquement les cartes qui renvoient faux, à chaque tirage : la boucle de jeu n'a rien à faire. Il lit l'état du jeu dans le champ Weapon Inventory de son inspector (un composant qui implémente `IWeaponInventory`). Une carte d'arme ne sort pas si le joueur a déjà l'arme (`HasWeapon`) ou s'il n'a plus d'emplacement d'arme annexe libre (`HasFreeSideSlot`, 3 emplacements, la baguette a le sien). Champ vide : aucune carte n'est écartée. Une carte d'amélioration ne sort que si le joueur possède une arme améliorable. Une carte de bâtiment limitée (Max Owned > 0, tour laser : 1) ne sort plus quand le joueur a déjà obtenu ce nombre de bâtiments, posés compris (`DefenseInventory.GetObtainedCount`) ; le `CardDrawer` lit l'inventaire dans son champ Defense Inventory (vide : pas de limite).
 
 ## Écran de choix
 
@@ -140,7 +140,7 @@ L'inventaire `WeaponInventory` ([Armes](Weapons.md)) implémente `IWeaponInvento
 
 **Rôle** : `DefenseInventory`, objet unique de la scène. Une carte de bâtiment = un bâtiment à poser : il garde un compteur par `BuildingCardData`.
 
-**API publique** : `Add(card)`, `Remove(card)` (renvoie `false` si la carte n'y est pas), `GetCount(card)` et `Cards` (types possédés, dans l'ordre d'obtention ; un type disparaît quand son compteur tombe à 0). Event global `Changed` à chaque ajout ou retrait. Les cartes y arrivent par `BuildingCardData.Apply` et en sortent à la pose.
+**API publique** : `Add(card)`, `Remove(card)` (renvoie `false` si la carte n'y est pas), `GetCount(card)` (bâtiments encore à poser), `GetObtainedCount(card)` (bâtiments obtenus depuis le début de la partie, posés compris : une défense posée ne se vend ni ne se perd) et `Cards` (types possédés, dans l'ordre d'obtention ; un type disparaît quand son compteur tombe à 0). Event global `Changed` à chaque ajout ou retrait. Les cartes y arrivent par `BuildingCardData.Apply` et en sortent à la pose.
 
 **Tester** : F9, puis choisir une carte de bâtiment : elle est ajoutée à l'inventaire. Menu ⋮ du `DefenseInventory` > « Test : retirer une carte de chaque type ».
 

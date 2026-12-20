@@ -13,7 +13,7 @@ namespace _Project.Scripts.Enemies
     public class EnemySummoner : MonoBehaviour
     {
         [Header("Invocation")]
-        [Tooltip("Ennemis invoqués à chaque fois : un groupe par type (nécromancienne : 5 à 10 squelettes ; ex de la sorcière : 5 trolls et 10 araignées)")]
+        [Tooltip("Ennemis invoqués à chaque fois : un groupe par type (nécromancienne : 5 à 10 squelettes ; ex de la sorcière : 3 trolls)")]
         [SerializeField] private List<SummonGroup> _groups = new();
 
         [Tooltip("Délai entre deux invocations, en secondes (la première a lieu ce délai après l'apparition)")]

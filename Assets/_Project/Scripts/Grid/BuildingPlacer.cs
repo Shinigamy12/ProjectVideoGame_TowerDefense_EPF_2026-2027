@@ -35,9 +35,16 @@ namespace _Project.Scripts.Grid
         [Tooltip("Image d'une case de l'empreinte, posée à plat sous l'aperçu et teintée case par case (Sprites/Grid_Cell). Vide : pas de cases affichées")]
         [SerializeField] private Sprite _cellSprite;
 
+        [Tooltip("Couleur du cercle de portée affiché autour de l'aperçu (défenses qui tirent)")]
+        [SerializeField] private Color _rangeColor = new Color(1f, 1f, 1f, 0.8f);
+
         // Au-dessus du sol de la map (-100), sous les défenses et les ennemis (0)
         private const int CellSortingOrder = -50;
         private const float CellHeight = 0.03f;
+        // Portée qui couvre tout le plateau (tour laser) : le cercle sortirait de l'écran, il n'est pas affiché
+        private const float UnlimitedRange = 100f;
+        private const int RangeTextureSize = 256;
+        private const int RangeRingPixels = 3;
 
         private GameObject _defensePrefab;
         private Vector2Int _footprint;
@@ -47,6 +54,8 @@ namespace _Project.Scripts.Grid
         private Vector2Int _currentAnchor;
         private bool _canPlaceCurrent;
         private int _startFrame;
+        private Sprite _rangeSprite;
+        private GameObject _rangeIndicator;
 
         public bool IsBuilding => _defensePrefab != null;
 
@@ -135,6 +144,7 @@ namespace _Project.Scripts.Grid
             if (!_pointer.HasHoveredCell)
             {
                 _preview.SetActive(false);
+                if (_rangeIndicator != null) _rangeIndicator.SetActive(false);
                 UpdateFootprintCells(false);
                 _canPlaceCurrent = false;
                 return;
@@ -145,6 +155,11 @@ namespace _Project.Scripts.Grid
 
             _preview.SetActive(true);
             _preview.transform.position = _grid.GetFootprintCenter(_currentAnchor, _footprint);
+            if (_rangeIndicator != null)
+            {
+                _rangeIndicator.SetActive(true);
+                _rangeIndicator.transform.position = _preview.transform.position + Vector3.up * CellHeight;
+            }
 
             Color color = _canPlaceCurrent ? _validColor : _invalidColor;
             foreach (SpriteRenderer spriteRenderer in _previewRenderers)
@@ -221,6 +236,51 @@ namespace _Project.Scripts.Grid
             _previewRenderers = _preview.GetComponentsInChildren<SpriteRenderer>();
             _preview.SetActive(false);
             CreateFootprintCells();
+            CreateRangeIndicator();
+        }
+
+        // Cercle de la portée de tir (BuildingData.Range), posé à plat au sol, centré sur l'empreinte
+        private void CreateRangeIndicator()
+        {
+            float range = _defensePrefab.TryGetComponent(out Defense defense) && defense.Data != null ? defense.Data.Range : 0f;
+            if (range <= 0f || range >= UnlimitedRange)
+            {
+                return;
+            }
+
+            if (_rangeSprite == null)
+            {
+                _rangeSprite = CreateRangeSprite();
+            }
+
+            _rangeIndicator = new GameObject("Portée (aperçu)");
+            _rangeIndicator.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
+            _rangeIndicator.transform.localScale = Vector3.one * (range * 2f);
+            SpriteRenderer rangeRenderer = _rangeIndicator.AddComponent<SpriteRenderer>();
+            rangeRenderer.sprite = _rangeSprite;
+            rangeRenderer.color = _rangeColor;
+            rangeRenderer.sortingOrder = CellSortingOrder;
+            _rangeIndicator.SetActive(false);
+        }
+
+        // Anneau blanc sur un disque presque transparent, d'une unité de diamètre : agrandi au diamètre de la portée.
+        // Dessiné par le code : pas d'asset à créer ni à relier dans les scènes
+        private static Sprite CreateRangeSprite()
+        {
+            var texture = new Texture2D(RangeTextureSize, RangeTextureSize, TextureFormat.RGBA32, false);
+            float center = (RangeTextureSize - 1) / 2f;
+            float outer = RangeTextureSize / 2f;
+            for (int y = 0; y < RangeTextureSize; y++)
+            {
+                for (int x = 0; x < RangeTextureSize; x++)
+                {
+                    float distance = Vector2.Distance(new Vector2(x, y), new Vector2(center, center));
+                    float alpha = distance > outer ? 0f : distance > outer - RangeRingPixels ? 1f : 0.12f;
+                    texture.SetPixel(x, y, new Color(1f, 1f, 1f, alpha));
+                }
+            }
+            texture.Apply();
+            return Sprite.Create(texture, new Rect(0, 0, RangeTextureSize, RangeTextureSize), new Vector2(0.5f, 0.5f), RangeTextureSize);
         }
 
         // Cases de l'empreinte (SCRUM-95) : hors de l'aperçu, pour que la teinte de l'aperçu ne les recolore pas
@@ -286,7 +346,13 @@ namespace _Project.Scripts.Grid
                 }
             }
 
+            if (_rangeIndicator != null)
+            {
+                Destroy(_rangeIndicator);
+            }
+
             _preview = null;
+            _rangeIndicator = null;
             _previewRenderers = null;
             _footprintCells = null;
             _defensePrefab = null;

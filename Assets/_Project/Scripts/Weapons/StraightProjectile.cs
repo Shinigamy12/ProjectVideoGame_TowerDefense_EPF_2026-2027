@@ -35,6 +35,20 @@ namespace _Project.Scripts.Weapons
         private int _hitCount;
         private float _explosionRadiusMultiplier = 1f;
 
+        // Tire count tirs en éventail centré sur direction, spreadAngle degrés entre deux voisins.
+        // faceDirection : la racine de chaque tir est tournée vers sa direction (visuel couché à plat, vague de la baguette).
+        public static void LaunchSpread(StraightProjectile prefab, Vector3 origin, AttackComponent attack, Vector3 direction,
+            int count, float spreadAngle, bool faceDirection, float speedMultiplier, float explosionRadiusMultiplier = 1f)
+        {
+            float firstAngle = -spreadAngle * (count - 1) / 2f;
+            for (int i = 0; i < count; i++)
+            {
+                Vector3 shotDirection = Quaternion.Euler(0f, firstAngle + spreadAngle * i, 0f) * direction;
+                Quaternion rotation = faceDirection ? Quaternion.LookRotation(shotDirection) : Quaternion.identity;
+                Instantiate(prefab, origin, rotation).Launch(attack, shotDirection, speedMultiplier, explosionRadiusMultiplier);
+            }
+        }
+
         // speedMultiplier : 1 + bonus de vitesse du tir (amélioration ProjectileSpeed de l'arme)
         // explosionRadiusMultiplier : 1 + bonus de rayon d'explosion (amélioration ExplosionRadius)
         public void Launch(AttackComponent attack, Vector3 direction, float speedMultiplier = 1f,

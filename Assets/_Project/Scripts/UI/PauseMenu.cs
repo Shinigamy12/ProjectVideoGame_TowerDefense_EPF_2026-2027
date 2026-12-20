@@ -53,7 +53,9 @@ namespace _Project.Scripts.UI
 
         private void OnDisable()
         {
-            if (_gameManager == null)
+            // Au déchargement de la scène, le GameManager peut être détruit avant ce menu : « == null » serait vrai
+            // et l'action Pause (qui survit à la scène) garderait ce menu détruit abonné.
+            if (ReferenceEquals(_gameManager, null))
             {
                 return;
             }
