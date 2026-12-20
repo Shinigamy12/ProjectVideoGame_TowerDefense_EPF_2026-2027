@@ -3567,6 +3567,7 @@ MonoBehaviour:
   _masterSlider: {fileID: 3891475737457579639}
   _musicSlider: {fileID: 1031701968270977665}
   _sfxSlider: {fileID: 963046097994123185}
+  _mixer: {fileID: 24100000, guid: 9b6b3e1119ec2a4418b34fbaf5f57dcd, type: 2}
   _backButton: {fileID: 6340639805992698352}
 --- !u!1 &1720480102171245503
 GameObject:

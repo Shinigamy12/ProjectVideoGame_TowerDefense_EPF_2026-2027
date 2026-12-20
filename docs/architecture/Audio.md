@@ -17,15 +17,23 @@ Le code est dans `Scripts/Audio`, le Mixer dans `Audio/MainMixer` et les sons da
 - **Intro de la musique de vague** : si Wave Music Intro et Music Loop Source sont remplis, l'intro est jouée une fois sur la source de musique, puis Wave Music boucle sur la seconde source, enchaînée sans coupure (`PlayScheduled` sur l'horloge de la carte son, `AudioSettings.dspTime`, au début de la vague + la durée exacte de l'intro). Sinon, Wave Music boucle dès le début. Tout changement de musique arrête aussi la seconde source, même si sa boucle n'a pas encore démarré.
 - **Pause** : suit `PauseChanged`. `AudioListener.pause` fige les effets, la musique continue (`ignoreListenerPause`).
 - **`PlaySfx(AudioClip)`** : joue un effet global sur la source SFX. Un clip null est ignoré. Pour les effets du jeu, préférer `SfxPlayer` (limite des répétitions, variantes).
-- **Volumes** : `SetVolume(AudioChannel, float)` et `GetVolume(AudioChannel)`, avec une valeur de 0 à 1 (`AudioChannel` : `Master`, `Music`, `Sfx`). La valeur est convertie en décibels, enregistrée dans les PlayerPrefs et réappliquée au lancement, dans `Start`, car le Mixer ignore les réglages faits dans `Awake`. Le menu d'options n'a qu'à appeler ces deux méthodes. Sans AudioManager dans la scène (menu principal), les méthodes statiques `SaveVolume` et `LoadVolume` lisent et enregistrent la valeur sans l'appliquer.
+- **Volumes** : `SetVolume(AudioChannel, float)` et `GetVolume(AudioChannel)`, avec une valeur de 0 à 1 (`AudioChannel` : `Master`, `Music`, `Sfx`). La valeur est convertie en décibels, enregistrée dans les PlayerPrefs et réappliquée au lancement, dans `Start`, car le Mixer ignore les réglages faits dans `Awake`. Le menu d'options n'a qu'à appeler ces deux méthodes. Sans AudioManager dans la scène (menu principal), les méthodes statiques `SaveVolume`, `LoadVolume`, `ApplyVolume(AudioMixer, AudioChannel, float)` et `ApplySavedVolumes(AudioMixer)` enregistrent, lisent et appliquent les volumes directement sur le Mixer.
 
 **Réglages** : Calm Music (`Music_Calm_Birds`), Wave Music Intro (`Music_Wave_Intro`), Wave Music (`Music_Wave_Loop`), Victory Jingle (`Music_Victory`), Defeat Jingle (`Sfx_Game_Over`). Music Source et Music Loop Source : deux Audio Sources sur l'objet `AudioManager`, Output = Music, Play On Awake décoché. Les musiques sont en *Load Type* Streaming (lues au fil de l'eau, sans être chargées en entier en mémoire).
 
 **À relier dans Unity** : objet `AudioManager` des scènes `Game` et `Tutorial`. Le menu principal n'a pas d'AudioManager : sa musique (`Music_Menu`) est jouée par l'objet `MenuMusic`, enfant de `GameAudio` dans la scène `MainMenu` (Audio Source, Loop et Play On Awake cochés, Output = Music).
 
-**Pièges** : `AudioListener.pause` est global : l'AudioManager le remet à `false` quand il est détruit, comme le GameManager pour `Time.timeScale`. Le format MP3 ajoute souvent un court silence au début et à la fin du fichier : si un trou s'entend entre l'intro et la boucle, ou à chaque tour de boucle, convertir les deux fichiers en WAV ou OGG sans silence. Dans le menu principal, les volumes du joueur ne sont appliqués qu'à partir de la première partie (pas d'AudioManager pour les appliquer).
+**Pièges** : `AudioListener.pause` est global : l'AudioManager le remet à `false` quand il est détruit, comme le GameManager pour `Time.timeScale`. Le format MP3 ajoute souvent un court silence au début et à la fin du fichier : si un trou s'entend entre l'intro et la boucle, ou à chaque tour de boucle, convertir les deux fichiers en WAV ou OGG sans silence. 
 
 **Tester** : clic droit sur le composant `AudioManager` (« Test : musique à 20 % », « Test : volumes au max », « Test : jouer un effet »). À lancer en mode Play.
+
+## SavedVolumes
+
+**Rôle** : applique les volumes enregistrés du joueur au Mixer au lancement de la scène (`Start`), y compris sans AudioManager (menu principal).
+
+**Réglages** : Mixer (`MainMixer`).
+
+**À relier dans Unity** : sur le prefab `GameAudio`, présent dans toutes les scènes.
 
 ## SoundEffect
 
@@ -120,7 +128,7 @@ Pas de son d'attaque des ennemis : il doublerait `Sfx_Tower_Hit`. Les ennemis qu
 
 ## Liste des sons
 
-Rangement : `Audio/Music` (groupe Music) et `Audio/Sfx/<Domaine>` (groupe SFX), domaines `Ui`, `Cards`, `Game`, `Defenses`, `Enemies`, `Weapons`. Nommage : voir Conventions, section 4. Sources : packs Kenney (CC0, crédit facultatif), musiques de RandomMind (CC0), chants d'oiseaux de BigSoundBank (CC0, montés dans Audacity), sons de Pixabay (licence Pixabay, crédit facultatif), trou noir et tornade synthétisés pour le jeu. Chaque auteur est crédité dans l'asset `ScriptableObjects/Credits/Credits` : un nouveau son d'une autre source y ajoute sa ligne.
+Rangement : `Audio/Music` (groupe Music) et `Audio/Sfx/<Domaine>` (groupe SFX), domaines `Ui`, `Cards`, `Game`, `Defenses`, `Enemies`, `Weapons`. Nommage : voir Conventions, section 4. Sources : packs Kenney (CC0, crédit facultatif), musiques de RandomMind (CC0), chants d'oiseaux de BigSoundBank (CC0, montés dans CapCut), sons de Pixabay (licence Pixabay, crédit facultatif), trou noir et tornade synthétisés pour le jeu. Chaque auteur est crédité dans l'asset `ScriptableObjects/Credits/Credits` : un nouveau son d'une autre source y ajoute sa ligne.
 
 | Domaine | Sons | Déclencheur |
 |---|---|---|
@@ -134,7 +142,7 @@ Rangement : `Audio/Music` (groupe Music) et `Audio/Sfx/<Domaine>` (groupe SFX), 
 
 **Effets à durée variable** (trou noir `Effect_MagicBook`, tornade `Effect_Tornado`) : un son de début (Appear d'un `SfxOnEvents`), une Audio Source sur le prefab de l'effet qui joue la boucle (`…_Loop`, Loop et Play On Awake cochés, Output = SFX, volume 0,6) et s'arrête avec l'objet quelle que soit sa durée, puis un son de fin (Disappear). Les boucles sont faites pour se raccorder sans clic : les recouper change ce raccord.
 
-**Pièges** : un son qui commence par un silence part en retard : couper le silence du début (Audacity, Effet > Tronquer le silence) et réexporter avec le même nom et la même extension, pour garder le `.meta` et les références.
+**Pièges** : un son qui commence par un silence part en retard : couper le silence du début (CapCut, Effet > Tronquer le silence) et réexporter avec le même nom et la même extension, pour garder le `.meta` et les références.
 
 **Pièges** (remplacer un son) : écraser le fichier dans l'explorateur, avec le même nom et la même extension. Supprimer l'ancien puis importer le nouveau crée un nouveau `.meta` (nouvel identifiant) : toutes les références au son sont perdues et il faut le reglisser partout.
 
