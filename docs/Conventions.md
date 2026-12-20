@@ -227,7 +227,7 @@ Le dépôt utilise le `.gitignore` Unity standard. Ne jamais versionner les doss
 
 ## 9. Sprites
 
-- **Échelle : 1 case de la grille = 1 unité Unity = 64 pixels.** Tous les sprites sont importés avec *Pixels Per Unit* = 64. Exception : l'image du sol de la map (`Map_Ground`), à 16 px par case (*Pixels Per Unit* = 16, pivot au centre) : à 64, elle ferait 5888 × 3840 px, au-delà de la taille maximale des textures.
+- **Échelle : 1 case de la grille = 1 unité Unity = 64 pixels.** Tous les sprites sont importés avec *Pixels Per Unit* = 64, l'image du sol de la map comprise (`Map_Ground_V2`, 5888 × 3840 px, pivot au centre) : son *Max Size* est monté à 8192, sinon Unity la réduit à 2048 et elle devient floue.
 - **Import** : *Texture Type* = Sprite (2D and UI), *Sprite Mode* = Single, *Pivot* = Bottom, *Generate Mip Maps* coché (dans Advanced). Sans les mip maps, les traits fins se cassent quand le sprite est affiché en petit.
 - **Pivot en bas** pour tout ce qui est posé au sol (tour, défenses, ennemis, sorcière) : posé à Y = 0, l'objet touche le sol.
 - **Pivot au centre** pour ce qui vole (projectiles) : le sprite est centré sur la position de l'objet.
@@ -262,12 +262,12 @@ Valeurs provisoires.
 
 ## 11. Zones bloquées
 
-- Les cases bloquées par le décor (rivière, rochers…) sont **définies à la main** dans l'Inspector de la grille, sous forme de zones rectangulaires. Chaque zone a une position et une taille en cases. La liste des zones de la map, avec le plan, est dans `docs/Map.md`.
+- Les cases bloquées par le décor (rivière, rochers…) sont saisies dans l'Inspector de la grille, sous forme de zones rectangulaires. Chaque zone a une position et une taille en cases. Pour la map du jeu, elles sont produites par le générateur `Tools/MapGenerator` à partir des formes du décor, et pas modifiées à la main ([Map.md, §5](Map.md#5-modifier-la-map--le-générateur)).
 - **Deux catégories** :
   - **non constructible** : on ne peut pas y poser de défense, mais les ennemis au sol peuvent y passer (cailloux, chemin…) ;
   - **non constructible et infranchissable** : ni défense, ni ennemi (rivière…).
 - Les zones sont dessinées en gizmos dans la vue Scene, par-dessus l'image du sol : on les ajuste à l'œil.
-- Le décor est peint sur l'image du sol, avec le moins de sprites de décor possible. Si on ajoute ou déplace un élément de décor qui bloque, on met à jour les zones.
+- Le décor est peint sur l'image du sol, avec le moins de sprites de décor possible. Si on ajoute ou déplace un élément de décor qui bloque, on met à jour les zones et l'image du sol ensemble.
 
 ---
 
