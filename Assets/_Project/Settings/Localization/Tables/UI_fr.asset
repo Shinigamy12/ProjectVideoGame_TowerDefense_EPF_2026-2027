@@ -278,6 +278,14 @@ MonoBehaviour:
     m_Localized: 'Astuce : plus une carte est rare, plus son bonus est gros.'
     m_Metadata:
       m_Items: []
+  - m_Id: 2045592211484672
+    m_Localized: Meilleurs scores
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045592257622016
+    m_Localized: Aucun score pour l'instant
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

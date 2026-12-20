@@ -15,6 +15,9 @@ namespace _Project.Scripts.UI
         [Tooltip("Boutons du menu, cachés pendant les paramètres")]
         [SerializeField] private GameObject _buttons;
 
+        [Tooltip("Tableau des meilleurs scores, caché pendant les paramètres (facultatif)")]
+        [SerializeField] private GameObject _highscores;
+
         [SerializeField] private SettingsMenu _settingsMenu;
 
         [Header("Réglages")]
@@ -58,13 +61,23 @@ namespace _Project.Scripts.UI
         private void OpenSettings()
         {
             _buttons.SetActive(false);
+            SetHighscoresVisible(false);
             _settingsMenu.Open();
         }
 
         private void OnSettingsClosed()
         {
             _buttons.SetActive(true);
+            SetHighscoresVisible(true);
             Select(_settingsButton);
+        }
+
+        private void SetHighscoresVisible(bool isVisible)
+        {
+            if (_highscores != null)
+            {
+                _highscores.SetActive(isVisible);
+            }
         }
 
         private static void Quit()
