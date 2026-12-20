@@ -36,6 +36,7 @@ La pause n'est pas une phase : pendant la pause, la phase ne change pas.
 - Menu pause → `SetPaused(true)` ou `SetPaused(false)`.
 - Écran de choix des cartes → `SetGameplayFrozen(true)` à l'ouverture, `SetGameplayFrozen(false)` au choix. Ce n'est pas une pause : pas de `PauseChanged`, donc pas de menu pause ni de son coupé.
 - Messages du tutoriel → `SetTutorialFrozen(true)` à l'affichage d'une explication, `SetTutorialFrozen(false)` à sa fermeture ([Tutoriel](Tutorial.md)). Gel séparé du précédent : les deux se cumulent, fermer un message pendant un tirage ne dégèle pas l'écran des cartes. `IsGameplayFrozen` est vrai si l'un des deux est actif.
+- Tutoriel → `SetTutorialRunning(true)` quand son `TutorialDirector` s'active, `false` quand il se désactive. `IsTutorialRunning` coupe le lancement automatique de la vague.
 - Raccourci de test F11 (`NextPhaseCheat`, action `NextPhase`, dans `Scripts/Core/Cheats`) → selon la phase : `EndDrawing()`, `StartWave()` ou `EndWave()`. Ignoré pendant la pause, un choix de carte et après la fin de partie. Les ennemis encore en vie restent sur le plateau.
 - Test : saut de manche → `JumpToRound(manche)`. Passe directement au tirage de cette manche (`RoundStarted` puis `PhaseChanged` vers `DrawCard`), sans jouer les vagues d'avant. Refusé pendant une vague, la pause, un choix de carte et après la fin de partie. Dans l'inspector du GameManager : champ *Test Target Round*, puis clic droit > « Test : aller à la manche choisie », puis F11 deux fois pour lancer la vague.
 

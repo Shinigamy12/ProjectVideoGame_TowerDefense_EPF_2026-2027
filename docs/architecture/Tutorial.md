@@ -54,6 +54,8 @@ Les tirages ne changent pas : une arme, puis deux tirages de défenses à la man
 
 **Gel du jeu** : une explication appelle `GameManager.SetTutorialFrozen` ([Core](Core.md#qui-prévient-le-gamemanager)), un gel séparé de celui de l'écran des cartes : fermer un message pendant un tirage ne dégèle pas le jeu tant que les cartes sont affichées.
 
+**Pas de vague automatique** : le `TutorialDirector` appelle `GameManager.SetTutorialRunning` à son activation et à sa désactivation ; pendant le tutoriel, la vague ne part pas seule quand l'inventaire des défenses est vide, même si l'option « Vague automatique » est cochée ([Cards](Cards.md#inventaire-des-défenses)).
+
 **Réglages** : *Explanation Width* (760) et *Explanation Font Size* (28), *Objective Width* (440) et *Objective Font Size* (24), *Edge Offset* (distance au bord pour les positions autres que `Center`).
 
 **À relier dans Unity** (dans la scène, déjà fait) : Card Screen (`CardChoiceScreen`), Player (`PlayerMovement` de la sorcière), Weapons (`WeaponInventory`), Building Placer (`BuildingPlacer`, sur la grille), Defenses (`DefenseInventory`). Dans le prefab : Attack Action (`Gameplay/Attack`), la fenêtre, son texte, sa ligne de boutons et ses trois boutons.

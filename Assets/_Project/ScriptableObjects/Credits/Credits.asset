@@ -64,3 +64,11 @@ MonoBehaviour:
       Detail: Unity Technologies
     - Name: Liberation Sans
       Detail: Police sous licence SIL Open Font License 1.1
+  - TitleKey: credits.thanks
+    Entries:
+    - Name: Marianna
+      Detail: 
+    - Name: Nolan
+      Detail: 
+    - Name: Pierre
+      Detail: 

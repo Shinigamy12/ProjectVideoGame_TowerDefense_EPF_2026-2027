@@ -431,6 +431,10 @@ MonoBehaviour:
     m_Key: settings.auto_start_wave
     m_Metadata:
       m_Items: []
+  - m_Id: 2246504557973504
+    m_Key: credits.thanks
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
