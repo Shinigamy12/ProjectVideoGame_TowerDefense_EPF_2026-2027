@@ -278,6 +278,14 @@ MonoBehaviour:
     m_Localized: 'Tip: the rarer the card, the bigger its bonus.'
     m_Metadata:
       m_Items: []
+  - m_Id: 2045592211484672
+    m_Localized: High scores
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045592257622016
+    m_Localized: No score yet
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

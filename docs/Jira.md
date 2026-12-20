@@ -100,7 +100,7 @@ Chaque tâche ajoute sa ligne ici, sous l'epic du ticket (Conventions, section 1
 ## SCRUM-58 Interface de menus
 
 - SCRUM-103 Musique et sons des menus → [Audio.md, UiButtonSfx](architecture/Audio.md#uibuttonsfx)
-- SCRUM-147 Écran titre avec tableau des scores → [Score.md, ScoreSave](architecture/Score.md#scoresave)
+- SCRUM-147 Écran titre avec tableau des scores → [UI.md, Menu principal](architecture/UI.md#menu-principal) ; [Score.md, ScoreSave](architecture/Score.md#scoresave)
 - SCRUM-148 Menu pause / reprise → [UI.md, Menu pause](architecture/UI.md#menu-pause)
 - SCRUM-149 Écrans de victoire et de défaite → [UI.md, Écran de fin de partie](architecture/UI.md#écran-de-fin-de-partie)
 - SCRUM-206 Menu principal : nouvelle partie, paramètres, quitter → [UI.md, Menu principal](architecture/UI.md#menu-principal) ; [UI.md, Paramètres](architecture/UI.md#paramètres)
