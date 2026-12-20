@@ -16,14 +16,14 @@ MonoBehaviour:
   Sections:
   - TitleKey: credits.team
     Entries:
-    - Name: Bastien Conrad
-      Detail: "Fondations techniques, cartes, vagues, syst\xE8me audio, \xE9quilibrage, build"
-    - Name: Jonah Couvreux
+    - Name: "Bastien Conrad \u2014 Producer & Developer"
+      Detail: "Fondations techniques, cartes, vagues,  \xE9quilibrage, build"
+    - Name: "Jonah Couvreux \u2014 Sound Designer & Developer"
       Detail: "Grille et construction, d\xE9fenses, HUD, score, sons et musiques"
-    - Name: Tristan Dhersin
-      Detail: Ennemis, carte, graphismes, menus, tutoriel, traduction
-    - Name: Valentine Hochon
-      Detail: "Sorci\xE8re, armes, MGDD, tirage des cartes, TDD, documentation et Release Notes"
+    - Name: "Tristan Dhersin \u2014 Graphic Artist & Developer"
+      Detail: Ennemis, graphismes, menus, tutoriel, traduction
+    - Name: "Valentine Hochon \u2014 Developer"
+      Detail: "Sorci\xE8re, armes, documentation et Release Notes"
   - TitleKey: credits.supervision
     Entries:
     - Name: David Bilemdjian

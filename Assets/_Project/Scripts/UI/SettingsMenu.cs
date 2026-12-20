@@ -30,6 +30,9 @@ namespace _Project.Scripts.UI
         [SerializeField] private TMP_Dropdown _qualityDropdown;
         [SerializeField] private Toggle _vSyncToggle;
 
+        [Tooltip("Lance la vague tout seul quand il ne reste plus de défense à poser")]
+        [SerializeField] private Toggle _autoStartWaveToggle;
+
         [Header("Commandes")]
         [SerializeField] private Button _resetBindingsButton;
 
@@ -67,6 +70,7 @@ namespace _Project.Scripts.UI
             _fullscreenToggle.onValueChanged.AddListener(GameSettings.SetFullscreen);
             _qualityDropdown.onValueChanged.AddListener(GameSettings.SetQualityLevel);
             _vSyncToggle.onValueChanged.AddListener(GameSettings.SetVSync);
+            _autoStartWaveToggle.onValueChanged.AddListener(GameSettings.SetAutoStartWave);
             _resetBindingsButton.onClick.AddListener(ResetBindings);
             _languageDropdown.onValueChanged.AddListener(OnLanguageChanged);
             _masterSlider.onValueChanged.AddListener(v => SetVolume(AudioChannel.Master, v));
@@ -121,6 +125,7 @@ namespace _Project.Scripts.UI
 
             _fullscreenToggle.SetIsOnWithoutNotify(GameSettings.IsFullscreen);
             _vSyncToggle.SetIsOnWithoutNotify(GameSettings.IsVSyncOn);
+            _autoStartWaveToggle.SetIsOnWithoutNotify(GameSettings.IsAutoStartWaveOn);
 
             _masterSlider.SetValueWithoutNotify(AudioManager.LoadVolume(AudioChannel.Master));
             _musicSlider.SetValueWithoutNotify(AudioManager.LoadVolume(AudioChannel.Music));

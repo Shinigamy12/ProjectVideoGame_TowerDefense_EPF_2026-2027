@@ -423,6 +423,14 @@ MonoBehaviour:
     m_Key: hud.defenses
     m_Metadata:
       m_Items: []
+  - m_Id: 2234686741549056
+    m_Key: end.name_placeholder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2242405561143296
+    m_Key: settings.auto_start_wave
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

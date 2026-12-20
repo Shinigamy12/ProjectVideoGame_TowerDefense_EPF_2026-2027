@@ -30,6 +30,7 @@ La pause n'est pas une phase : pendant la pause, la phase ne change pas.
 
 - Phase de tirage (`DrawPhase`) → `EndDrawing()`, quand les tirages de la manche sont finis.
 - Bouton « Lancer la vague » du HUD (`RoundPhaseHud`) → `StartWave()`.
+- Inventaire des défenses vide pendant la pose (`DefenseInventoryView`, option « Vague automatique ») → `StartWave()`.
 - Gestionnaire de vagues (`WaveManager`) → `EndWave()`, quand tous les ennemis de la vague sont apparus et qu'il n'en reste plus en vie, invocations comprises.
 - Tour détruite → `TriggerDefeat()`, appelé par `CentralTower` à la mort de la tour.
 - Menu pause → `SetPaused(true)` ou `SetPaused(false)`.
