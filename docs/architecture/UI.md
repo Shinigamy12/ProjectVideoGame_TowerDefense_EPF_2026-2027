@@ -59,7 +59,7 @@ Le code est dans `Scripts/UI`, les prefabs dans `Prefabs/UI`. Les réglages enre
 
 ### Liste des défenses dans le HUD
 
-`DefenseInventoryPanel` (`DefenseInventoryView`, voir [Cartes](Cards.md#liste-des-défenses)), en haut à droite sous le score (ancre top-right). Plaque de papier qui s'adapte au nombre de lignes (*Content Size Fitter*), avec le titre « Défenses » (`Title`, clé `hud.defenses`). Liste vide : la plaque et le titre sont cachés (champs Background et Hide When Empty de `DefenseInventoryView`). Chaque ligne (`DefenseInventoryEntry`) est une case `UI_Slot` : icône, nom, et compteur « ×2 » dans un badge rond (`CountBadge`).
+`DefenseInventoryPanel` (`DefenseInventoryView`, voir [Cartes](Cards.md#liste-des-défenses)), en haut à droite sous le score (ancre top-right). Plaque de papier qui s'adapte au nombre de lignes (*Content Size Fitter*), avec le titre « Défenses » (`Title`, clé `hud.defenses`). Liste vide : la plaque et le titre sont cachés (champs Background et Hide When Empty de `DefenseInventoryView`). Chaque ligne (`DefenseInventoryEntry`) est une case `UI_Slot` : icône, nom, et compteur « ×2 » dans un badge rond (`CountBadge`), avec un cadre doré `ActiveFrame` (`UI_SlotActive`) et une teinte crème sur la ligne en cours de pose.
 
 ## Menu pause
 

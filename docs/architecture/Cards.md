@@ -159,6 +159,7 @@ L'inventaire `WeaponInventory` ([Armes](Weapons.md)) implémente `IWeaponInvento
 - Bâtiment posé (`DefenseBuilt`) : la carte est retirée de l'inventaire et, s'il reste des bâtiments du même type, la pose suivante démarre tout de suite (murs).
 - Clic droit ou changement de phase (`BuildCancelled`) : la carte reste.
 - Cliquer une autre ligne pendant une pose change de défense.
+- **Effet de sélection** : la ligne de la défense en cours de pose est mise en avant via `DefenseInventoryEntryView.SetSelected(bool)` (même style que la barre d'armes : fond teinté crème et cadre doré `UI_SlotActive`). La sélection est maintenue après la reconstruction de la liste (pose enchaînée de murs ou de pièges), déplacée au clic sur une autre ligne, et retirée à la fin de la pose, au clic droit ou au changement de phase.
 - Une pose lancée par un autre script ne retire aucune carte.
 
 **À relier dans Unity** : champ Building Placer de `DefenseInventoryView` : un composant qui implémente `IBuildingPlacer` (`BuildingPlacer`, sur l'objet de la grille).

@@ -82,6 +82,9 @@ namespace _Project.Scripts.Cards.Defenses
                     if (hidden != null) hidden.SetActive(hasEntries);
                 }
             }
+
+            // Garde le cadre de sélection si la liste est reconstruite pendant la pose (ex. murs multiples)
+            RefreshSelection();
         }
 
         // Cliquer une autre ligne pendant une pose change de défense : le placer remplace l'aperçu
@@ -93,6 +96,7 @@ namespace _Project.Scripts.Cards.Defenses
             Placer.StartBuilding(card.BuildingPrefab);
             // Refusé hors de la phase de pose : le placer écrit pourquoi dans la console
             if (!Placer.IsBuilding) _selectedCard = null;
+            RefreshSelection();
         }
 
         private void OnDefenseBuilt(GameObject defense)
@@ -104,11 +108,30 @@ namespace _Project.Scripts.Cards.Defenses
             _selectedCard = null;
             _inventory.Remove(card);
             // Il reste des bâtiments de ce type (une carte de murs) : on enchaîne la pose suivante
-            if (_inventory.GetCount(card) > 0) StartBuilding(card);
+            if (_inventory.GetCount(card) > 0)
+            {
+                StartBuilding(card);
+            }
+            else
+            {
+                RefreshSelection();
+            }
         }
 
         // Clic droit ou changement de phase : la carte reste dans l'inventaire
-        private void OnBuildCancelled() => _selectedCard = null;
+        private void OnBuildCancelled()
+        {
+            _selectedCard = null;
+            RefreshSelection();
+        }
+
+        private void RefreshSelection()
+        {
+            foreach (DefenseInventoryEntryView entry in _entries)
+            {
+                entry.SetSelected(_selectedCard != null && entry.Card == _selectedCard);
+            }
+        }
 
         private void OnValidate()
         {
