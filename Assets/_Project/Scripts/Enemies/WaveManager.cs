@@ -121,7 +121,7 @@ namespace _Project.Scripts.Enemies
 
         private const int MaxSpawnTries = 30;
 
-        // Case au hasard dans la bande du bord, sur les quatre côtés, d'où un chemin mène à la tour
+        // Case au hasard dans la bande du bord, sur les quatre côtés, d'où un chemin mène à la tour ou à un mur
         private Vector3 GetRandomEdgePosition()
         {
             if (_grid == null || _pathfinder == null) return transform.position;
@@ -140,10 +140,16 @@ namespace _Project.Scripts.Enemies
                     : new Vector2Int(width - 1 - depth, along - 2 * width - height);
 
                 Vector3 position = _grid.CellToWorld(cell);
-                if (_pathfinder.HasPath(position)) return position;
+                if (CanSpawnAt(position)) return position;
             }
-            Debug.LogWarning($"{name} : aucune case du bord ne mène à la tour, apparition sur le WaveManager", this);
+            Debug.LogWarning($"{name} : aucune case du bord ne mène à la tour ni à un mur, apparition sur le WaveManager", this);
             return transform.position;
+        }
+
+        // Tour entièrement murée : aucun chemin vers elle, les ennemis apparaissent quand même au bord et vont casser un mur
+        private bool CanSpawnAt(Vector3 position)
+        {
+            return _pathfinder.HasPath(position) || _pathfinder.HasPathToWall(position);
         }
 
         private Vector3 GetPositionAround(Vector3 origin)
@@ -154,7 +160,7 @@ namespace _Project.Scripts.Enemies
                 Vector2 offset = Random.insideUnitCircle * _groupSpread;
                 // Au sud, le groupe s'étale le long du bord sans remonter vers l'écran
                 Vector3 position = origin + new Vector3(offset.x, 0f, isSouth ? 0f : offset.y);
-                if (_pathfinder != null && _pathfinder.HasPath(position)) return position;
+                if (_pathfinder != null && CanSpawnAt(position)) return position;
             }
             return origin;
         }

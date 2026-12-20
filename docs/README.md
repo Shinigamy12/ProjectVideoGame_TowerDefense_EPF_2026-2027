@@ -9,7 +9,7 @@ Tower defense 3D rendu en effet 2D (sprites, style cartoon), PC, solo, sous Unit
 | [Conventions](Conventions.md) | Les règles de l'équipe : langue, nommage, dossiers, Git, Input System, layers, sprites, plateau, documentation, traduction |
 | `architecture/` | Une fiche par système (tableau ci-dessous) : rôle, API publique, réglages, ce qu'il faut relier dans Unity, pièges, comment tester |
 | [Équilibrage](Equilibrage.md) | Les tableaux de valeurs : bâtiments, ennemis, progression des 20 manches |
-| [Map](Map.md) | Le plan de la map et ses zones bloquées |
+| [Map](Map.md) | Le plan de la map, ses zones bloquées, ses chemins et son générateur (`Tools/MapGenerator`) |
 | [Jira](Jira.md) | L'index des tickets Jira, chacun relié à la section qui le décrit |
 
 Les documents techniques ne citent pas Jira : pour savoir quel ticket a produit quoi, passer par [Jira.md](Jira.md).
