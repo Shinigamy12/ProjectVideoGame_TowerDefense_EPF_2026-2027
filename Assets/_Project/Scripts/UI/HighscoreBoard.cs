@@ -45,6 +45,7 @@ namespace _Project.Scripts.UI
         public void Refresh()
         {
             List<int> scores = ScoreSave.GetBestScores();
+            List<string> names = ScoreSave.GetBestNames();
             bool hasScores = scores.Count > 0;
             _rows.SetActive(hasScores);
             _emptyMessage.SetActive(!hasScores);
@@ -55,8 +56,20 @@ namespace _Project.Scripts.UI
                 : CultureInfo.CurrentCulture;
             for (int i = 0; i < _scoreTexts.Length; i++)
             {
-                _scoreTexts[i].text = i < scores.Count ? scores[i].ToString("N0", culture) : _emptyEntry;
+                _scoreTexts[i].text = i < scores.Count ? FormatEntry(names[i], scores[i].ToString("N0", culture)) : _emptyEntry;
             }
+        }
+
+        // Nom à gauche en plus petit, score à droite, sur la même ligne (line-height 0 : la seconde ligne remonte sur la première).
+        // noparse : un nom avec des chevrons ne devient pas une balise.
+        private static string FormatEntry(string playerName, string score)
+        {
+            if (string.IsNullOrEmpty(playerName))
+            {
+                return score;
+            }
+
+            return $"<align=left><size=70%><noparse>{playerName}</noparse></size><line-height=0>\n</line-height><align=right>{score}";
         }
     }
 }

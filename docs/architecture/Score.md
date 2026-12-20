@@ -25,10 +25,12 @@ Code dans `Scripts/Core/Score`. Décision d'équipe (14/12) : le score se gagne 
 
 ## ScoreSave
 
-**Rôle** : classe statique, utilisable sans partie en cours, par exemple depuis l'écran titre : les 5 meilleurs scores (`MaxEntries`), dans les PlayerPrefs `Score.Best0` (le record) à `Score.Best4`.
+**Rôle** : classe statique, utilisable sans partie en cours, par exemple depuis l'écran titre : les 5 meilleurs scores (`MaxEntries`), dans les PlayerPrefs `Score.Best0` (le record) à `Score.Best4`, avec le nom du joueur dans `Score.Name0` à `Score.Name4` (vide si aucun nom n'a été saisi), et le dernier nom saisi dans `Score.LastName`.
 
 **API publique** :
 - `Highscore` : le meilleur score (0 s'il n'y en a pas).
 - `GetBestScores()` : la liste, du meilleur au moins bon (seulement les cases remplies).
-- `Submit(score)` : range le score à sa place et renvoie son rang (0 = nouveau record), ou -1 s'il n'entre pas dans les 5.
+- `GetBestNames()` : les noms, dans le même ordre que `GetBestScores()`.
+- `Submit(score, nom = "")` : range le score (et son nom) à sa place et renvoie son rang (0 = nouveau record), ou -1 s'il n'entre pas dans les 5. S'il entre, l'event statique `Submitted(rang)` prévient l'écran de fin de partie.
+- `SetName(rang, nom)` : donne un nom au score de ce rang (espaces du début et de la fin retirés) et le garde comme `LastName`, proposé à la partie suivante.
 - `Clear()` : efface le tableau (tests).

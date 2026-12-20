@@ -148,6 +148,8 @@ L'inventaire `WeaponInventory` ([Armes](Weapons.md)) implémente `IWeaponInvento
 
 **Rôle** : `DefenseInventoryView` affiche à droite une ligne par type possédé (prefab `DefenseInventoryEntry`, script `DefenseInventoryEntryView` : icône, nom, « ×2 »). Il écoute `Changed` et reconstruit la liste. Le panneau (`DefenseInventoryPanel`) fait partie du prefab `HUD` ([UI](UI.md#hud)).
 
+**Lancement automatique de la vague** : pendant la pose, dès que l'inventaire est vide et qu'aucune pose n'est en cours (phase de pose atteinte sans défense, ou dernière défense posée), `Update` appelle `GameManager.StartWave()`, sauf en pause, jeu figé (choix des cartes, message du tutoriel) ou option désactivée (« Vague automatique » des paramètres, `GameSettings.IsAutoStartWaveOn`). Tant qu'il reste des défenses, le bouton « Lancer la vague » reste le seul moyen. Vérifié chaque image et non dans `PhaseChanged` : appeler `StartWave` pendant cet event enchaînerait deux changements de phase, et les abonnés suivants recevraient la pose après la vague.
+
 **Pièges** : sans Inventory ou Building Placer branchés, `OnEnable` l'écrit dans la console au lieu de planter.
 
 ## Pose depuis la liste des défenses

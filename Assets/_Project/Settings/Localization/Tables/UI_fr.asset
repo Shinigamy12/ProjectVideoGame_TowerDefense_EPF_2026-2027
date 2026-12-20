@@ -426,6 +426,14 @@ MonoBehaviour:
     m_Localized: "D\xE9fenses"
     m_Metadata:
       m_Items: []
+  - m_Id: 2234686741549056
+    m_Localized: Ton nom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2242405561143296
+    m_Localized: Vague automatique
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

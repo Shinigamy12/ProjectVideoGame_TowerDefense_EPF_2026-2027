@@ -13,10 +13,16 @@ namespace _Project.Scripts.Core.Settings
         private const string QualityKey = "Settings.Quality";
         private const string VSyncKey = "Settings.VSync";
         private const string BindingsKey = "Settings.Bindings";
+        private const string AutoStartWaveKey = "Settings.AutoStartWave";
+
+        private static bool? _isAutoStartWaveOn;
 
         public static bool IsFullscreen => Screen.fullScreenMode != FullScreenMode.Windowed;
         public static int QualityLevel => QualitySettings.GetQualityLevel();
         public static bool IsVSyncOn => QualitySettings.vSyncCount > 0;
+
+        // Lu chaque image par l'inventaire des défenses : gardé en mémoire après la première lecture
+        public static bool IsAutoStartWaveOn => _isAutoStartWaveOn ??= PlayerPrefs.GetInt(AutoStartWaveKey, 1) == 1;
 
         // Avant le chargement de la première scène : les touches modifiées sont en place avant que les scripts lisent leurs actions
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
@@ -72,6 +78,12 @@ namespace _Project.Scripts.Core.Settings
         }
 
         // À appeler après chaque touche changée
+        public static void SetAutoStartWave(bool isOn)
+        {
+            _isAutoStartWaveOn = isOn;
+            PlayerPrefs.SetInt(AutoStartWaveKey, isOn ? 1 : 0);
+        }
+
         public static void SaveBindings()
         {
             PlayerPrefs.SetString(BindingsKey, InputSystem.actions.SaveBindingOverridesAsJson());

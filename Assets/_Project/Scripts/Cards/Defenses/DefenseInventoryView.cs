@@ -1,5 +1,7 @@
 using System.Collections.Generic;
+using _Project.Scripts.Core;
 using _Project.Scripts.Core.Placement;
+using _Project.Scripts.Core.Settings;
 using UnityEngine;
 
 namespace _Project.Scripts.Cards.Defenses
@@ -30,6 +32,23 @@ namespace _Project.Scripts.Cards.Defenses
         private BuildingCardData _selectedCard;
 
         private IBuildingPlacer Placer => _buildingPlacer as IBuildingPlacer;
+
+        // Plus rien à poser : la vague part seule (option des paramètres). Vérifié chaque image plutôt que dans PhaseChanged :
+        // appeler StartWave pendant cet event enchaînerait deux changements de phase et les autres abonnés recevraient
+        // la pose après la vague. Le bouton « Lancer la vague » reste tant qu'il y a des défenses.
+        private void Update()
+        {
+            GameManager gameManager = GameManager.Instance;
+            if (!GameSettings.IsAutoStartWaveOn || gameManager == null
+                || gameManager.CurrentPhase != GamePhase.PlacementDefense
+                || gameManager.IsPaused || gameManager.IsGameplayFrozen
+                || _inventory == null || _inventory.Cards.Count > 0 || Placer == null || Placer.IsBuilding)
+            {
+                return;
+            }
+
+            gameManager.StartWave();
+        }
 
         private void OnEnable()
         {
