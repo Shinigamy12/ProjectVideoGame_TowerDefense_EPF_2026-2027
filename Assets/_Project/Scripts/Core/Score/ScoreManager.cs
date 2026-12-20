@@ -19,6 +19,10 @@ namespace _Project.Scripts.Core.Score
         [Tooltip("Durée de vague, en secondes, à partir de laquelle le bonus vaut 0")]
         [SerializeField, Min(1f)] private float _referenceWaveDuration = 60f;
 
+        [Header("Sauvegarde")]
+        [Tooltip("Décoché : le score de la partie n'entre pas dans les meilleurs scores (tutoriel)")]
+        [SerializeField] private bool _saveHighscore = true;
+
         private GameManager _gameManager;
         private GamePhase _previousPhase;
         private int _waveRound;
@@ -130,7 +134,7 @@ namespace _Project.Scripts.Core.Score
             }
 
             _isSaved = true;
-            if (_score > 0)
+            if (_saveHighscore && _score > 0)
             {
                 ScoreSave.Submit(_score);
             }

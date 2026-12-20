@@ -311,6 +311,86 @@ MonoBehaviour:
     m_Key: credits.tools
     m_Metadata:
       m_Items: []
+  - m_Id: 2069982525452288
+    m_Key: menu.tutorial
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2069982554812416
+    m_Key: tuto.next
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2069982554812417
+    m_Key: tuto.play_game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2069982554812418
+    m_Key: tuto.restart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2069982554812419
+    m_Key: tuto.welcome
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2069982554812420
+    m_Key: tuto.weapon_card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2069982559006720
+    m_Key: tuto.defense_card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2069982559006721
+    m_Key: tuto.placement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2069982559006722
+    m_Key: tuto.move
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2069982559006723
+    m_Key: tuto.attack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2069982559006724
+    m_Key: tuto.switch_weapon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2069982559006725
+    m_Key: tuto.build
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2069982559006726
+    m_Key: tuto.launch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2069982559006727
+    m_Key: tuto.wave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2069982559006728
+    m_Key: tuto.next_draw
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2069982559006729
+    m_Key: tuto.score
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2069982559006730
+    m_Key: tuto.pause
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2069982559006731
+    m_Key: tuto.last_wave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2069982559006732
+    m_Key: tuto.end.victory
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2069982559006733
+    m_Key: tuto.end.defeat
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

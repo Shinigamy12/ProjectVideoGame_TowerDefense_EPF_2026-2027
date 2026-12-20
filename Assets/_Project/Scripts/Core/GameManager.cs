@@ -21,12 +21,13 @@ namespace _Project.Scripts.Core
         private int _currentRound;
         private bool _isPaused;
         private bool _isGameplayFrozen;
+        private bool _isTutorialFrozen;
 
         public GamePhase CurrentPhase => _currentPhase;
         public int CurrentRound => _currentRound;
         public int MaxRounds => _maxRounds;
         public bool IsPaused => _isPaused;
-        public bool IsGameplayFrozen => _isGameplayFrozen;
+        public bool IsGameplayFrozen => _isGameplayFrozen || _isTutorialFrozen;
         public bool IsGameOver => _currentPhase == GamePhase.Victory || _currentPhase == GamePhase.Defeat;
 
         public event Action<GamePhase> PhaseChanged;
@@ -176,10 +177,18 @@ namespace _Project.Scripts.Core
             UpdateTimeScale();
         }
 
+        // Gel des messages du tutoriel, séparé de celui du choix des cartes : fermer un message pendant un tirage
+        // ne dégèle pas le jeu tant que l'écran des cartes est ouvert, et inversement.
+        public void SetTutorialFrozen(bool isFrozen)
+        {
+            _isTutorialFrozen = isFrozen;
+            UpdateTimeScale();
+        }
+
         // Seul endroit qui écrit Time.timeScale : la pause, le gel et la fin de partie ne s'annulent pas entre eux
         private void UpdateTimeScale()
         {
-            Time.timeScale = _isPaused || _isGameplayFrozen || IsGameOver ? 0f : 1f;
+            Time.timeScale = _isPaused || IsGameplayFrozen || IsGameOver ? 0f : 1f;
         }
 
         private void ChangePhase(GamePhase newPhase)

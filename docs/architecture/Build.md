@@ -4,6 +4,7 @@
 
 - **`Scenes/Game`** : la vraie scène du jeu, lancée par « Nouvelle partie ». Tous les systèmes (GameManager, tirage, cartes, inventaires, grille et ses 19 zones bloquées, sol `MapGround`, vagues, score, son, HUD, menu pause, écran de fin de partie, sorcière et ses armes), **sans aucun outil de test** : pas de F9 (`CardDrawTester`), pas de F11 (`NextPhaseCheat`), pas de victoire instantanée, pas de faux inventaire. Tour à 1 000 PV, non invincible. Ne la modifier que pour un changement voulu dans le jeu, en prévenant l'équipe (une personne à la fois, comme la scène principale).
 - **`Scenes/Tests/Test_Game`** : la même scène, avec les outils de test (F9, F11, `InstantVictoryCheat`, `WeaponInventoryTester`, `CheatPanel`). C'est là qu'on essaie le jeu complet. Un changement fait dans l'une est à refaire dans l'autre.
+- **`Scenes/Tutorial`** : une troisième copie, pour le tutoriel (4 manches, guide, pas d'écran de fin ; voir [Tutoriel](Tutorial.md)). Elle n'est pas synchronisée avec `Game`.
 - Le pool du `CardDrawer` des deux scènes contient toutes les cartes du projet (17). Après l'ajout d'une carte : menu ⋮ du `CardDrawer` > « Remplir avec toutes les cartes du projet », dans les deux scènes.
 
 ## Panneau de cheat
@@ -27,7 +28,7 @@
 ## Build Windows
 
 **Réglages** :
-- **Build Settings** : `MainMenu` puis `Game`, rien d'autre. Plateforme Windows, x86_64.
+- **Build Settings** : `MainMenu`, `Game` puis `Tutorial`, rien d'autre. Plateforme Windows, x86_64.
 - **Player Settings** : Product Name « No Ex Allowed », Company Name « EPF Student », version 0.1.0, icône `Sprites/Icon_Game` (la tour, 512 × 512, fond transparent). Plein écran fenêtré à la résolution de l'écran.
 
 **Pièges** : les PlayerPrefs (réglages, meilleurs scores) dépendent de ces deux noms : les changer repart de réglages vides.

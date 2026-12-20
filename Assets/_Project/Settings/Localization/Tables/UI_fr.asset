@@ -314,6 +314,86 @@ MonoBehaviour:
     m_Localized: Outils et polices
     m_Metadata:
       m_Items: []
+  - m_Id: 2069982525452288
+    m_Localized: Tutoriel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2069982554812416
+    m_Localized: Suivant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2069982554812417
+    m_Localized: Jouer une partie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2069982554812418
+    m_Localized: Recommencer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2069982554812419
+    m_Localized: "<size=120%><b>Bienvenue dans le tutoriel !</b></size>\nTon ex et sa horde veulent d\xE9truire ta tour. Chaque manche se joue en 3 phases : le <b>tirage</b> des cartes, la <b>pose</b> des d\xE9fenses, puis la <b>vague</b> d'ennemis. Tiens 4 manches pour gagner."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2069982554812420
+    m_Localized: 'Choisis une carte. Pour commencer, c''est une <b>arme</b> : elle rejoint ta barre d''armes. <b>Relancer</b> propose d''autres cartes (3 fois par partie).'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2069982559006720
+    m_Localized: "Maintenant, des <b>d\xE9fenses</b> : chaque carte choisie va dans ta liste \xE0 droite, pr\xEAte \xE0 \xEAtre pos\xE9e."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2069982559006721
+    m_Localized: "<size=120%><b>Phase de pose</b></size>\nPrends ton temps : aucun ennemi n'arrive tant que tu n'as pas lanc\xE9 la vague. Les ennemis viennent des bords du plateau et foncent sur la tour."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2069982559006722
+    m_Localized: "D\xE9place la sorci\xE8re avec <b>Z Q S D</b>."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2069982559006723
+    m_Localized: Maintiens le <b>clic gauche</b> pour tirer vers la souris.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2069982559006724
+    m_Localized: "Change d'arme avec les touches <b>1 \xE0 4</b> ou la <b>molette</b>."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2069982559006725
+    m_Localized: "Clique une d\xE9fense dans la liste \xE0 droite, puis une case du plateau. <b>Clic droit</b> pour annuler."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2069982559006726
+    m_Localized: "Pose tes autres d\xE9fenses, puis clique <b>Lancer la vague</b>."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2069982559006727
+    m_Localized: "<size=120%><b>Les ennemis arrivent !</b></size>\nTes d\xE9fenses tirent toutes seules, et toi, tire sur les ennemis. Surveille la <b>vie de la tour</b> : si elle tombe \xE0 z\xE9ro, la partie est perdue."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2069982559006728
+    m_Localized: "<size=120%><b>Vague repouss\xE9e !</b></size>\nApr\xE8s chaque vague, un nouveau tirage : <b>2 cartes</b> au choix, m\xE9lang\xE9es entre armes, d\xE9fenses et <b>am\xE9liorations</b> de tes armes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2069982559006729
+    m_Localized: "Chaque vague gagn\xE9e rapporte des points, et plus encore si tu la finis vite. Ton <b>score</b> et ton meilleur score sont affich\xE9s \xE0 l'\xE9cran."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2069982559006730
+    m_Localized: "Besoin d'une pause ? <b>\xC9chap</b> met le jeu en pause et donne acc\xE8s aux param\xE8tres : son, langue, commandes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2069982559006731
+    m_Localized: "<size=120%><b>Derni\xE8re vague du tutoriel</b></size>\nTiens bon !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2069982559006732
+    m_Localized: "<size=130%><b>Bravo, tutoriel termin\xE9 !</b></size>\nTu sais tout ce qu'il faut pour d\xE9fendre ta tour pendant 20 manches. Pr\xEAt pour une vraie partie ?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2069982559006733
+    m_Localized: "<size=130%><b>La tour est tomb\xE9e\u2026</b></size>\nPas grave, c'est un tutoriel : recommence pour t'entra\xEEner."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

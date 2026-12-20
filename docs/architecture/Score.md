@@ -17,7 +17,7 @@ Code dans `Scripts/Core/Score`. Décision d'équipe (14/12) : le score se gagne 
 - Lecture : `Score` (partie en cours), `Highscore` (le plus grand entre le record enregistré et le score en cours), `RunTime` (durée de la partie en secondes, en temps du jeu : figée pendant la pause, le choix des cartes et après la victoire ou la défaite).
 - Event global `ScoreChanged` (le nouveau score, `int`) : HUD, écran de fin.
 
-**Réglages** : Points Per Round, Max Time Bonus, Reference Wave Duration.
+**Réglages** : Points Per Round, Max Time Bonus, Reference Wave Duration. *Save Highscore* (coché par défaut) : décoché, le score de la partie n'entre pas dans les meilleurs scores (scène du tutoriel).
 
 **Tester** :
 - Menus de test (clic droit sur le composant) : « Test : afficher les meilleurs scores », « Test : effacer les meilleurs scores ».

@@ -4,7 +4,7 @@ Le code est dans `Scripts/Enemies`, les données dans `ScriptableObjects/Waves`.
 
 ## Vagues en données
 
-**Rôle** : `WaveData` (ScriptableObject, menu Create > Enemies > Wave Data, code dans `Scripts/Enemies`), un asset par vague dans `ScriptableObjects/Waves`, nommé `Wave_<numéro>`. Il décrit la composition d'une vague sans rien faire apparaître : c'est le gestionnaire de vagues qui le lit.
+**Rôle** : `WaveData` (ScriptableObject, menu Create > Enemies > Wave Data, code dans `Scripts/Enemies`), un asset par vague dans `ScriptableObjects/Waves`, nommé `Wave_<numéro>` (les vagues du tutoriel : `Wave_Tuto_<numéro>`). Il décrit la composition d'une vague sans rien faire apparaître : c'est le gestionnaire de vagues qui le lit.
 
 **API publique** :
 - **À lire** : `TotalEnemyCount` (ennemis prévus, sans les invocations) ; `WaveGroup.LastSpawnTime` (moment où apparaît le dernier ennemi du groupe).
