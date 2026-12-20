@@ -120,7 +120,7 @@ Pas de son d'attaque des ennemis : il doublerait `Sfx_Tower_Hit`. Les ennemis qu
 
 ## Liste des sons
 
-Rangement : `Audio/Music` (groupe Music) et `Audio/Sfx/<Domaine>` (groupe SFX), domaines `Ui`, `Cards`, `Game`, `Defenses`, `Enemies`, `Weapons`. Nommage : voir Conventions, section 4. Sources : packs Kenney (CC0, crédit facultatif), musiques de RandomMind (CC0), chants d'oiseaux de BigSoundBank (CC0, montés dans Audacity), trou noir et tornade synthétisés pour le jeu ; tout son sous une autre licence est noté pour l'écran de crédits.
+Rangement : `Audio/Music` (groupe Music) et `Audio/Sfx/<Domaine>` (groupe SFX), domaines `Ui`, `Cards`, `Game`, `Defenses`, `Enemies`, `Weapons`. Nommage : voir Conventions, section 4. Sources : packs Kenney (CC0, crédit facultatif), musiques de RandomMind (CC0), chants d'oiseaux de BigSoundBank (CC0, montés dans Audacity), sons de Pixabay (licence Pixabay, crédit facultatif), trou noir et tornade synthétisés pour le jeu. Chaque auteur est crédité dans l'asset `ScriptableObjects/Credits/Credits` : un nouveau son d'une autre source y ajoute sa ligne.
 
 | Domaine | Sons | Déclencheur |
 |---|---|---|
