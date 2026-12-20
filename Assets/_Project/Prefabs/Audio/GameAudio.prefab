@@ -269,6 +269,7 @@ GameObject:
   - component: {fileID: 2654309234475290098}
   - component: {fileID: 401837304592963611}
   - component: {fileID: 5836735435746408443}
+  - component: {fileID: 5804266987274210496}
   m_Layer: 0
   m_Name: GameAudio
   m_TagString: Untagged
@@ -368,3 +369,16 @@ MonoBehaviour:
     _clips:
     - {fileID: 8300000, guid: 6073d9842d2ef314cb8eaca3af06b92d, type: 3}
     _volume: 1
+--- !u!114 &5804266987274210496
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6790279426504842443}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6440019afed84a4e998e92043ef5ccdd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Audio.SavedVolumes
+  _mixer: {fileID: 24100000, guid: 9b6b3e1119ec2a4418b34fbaf5f57dcd, type: 2}

@@ -75,10 +75,7 @@ namespace _Project.Scripts.Audio
 
         private void Start()
         {
-            foreach (AudioChannel channel in Enum.GetValues(typeof(AudioChannel)))
-            {
-                ApplyVolume(channel, GetVolume(channel));
-            }
+            ApplySavedVolumes(_mixer);
         }
 
         private void OnDestroy()
@@ -101,7 +98,7 @@ namespace _Project.Scripts.Audio
         {
             volume = Mathf.Clamp01(volume);
             SaveVolume(channel, volume);
-            ApplyVolume(channel, volume);
+            ApplyVolume(_mixer, channel, volume);
         }
 
         public float GetVolume(AudioChannel channel)
@@ -192,13 +189,21 @@ namespace _Project.Scripts.Audio
             _musicSource.Play();
         }
 
-        private void ApplyVolume(AudioChannel channel, float volume)
+        public static void ApplyVolume(AudioMixer mixer, AudioChannel channel, float volume)
         {
             float decibels = Mathf.Log10(Mathf.Max(volume, MinVolume)) * 20f;
 
-            if (!_mixer.SetFloat(GetParameterName(channel), decibels))
+            if (!mixer.SetFloat(GetParameterName(channel), decibels))
             {
-                Debug.LogError($"Paramètre « {GetParameterName(channel)} » introuvable dans le Mixer : est-il bien exposé ?", this);
+                Debug.LogError($"Paramètre « {GetParameterName(channel)} » introuvable dans le Mixer : est-il bien exposé ?", mixer);
+            }
+        }
+
+        public static void ApplySavedVolumes(AudioMixer mixer)
+        {
+            foreach (AudioChannel channel in Enum.GetValues(typeof(AudioChannel)))
+            {
+                ApplyVolume(mixer, channel, LoadVolume(channel));
             }
         }
 

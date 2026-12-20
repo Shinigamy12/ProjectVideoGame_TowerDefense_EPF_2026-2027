@@ -8,6 +8,7 @@ using UnityEngine.Localization.Settings;
 using UnityEngine.UI;
 using _Project.Scripts.Audio;
 using _Project.Scripts.Core.Settings;
+using UnityEngine.Audio;
 
 namespace _Project.Scripts.UI
 {
@@ -39,6 +40,9 @@ namespace _Project.Scripts.UI
         [SerializeField] private Slider _masterSlider;
         [SerializeField] private Slider _musicSlider;
         [SerializeField] private Slider _sfxSlider;
+        
+        [Tooltip("Audio Mixer du jeu : applique les volumes quand la scène n'a pas d'AudioManager (menu principal)")]
+        [SerializeField] private AudioMixer _mixer;
 
         [Header("Fermer")]
         [SerializeField] private Button _backButton;
@@ -162,6 +166,10 @@ namespace _Project.Scripts.UI
             else
             {
                 AudioManager.SaveVolume(channel, volume);
+                if (_mixer != null)
+                {
+                    AudioManager.ApplyVolume(_mixer, channel, volume);
+                }
             }
         }
 
