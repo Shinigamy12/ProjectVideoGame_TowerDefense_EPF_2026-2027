@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 6120458733019482202}
   - component: {fileID: 7391827465019283746}
   - component: {fileID: 25517410548864158}
+  - component: {fileID: 3010526082011828040}
   m_Layer: 8
   m_Name: Tower
   m_TagString: Untagged
@@ -133,6 +134,24 @@ MonoBehaviour:
   _disappear:
     _clips: []
     _volume: 1
+--- !u!114 &3010526082011828040
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1805778860434738312}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92eb13b43d85d16439d3fc4d2628992a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Core.Display.OcclusionFader
+  _canFade: 1
+  _fadeForDefenses: 1
+  _hiddenAs: 0
+  _fadedAlpha: 0.45
+  _fadeDuration: 0.2
+  _minOverlap: 0.2
 --- !u!1 &5283478583913529705
 GameObject:
   m_ObjectHideFlags: 0

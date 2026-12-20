@@ -137,6 +137,7 @@ GameObject:
   - component: {fileID: 840250932089661133}
   - component: {fileID: 8993831991921452698}
   - component: {fileID: 6889597266126343017}
+  - component: {fileID: 308482606989743874}
   m_Layer: 0
   m_Name: Defense_Laser
   m_TagString: Untagged
@@ -249,3 +250,21 @@ MonoBehaviour:
   _disappear:
     _clips: []
     _volume: 1
+--- !u!114 &308482606989743874
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5604636690499845874}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92eb13b43d85d16439d3fc4d2628992a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Core.Display.OcclusionFader
+  _canFade: 1
+  _fadeForDefenses: 0
+  _hiddenAs: 1
+  _fadedAlpha: 0.45
+  _fadeDuration: 0.2
+  _minOverlap: 0.2

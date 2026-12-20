@@ -110,6 +110,7 @@ GameObject:
   - component: {fileID: 8762950618460472428}
   - component: {fileID: 8015723228785820979}
   - component: {fileID: 6542339147607012676}
+  - component: {fileID: 7972801377639478832}
   m_Layer: 6
   m_Name: Enemy_WitchEx
   m_TagString: Untagged
@@ -146,6 +147,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Core.Health.HealthComponent
   _maxHealth: 10
+  _isInvincible: 0
 --- !u!65 &9107928462543585620
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -284,3 +286,21 @@ MonoBehaviour:
   _walkFrameDuration: 0.25
   _deathSprite: {fileID: 21300000, guid: fb523f6bfd5a4ccd83cc60092e860fb9, type: 3}
   _deathDuration: 0.7
+--- !u!114 &7972801377639478832
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6870893328017222200}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92eb13b43d85d16439d3fc4d2628992a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Core.Display.OcclusionFader
+  _canFade: 0
+  _fadeForDefenses: 0
+  _hiddenAs: 2
+  _fadedAlpha: 0.45
+  _fadeDuration: 0.2
+  _minOverlap: 0.2

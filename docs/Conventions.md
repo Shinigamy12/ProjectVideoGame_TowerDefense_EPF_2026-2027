@@ -239,6 +239,7 @@ Le dépôt utilise le `.gitignore` Unity standard. Ne jamais versionner les doss
   - la racine porte le collider, les scripts et le layer, et n'est **jamais inclinée** ;
   - un enfant `Visual` porte le *Sprite Renderer*, avec une **Rotation X égale à l'angle de la caméra** (60° aujourd'hui), pour que le sprite apparaisse droit à l'écran.
   - le `Visual` est placé sur le **bord avant de l'empreinte** : position Z = − profondeur / 2 (exemple : −1,5 pour une empreinte de 3 × 3, −2 pour la tour). L'image penche ainsi vers l'arrière par-dessus ses propres cases.
+- **Transparence** : la tour, les défenses et les ennemis portent un `OcclusionFader` sur leur racine. *Can Fade* coché pour ce qui est debout et peut cacher un ennemi (tour, défenses), *Fade For Defenses* seulement sur la tour, *Hidden As* = `Defense` ou `Enemy` selon l'objet ([Build, « Transparence »](architecture/Build.md#transparence-occlusionfader)).
 - Si l'angle de la caméra change, il faut changer la rotation du `Visual` de tous les prefabs.
 - **Matériaux** : préfixe `M_` (exemple : `M_Ground_Placeholder`).
 
