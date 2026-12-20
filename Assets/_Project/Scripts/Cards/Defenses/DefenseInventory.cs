@@ -8,6 +8,9 @@ namespace _Project.Scripts.Cards.Defenses
     public class DefenseInventory : MonoBehaviour
     {
         private readonly Dictionary<BuildingCardData, int> _counts = new();
+        // Bâtiments obtenus depuis le début de la partie, posés compris : une défense posée ne se vend ni ne se perd
+        // (seuls les murs ont des PV, et ils ne sont pas limités)
+        private readonly Dictionary<BuildingCardData, int> _obtainedCounts = new();
         // Ordre d'obtention : la liste affichée ne change pas d'ordre à chaque ajout
         private readonly List<BuildingCardData> _cards = new();
 
@@ -20,9 +23,16 @@ namespace _Project.Scripts.Cards.Defenses
             return card != null && _counts.TryGetValue(card, out int count) ? count : 0;
         }
 
+        public int GetObtainedCount(BuildingCardData card)
+        {
+            return card != null && _obtainedCounts.TryGetValue(card, out int count) ? count : 0;
+        }
+
         public void Add(BuildingCardData card)
         {
             if (card == null) return;
+
+            _obtainedCounts[card] = GetObtainedCount(card) + 1;
 
             if (_counts.TryGetValue(card, out int count))
             {

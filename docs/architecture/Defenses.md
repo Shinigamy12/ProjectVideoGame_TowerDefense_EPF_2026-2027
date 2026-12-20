@@ -19,7 +19,7 @@ Tours, mur et pièges posés sur la grille. Le code est dans `Scripts/Grid`, les
 | Canon magique | Tour | Projectile, une seule cible | Forts | Moyenne | Moyenne |
 | Tour d'archer magique | Tour | Projectile, une seule cible | Faibles | Rapide | Grande |
 | Tour de sorcier | Tour | Projectile guidé, dégâts de zone à l'impact | Moyens | Moyenne | Moyenne |
-| Tour laser (légendaire) | Tour | Toutes les 3 s, salve de 20 lasers : un laser par ennemi, sur les 20 plus proches de la tour centrale (moins s'il y a moins d'ennemis) | Forts | 3 s | Illimitée |
+| Tour laser (légendaire, une seule par partie) | Tour | Toutes les 6 s, salve de 10 lasers : un laser par ennemi, sur les 10 plus proches de la tour centrale (moins s'il y a moins d'ennemis) | Forts | 6 s | Illimitée |
 | Mur | Mur | Ne tire pas | — | — | — |
 | Lanceur de bombe magique | Piège | Fait apparaître une bombe sur sa zone. Un ennemi qui passe dessus la fait exploser (dégâts de zone), puis une nouvelle bombe réapparaît au bout de 5 s | Forts, en zone | 1 bombe / 5 s | Sa zone |
 | Piège à pics | Piège | Dégâts réguliers à tous les ennemis qui se trouvent dessus | Faibles | Rapide | Sa zone |
@@ -55,7 +55,7 @@ Tours, mur et pièges posés sur la grille. Le code est dans `Scripts/Grid`, les
 - **Prefabs provisoires** (`Prefabs/Defenses`) : `Defense_Cannon` (3 × 3, ne bloque pas) et `Defense_Wall` (1 × 1, bloque ; layer `Wall` et Box Collider sur la racine pour être ciblé par les ennemis). Sprites définitifs : voir « Sprites des défenses » plus bas. `Defense_Wall` a un `HealthComponent` (PV lus dans `Building_Wall`). `Defense_Cannon` tire avec `DefenseShooter` : Target Layers = `Enemy`, un enfant `FirePoint` en (0, 1,5, 0) et le projectile `Projectile_Cannon` (`HomingProjectile`, vitesse 15, durée de vie 3 s).
 - **Autres défenses** :
   - `Defense_Archer` : même assemblage que le canon, sans fût orientable (`DefenseAim`) ; projectile `Projectile_Archer` (vitesse 25).
-  - `Defense_Wizard` : même assemblage ; projectile `Projectile_Wizard` (vitesse 12, explosion de 1,5 case, visuel `Explosion_Wizard`).
+  - `Defense_Wizard` : même assemblage ; projectile `Projectile_Wizard` (vitesse 12, explosion de 2 cases, visuel `Explosion_Wizard`).
   - `Defense_Laser` : `LaserShooter` à la place de `DefenseShooter`, rayon `Laser_Beam`.
   - `Defense_Spikes` et `Defense_Bomb` : pièges posés à plat (enfant visuel en rotation X 90°), sans collider (ni ciblés, ni bloquants) ; `SpikeTrap` ou `BombTrap` (visuel `Explosion_Bomb`, enfant `Bomb` pour la bombe).
 
@@ -92,9 +92,9 @@ Tours, mur et pièges posés sur la grille. Le code est dans `Scripts/Grid`, les
 
 **Rôle** : `LaserShooter`, `Scripts/Grid`, sur la racine, à la place de `DefenseShooter` ; exige `Defense`, `TargetingComponent` et `AttackComponent`.
 
-**API publique** : à chaque coup de sa cadence, cherche jusqu'à Max Targets (20) ennemis les plus proches de la tour centrale (`FindTargetsClosestTo` ; sans tour connue, les plus proches de la défense), fait un seul `TryAttack` pour la salve, puis `DealDamage` sur chaque cible : dégâts immédiats, pas de projectile. Sans cible, la cadence n'est pas consommée.
+**API publique** : à chaque coup de sa cadence, cherche jusqu'à Max Targets (10) ennemis les plus proches de la tour centrale (`FindTargetsClosestTo` ; sans tour connue, les plus proches de la défense), fait un seul `TryAttack` pour la salve, puis `DealDamage` sur chaque cible : dégâts immédiats, pas de projectile. Sans cible, la cadence n'est pas consommée.
 
-**Réglages** : visuel : un `Line Renderer` (prefab Beam Prefab, `Laser_Beam`) du point de tir jusqu'à la cible, Target Height (0,5) au-dessus de ses pieds, affiché Beam Duration (0,15 s).
+**Réglages** : visuel : un `Line Renderer` (prefab Beam Prefab, `Laser_Beam`) du point de tir jusqu'à la cible, Target Height (0,5) au-dessus de ses pieds, affiché Beam Duration (0,15 s). Une seule tour laser par partie : sa carte, `Card_Building_Laser`, a un Max Owned de 1 ; une fois obtenue, elle ne sort plus du tirage ([Cartes, « Tirage »](Cards.md#tirage)).
 
 ## Pièges
 

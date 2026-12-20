@@ -39,9 +39,15 @@ namespace _Project.Scripts.Weapons
 
             if (!attack.TryAttack()) return false;
 
-            BlackHole zone = Instantiate(_zonePrefab, origin, _zonePrefab.transform.rotation);
-            zone.Launch(attack, _radius, _duration, _tickInterval, _targetLayers);
-            zone.SetVelocity(direction.normalized * (_speed * (1f + wand.GetBonus(WeaponStat.ProjectileSpeed))));
+            // Une zone par tir (amélioration ProjectileCount), en éventail
+            float speed = _speed * (1f + wand.GetBonus(WeaponStat.ProjectileSpeed));
+            int count = wand.ProjectileCount;
+            for (int i = 0; i < count; i++)
+            {
+                BlackHole zone = Instantiate(_zonePrefab, origin, _zonePrefab.transform.rotation);
+                zone.Launch(attack, _radius, _duration, _tickInterval, _targetLayers);
+                zone.SetVelocity(SpreadDirection(direction.normalized, i, count) * speed);
+            }
             return true;
         }
     }

@@ -9,7 +9,7 @@ Stats de chaque type (vitesse, PV, délai entre 2 attaques, dégâts, particular
 - **Murs** : par défaut, aucun ennemi n'attaque les murs, ils les contournent. Si aucun chemin ne mène à la tour centrale, tous les ennemis attaquent le mur le plus proche (voir [« Chemin bloqué »](#chemin-bloqué--attaque-du-mur-le-plus-proche)).
 - **Sapeur** : se dirige vers le mur le plus proche (vers la tour centrale s'il n'y a aucun mur). Au contact, il explose : le mur et les murs des **8 cases voisines** sont détruits instantanément, et le sapeur meurt. Sans mur, il explose sur la tour (50 dégâts) et meurt (voir [« Sapeur »](#sapeur)).
 - **Nécromancienne** : s'arrête à environ **20 cases** de la tour centrale (à vol d'oiseau) et n'attaque pas. Toutes les 10 s dès son apparition, elle invoque **5 à 10 squelettes**, avec un court arrêt avant et après chaque invocation. Pas de plafond de squelettes par défaut (réglable). Voir [« Nécromancienne »](#nécromancienne).
-- **Ex de la sorcière** : attaque la tour. Toutes les 10 s, elle invoque **5 trolls et 10 araignées**. Voir [« Ex de la sorcière »](#ex-de-la-sorcière).
+- **Ex de la sorcière** : attaque la tour. Toutes les 10 s, elle invoque **3 trolls** (au plus 3 vivants à la fois). Voir [« Ex de la sorcière »](#ex-de-la-sorcière).
 - **Fin d'une vague de boss** : comme pour les autres vagues, la vague se termine quand il ne reste **plus aucun ennemi**, boss et invocations compris.
 
 ## Types d'ennemis en données
@@ -173,12 +173,12 @@ Stats de chaque type (vitesse, PV, délai entre 2 attaques, dégâts, particular
 **Rôle** : boss de la vague 20. Prefab dédié `Prefabs/Enemies/Enemy_WitchEx` : même base que `Enemy_Placeholder` (sprite `Enemy_WitchEx` × 2,4, Box Collider à la même taille), donc elle marche jusqu'au pied de la tour et l'attaque (150 dégâts toutes les 4 s), ou attaque les murs si le chemin est bloqué. Elle porte en plus un `EnemySummoner`. Le type `Enemy_WitchEx` le désigne dans son champ `Prefab` ; son rayon au sol est de 1,2 case.
 
 **API publique** :
-- **Invocation** (`EnemySummoner`, comme la nécromancienne) : toutes les 10 s dès son apparition, deux groupes : **5 `Enemy_Troll` et 10 `Enemy_Spider`** (Min Count = Max Count : nombres fixes), dans un rayon de 4 cases autour d'elle (plus grand que pour la nécromancienne, pour faire de la place aux trolls). Pas de plafond.
+- **Invocation** (`EnemySummoner`, comme la nécromancienne) : toutes les 10 s dès son apparition, un groupe de **3 `Enemy_Troll`** (Min Count = Max Count : nombre fixe), dans un rayon de 4 cases autour d'elle (plus grand que pour la nécromancienne, pour faire de la place aux trolls). Plafond (Max Alive) de 3 : tant que ses 3 trolls sont vivants, elle n'en invoque pas d'autres.
 - **Arrêt pendant l'invocation** : 0,75 s avant et 0,75 s après chaque invocation, comme la nécromancienne.
 - **Fin de vague et de partie** : ses invocations passent par `Summoned`, que le gestionnaire de vagues écoute : la vague 20 se termine quand il ne reste plus personne, elle et toutes ses invocations.
-- **Foule** : ses araignées (4 cases/s) partent devant ; ses trolls marchent à son rythme. Arrivée après ses propres invocations, elle peut attendre derrière la foule au pied de la tour avant d'y trouver une place (écart entre les ennemis).
+- **Déplacement** : 1 case/s, moins vite que ses trolls (1,5 case/s), qui partent donc devant elle. Arrivée après ses propres invocations, elle peut attendre derrière la foule au pied de la tour avant d'y trouver une place (écart entre les ennemis).
 
-**Tester** : dans `Test_Tristan`, en mode Play, sur `EnemySpawner`, *Selected Index* à 9 et « Faire apparaître le type choisi ». Elle invoque 5 trolls et 10 araignées toutes les 10 s en marchant vers la tour.
+**Tester** : dans `Test_Tristan`, en mode Play, sur `EnemySpawner`, *Selected Index* à 9 et « Faire apparaître le type choisi ». Elle invoque 3 trolls toutes les 10 s (pas plus de 3 vivants) en marchant vers la tour.
 
 ## Ennemi, PV et mort
 

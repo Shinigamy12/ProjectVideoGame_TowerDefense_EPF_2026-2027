@@ -16,5 +16,5 @@ MonoBehaviour:
   _isBlockingPath: 0
   _maxHealth: 0
   _damage: 30
-  _cooldown: 3
+  _cooldown: 6
   _range: 120

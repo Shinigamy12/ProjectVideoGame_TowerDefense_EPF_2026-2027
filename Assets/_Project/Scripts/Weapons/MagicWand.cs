@@ -12,6 +12,8 @@ namespace _Project.Scripts.Weapons
         [SerializeField] private StraightProjectile _projectilePrefab;
         [Tooltip("Point de départ du tir. Vide = position de l'arme")]
         [SerializeField] private Transform _firePoint;
+        [Tooltip("Angle entre deux tirs voisins quand il y en a plusieurs (amélioration ProjectileCount), en degrés")]
+        [SerializeField, Range(0f, 45f)] private float _spreadAngle = 10f;
 
         private WandVariationMode _activeMode;
 
@@ -63,8 +65,8 @@ namespace _Project.Scripts.Weapons
 
             if (!Attack.TryAttack()) return false;
 
-            StraightProjectile projectile = Instantiate(_projectilePrefab, origin, Quaternion.identity);
-            projectile.Launch(Attack, direction, 1f + GetBonus(WeaponStat.ProjectileSpeed));
+            StraightProjectile.LaunchSpread(_projectilePrefab, origin, Attack, direction, ProjectileCount, _spreadAngle,
+                false, 1f + GetBonus(WeaponStat.ProjectileSpeed));
             return true;
         }
     }

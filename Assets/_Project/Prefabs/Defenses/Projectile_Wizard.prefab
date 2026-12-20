@@ -141,7 +141,7 @@ MonoBehaviour:
   _speed: 12
   _maxLifeTime: 3
   _hitDistance: 0.3
-  _explosionRadius: 1.5
+  _explosionRadius: 2
   _explosionLayers:
     serializedVersion: 2
     m_Bits: 64
