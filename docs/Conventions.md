@@ -128,6 +128,7 @@ Assets/
 │   │   ├── Input/          (fichier d'actions de l'Input System, voir section 7)
 │   │   └── Localization/   (langues et tables de textes, voir section 13)
 │   ├── Prefabs/
+│   ├── Resources/          (seulement LoadingScreen, créé par SceneLoader : voir plus bas)
 │   ├── ScriptableObjects/  (données des cartes, des ennemis…)
 │   ├── Scenes/
 │   │   ├── MainMenu, Game  (menu principal et scène de jeu, seules scènes du build)
@@ -140,6 +141,8 @@ Assets/
 ```
 
 - Tout ce que l'équipe crée va dans `_Project`.
+- **`Resources`** : réservé au prefab `LoadingScreen`, que `SceneLoader` crée lui-même au premier changement de scène. Ne rien y ranger d'autre : tout ce qui est dans `Resources` part dans le build, utilisé ou non.
+- **Changer de scène** : toujours `SceneLoader.Load("NomDeLaScène")` ou `SceneLoader.Reload()` (`Scripts/UI`), jamais `SceneManager.LoadScene` directement : sinon pas d'écran de chargement ([UI](architecture/UI.md#écran-de-chargement)).
 - Les packs d'assets importés restent à la racine de `Assets`, **sans modification**. Pour modifier un asset d'un pack, on le copie dans `_Project`.
 - **Assets de cartes** : un fichier par carte dans `ScriptableObjects/Cards`, nommé `Card_<Type>_<Nom>` en anglais (Type = `Weapon`, `Upgrade`, `Building` ou `Variation` ; exemple : `Card_Building_Cannon`, `Card_Upgrade_FireWandDamage`). Le menu Create > Cards propose déjà le préfixe. Le prefab d'affichage des cartes est dans `Prefabs/Cards`.
 - **Prefabs de défenses** : dans `Prefabs/Defenses`, nommés `Defense_<Nom>` en anglais (exemple : `Defense_Cannon`). La racine porte le composant `Defense`.

@@ -91,6 +91,20 @@ Le code est dans `Scripts/UI`, les prefabs dans `Prefabs/UI`. Les réglages enre
 
 **Tester** : ouvrir `MainMenu`, mode Play : Paramètres (changer chaque réglage, la langue change tous les textes), Retour, Nouvelle partie, Échap, Paramètres depuis la pause, Retour au menu, Quitter. Relancer le mode Play : les réglages sont gardés.
 
+## Écran de chargement
+
+**Rôle** : tout changement de scène passe par un écran de chargement : « Nouvelle partie » ([Menu principal](#menu-principal)), « Retour au menu » ([Menu pause](#menu-pause), [Écran de fin de partie](#écran-de-fin-de-partie)) et « Rejouer » (fin de partie).
+
+- **`SceneLoader`** (`Scripts/UI`, classe statique) : `Load(nom de scène)` et `Reload()` (relance la scène en cours). Seul point d'entrée pour changer de scène : ne jamais appeler `SceneManager.LoadScene` directement ([Conventions](../Conventions.md), section 4). Au premier appel, crée le prefab `Resources/LoadingScreen` (`Resources.Load`) et le garde d'une scène à l'autre (`DontDestroyOnLoad`) : rien à poser dans les scènes. Un appel pendant un chargement est ignoré (`IsLoading`) : un double clic ne lance pas deux chargements. Scène absente des Build Settings : erreur dans la console, rien ne se passe.
+- **`LoadingScreen`** (`Scripts/UI`), sur la racine du prefab (Canvas Screen Space - Overlay, Sort Order 1000, 1920 × 1080) :
+  - Fondu d'entrée (*Fade Duration*, 0,3 s), chargement en arrière-plan (`LoadSceneAsync`, activation retenue) ; l'écran reste au moins *Min Display Time* (3 s), même si la scène est prête avant. La barre de progression avance au plus lent du chargement et du temps minimal. Activation de la scène, une image d'attente, puis fondu de sortie.
+  - **Illustration** : une seule par chargement, tirée dans *Illustrations* (`Sprites/Loading_1` : la horde au coucher du soleil, `Loading_2` : les défenses en plein jour, `Loading_3` : la sorcière et ses armes la nuit ; même style peint que le fond du menu), jamais la même qu'au chargement précédent (l'écran garde la dernière en mémoire, car il survit au changement de scène). `AspectRatioFitter` en *Envelope Parent* : elle remplit l'écran.
+  - **Astuce** : une clé tirée au hasard dans *Tip Keys* (`loading.tip.01` à `loading.tip.10` de la table `UI`), affichée en bas. Une nouvelle astuce = une clé de plus dans la table et dans la liste du prefab.
+  - Texte « Chargement… » (`loading.text`) au-dessus de la barre ; la sorcière (*Runner*, images `Witch` et `Witch_Walk`) marche au bout de la partie remplie.
+  - Tout compte en temps réel (`Time.unscaledDeltaTime`) : l'écran marche depuis la pause ou la fin de partie (jeu figé). Le `GameManager` et l'`AudioManager` de l'ancienne scène remettent `Time.timeScale` et le son à la normale quand ils sont détruits. L'écran bloque les clics pendant toute la transition (`CanvasGroup`).
+
+**Tester** : ouvrir `MainMenu`, mode Play : « Nouvelle partie » (3 s d'écran, une illustration, une astuce), Échap > « Retour au menu » (une autre illustration), puis fin de partie dans `Test_Game` > « Rejouer » et « Menu ».
+
 ## Paramètres
 
 **Rôle** : **`SettingsMenu`** (`Scripts/UI`), prefab `Prefabs/UI/SettingsMenu`, utilisé par le menu principal et le menu pause. Fond sombre plein écran, fenêtre papier, quatre onglets (boutons *Tab Buttons* et pages *Pages*, même ordre), bouton « Retour » (event `Closed`). Chaque changement est appliqué et enregistré tout de suite.

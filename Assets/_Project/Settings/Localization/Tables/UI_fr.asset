@@ -234,6 +234,50 @@ MonoBehaviour:
     m_Localized: Rejouer
     m_Metadata:
       m_Items: []
+  - m_Id: 2038551711510528
+    m_Localized: "Chargement\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2038551749259264
+    m_Localized: "Astuce : les murs bloquent le chemin ; si tout est ferm\xE9, les ennemis cassent le mur le plus proche."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2038551749259265
+    m_Localized: "Astuce : change d'arme avec 1 \xE0 4 ou la molette ; une arme recharge m\xEAme quand elle n'est pas en main."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2038551749259266
+    m_Localized: 'Astuce : le sapeur fonce sur tes murs et les fait exploser.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2038551749259267
+    m_Localized: "Astuce : la n\xE9cromancienne invoque des squelettes, abats-la en priorit\xE9."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2038551749259268
+    m_Localized: "Astuce : apr\xE8s 5 am\xE9liorations, ta baguette peut prendre une variation (foudre, lumi\xE8re, ombre ou eau)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2038551749259269
+    m_Localized: 'Astuce : tu peux relancer un tirage de cartes 3 fois par partie.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2038551749259270
+    m_Localized: "Astuce : la tornade regroupe les ennemis, encha\xEEne avec une arme de zone."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2038551749259271
+    m_Localized: "Astuce : la tour laser touche jusqu'\xE0 20 ennemis d'un coup."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2038551749259272
+    m_Localized: "Astuce : \xC9chap met le jeu en pause \xE0 tout moment."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2038551749259273
+    m_Localized: 'Astuce : plus une carte est rare, plus son bonus est gros.'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
