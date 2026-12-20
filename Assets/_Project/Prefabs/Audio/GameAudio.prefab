@@ -332,7 +332,7 @@ MonoBehaviour:
     _volume: 1
   _waveCleared:
     _clips:
-    - {fileID: 8300000, guid: 0e67d573476bfe84581915be1e98f543, type: 3}
+    - {fileID: 8300000, guid: b66bc6111aa290545a32b41c5164403e, type: 3}
     _volume: 1
   _towerDanger:
     _clips:

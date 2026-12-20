@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 6742850861270331839}
   - component: {fileID: 6760406988445978340}
   - component: {fileID: 3798372891572036184}
+  - component: {fileID: 1205805313307860001}
   m_Layer: 0
   m_Name: Weapon_InfinityGauntlet
   m_TagString: Untagged
@@ -66,3 +67,34 @@ MonoBehaviour:
   _targetLayers:
     serializedVersion: 2
     m_Bits: 64
+--- !u!114 &1205805313307860001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7506627336026145638}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c32eec84a0ec425eb6ec03d3ee8bb0dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Audio.SfxOnEvents
+  _attack:
+    _clips:
+    - {fileID: 8300000, guid: 86175b969b79aeb4fb80622381592735, type: 3}
+    _volume: 1
+  _damage:
+    _clips: []
+    _volume: 1
+  _death:
+    _clips: []
+    _volume: 1
+  _appear:
+    _clips: []
+    _volume: 1
+  _disappear:
+    _clips: []
+    _volume: 1
+  _summon:
+    _clips: []
+    _volume: 1

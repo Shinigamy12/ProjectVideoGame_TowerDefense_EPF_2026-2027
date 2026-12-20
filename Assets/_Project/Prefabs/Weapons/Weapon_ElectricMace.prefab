@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 6742850861270331839}
   - component: {fileID: 6760406988445978340}
   - component: {fileID: 8463526956550868049}
+  - component: {fileID: 8873240603575419927}
   m_Layer: 0
   m_Name: Weapon_ElectricMace
   m_TagString: Untagged
@@ -68,3 +69,34 @@ MonoBehaviour:
     m_Bits: 64
   _hitEffect: {fileID: 4366022377878643318, guid: f793ed27673e0cc4d9a4e0943be990f0, type: 3}
   _hitEffectDuration: 0.3
+--- !u!114 &8873240603575419927
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7506627336026145638}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c32eec84a0ec425eb6ec03d3ee8bb0dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Audio.SfxOnEvents
+  _attack:
+    _clips:
+    - {fileID: 8300000, guid: b666f8a623ac15d4e9e714059463fe3e, type: 3}
+    _volume: 1
+  _damage:
+    _clips: []
+    _volume: 1
+  _death:
+    _clips: []
+    _volume: 1
+  _appear:
+    _clips: []
+    _volume: 1
+  _disappear:
+    _clips: []
+    _volume: 1
+  _summon:
+    _clips: []
+    _volume: 1

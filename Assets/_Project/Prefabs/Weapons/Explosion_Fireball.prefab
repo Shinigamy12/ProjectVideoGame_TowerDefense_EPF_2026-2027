@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8051426515829971028}
+  - component: {fileID: 1740930299723302524}
   m_Layer: 0
   m_Name: Explosion_Fireball
   m_TagString: Untagged
@@ -32,6 +33,37 @@ Transform:
   - {fileID: 6292951674849350539}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1740930299723302524
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4366022377878643318}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c32eec84a0ec425eb6ec03d3ee8bb0dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Audio.SfxOnEvents
+  _attack:
+    _clips: []
+    _volume: 1
+  _damage:
+    _clips: []
+    _volume: 1
+  _death:
+    _clips: []
+    _volume: 1
+  _appear:
+    _clips: []
+    _volume: 1
+  _disappear:
+    _clips:
+    - {fileID: 8300000, guid: b5a41309303d4c047be4606a709ea6c0, type: 3}
+    _volume: 1
+  _summon:
+    _clips: []
+    _volume: 1
 --- !u!1 &6603991324910519437
 GameObject:
   m_ObjectHideFlags: 0

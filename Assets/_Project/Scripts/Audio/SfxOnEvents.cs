@@ -1,5 +1,6 @@
 ﻿using _Project.Scripts.Core.Combat;
 using _Project.Scripts.Core.Health;
+using _Project.Scripts.Enemies;
 using UnityEngine;
 
 namespace _Project.Scripts.Audio
@@ -20,14 +21,19 @@ namespace _Project.Scripts.Audio
 
         [Tooltip("Joué quand l'objet disparaît (fin d'un effet : trou noir, tornade, impact d'un projectile…)")]
         [SerializeField] private SoundEffect _disappear = new();
+        
+        [Tooltip("Joué quand l'objet invoque des ennemis (EnemySummoner de l'objet : la nécromancienne)")]
+        [SerializeField] private SoundEffect _summon = new();
 
         private AttackComponent _attackComponent;
         private HealthComponent _health;
+        private EnemySummoner _summoner;
 
         private void Awake()
         {
             TryGetComponent(out _attackComponent);
             TryGetComponent(out _health);
+            TryGetComponent(out _summoner);
         }
 
         private void OnEnable()
@@ -41,6 +47,10 @@ namespace _Project.Scripts.Audio
             {
                 _health.DamageTaken += OnDamageTaken;
                 _health.Died += OnDied;
+            }
+            if (_summoner != null)
+            {
+                _summoner.Summoned += OnSummoned;
             }
         }
 
@@ -87,6 +97,11 @@ namespace _Project.Scripts.Audio
         private void OnDied(HealthComponent health)
         {
             SfxPlayer.Play(_death);
+        }
+        
+        private void OnSummoned(Enemy enemy)
+        {
+            SfxPlayer.Play(_summon);
         }
     }
 }

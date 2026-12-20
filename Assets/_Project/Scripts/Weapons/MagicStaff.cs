@@ -74,6 +74,10 @@ namespace _Project.Scripts.Weapons
             Vector3 scale = _beamEffect.transform.localScale;
             effect.transform.localScale = new Vector3(scale.x * Width, scale.y, scale.z * length);
             Destroy(effect, _beamEffectDuration);
+            if (effect.TryGetComponent(out SpriteFadeOut fade))
+            {
+                fade.Begin(_beamEffectDuration);
+            }
         }
 
         private void OnDrawGizmosSelected()

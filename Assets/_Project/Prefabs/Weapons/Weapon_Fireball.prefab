@@ -42,6 +42,7 @@ GameObject:
   - component: {fileID: 6742850861270331839}
   - component: {fileID: 6760406988445978340}
   - component: {fileID: 3431165944132447204}
+  - component: {fileID: 3376863085745712431}
   m_Layer: 0
   m_Name: Weapon_Fireball
   m_TagString: Untagged
@@ -95,3 +96,34 @@ MonoBehaviour:
   _icon: {fileID: 21300000, guid: b62af1548c8d4412bca23be2589616e8, type: 3}
   _projectilePrefab: {fileID: -1310720457074970827, guid: ca06447c680000744b43cb20341dc4c7, type: 3}
   _firePoint: {fileID: 9136388294536454167}
+--- !u!114 &3376863085745712431
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7506627336026145638}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c32eec84a0ec425eb6ec03d3ee8bb0dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Audio.SfxOnEvents
+  _attack:
+    _clips:
+    - {fileID: 8300000, guid: f08bdb1b7a1880e4280c414dd211e14b, type: 3}
+    _volume: 1
+  _damage:
+    _clips: []
+    _volume: 1
+  _death:
+    _clips: []
+    _volume: 1
+  _appear:
+    _clips: []
+    _volume: 1
+  _disappear:
+    _clips: []
+    _volume: 1
+  _summon:
+    _clips: []
+    _volume: 1

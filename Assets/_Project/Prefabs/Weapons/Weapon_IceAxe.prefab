@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 6742850861270331839}
   - component: {fileID: 6760406988445978340}
   - component: {fileID: -7561587132359442813}
+  - component: {fileID: 3565703346051942819}
   m_Layer: 0
   m_Name: Weapon_IceAxe
   m_TagString: Untagged
@@ -67,3 +68,34 @@ MonoBehaviour:
     m_Bits: 64
   _hitEffect: {fileID: 4366022377878643318, guid: 76d084de8b2af0b4bb18e7fd6906b35a, type: 3}
   _hitEffectDuration: 0.25
+--- !u!114 &3565703346051942819
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7506627336026145638}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c32eec84a0ec425eb6ec03d3ee8bb0dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Audio.SfxOnEvents
+  _attack:
+    _clips:
+    - {fileID: 8300000, guid: 7babd9119b7c81048b1bb979ab34a40d, type: 3}
+    _volume: 1
+  _damage:
+    _clips: []
+    _volume: 1
+  _death:
+    _clips: []
+    _volume: 1
+  _appear:
+    _clips: []
+    _volume: 1
+  _disappear:
+    _clips: []
+    _volume: 1
+  _summon:
+    _clips: []
+    _volume: 1
