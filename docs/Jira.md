@@ -87,6 +87,7 @@ Chaque tâche ajoute sa ligne ici, sous l'epic du ticket (Conventions, section 1
 - SCRUM-201 Piège à pics → [Defenses.md, Pièges](architecture/Defenses.md#pièges)
 - SCRUM-202 Lanceur de bombe magique → [Defenses.md, Pièges](architecture/Defenses.md#pièges)
 - SCRUM-203 Tour laser (légendaire) → [Defenses.md, Tour laser](architecture/Defenses.md#tour-laser)
+- SCRUM-209 Tour transparente quand une défense est cachée derrière (élargi à tous les éléments) → [Build.md, Transparence](architecture/Build.md#transparence-occlusionfader)
 
 ## SCRUM-57 Boucle de jeu
 

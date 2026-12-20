@@ -107,6 +107,7 @@ GameObject:
   - component: {fileID: 935584507323030234}
   - component: {fileID: 6686675726368139141}
   - component: {fileID: 7060859193292825720}
+  - component: {fileID: 4089677000662914118}
   m_Layer: 6
   m_Name: Enemy_Necromancer
   m_TagString: Untagged
@@ -143,6 +144,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Core.Health.HealthComponent
   _maxHealth: 10
+  _isInvincible: 0
 --- !u!65 &7061721931390804114
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -236,3 +238,21 @@ MonoBehaviour:
   _walkFrameDuration: 0.3
   _deathSprite: {fileID: 21300000, guid: 414e917f1c1d4922b673da43f6e8308a, type: 3}
   _deathDuration: 0.7
+--- !u!114 &4089677000662914118
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3803626955642367633}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92eb13b43d85d16439d3fc4d2628992a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Core.Display.OcclusionFader
+  _canFade: 0
+  _fadeForDefenses: 0
+  _hiddenAs: 2
+  _fadedAlpha: 0.45
+  _fadeDuration: 0.2
+  _minOverlap: 0.2
