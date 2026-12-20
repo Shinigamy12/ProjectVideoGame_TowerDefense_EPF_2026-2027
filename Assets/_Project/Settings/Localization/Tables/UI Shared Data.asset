@@ -283,6 +283,34 @@ MonoBehaviour:
     m_Key: menu.no_score
     m_Metadata:
       m_Items: []
+  - m_Id: 2056284998135808
+    m_Key: menu.credits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2056285027495936
+    m_Key: credits.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2056285027495937
+    m_Key: credits.team
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2056285027495938
+    m_Key: credits.supervision
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2056285027495939
+    m_Key: credits.art
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2056285027495940
+    m_Key: credits.sound
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2056285027495941
+    m_Key: credits.tools
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

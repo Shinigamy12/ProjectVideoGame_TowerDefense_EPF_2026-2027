@@ -286,6 +286,34 @@ MonoBehaviour:
     m_Localized: No score yet
     m_Metadata:
       m_Items: []
+  - m_Id: 2056284998135808
+    m_Localized: Credits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2056285027495936
+    m_Localized: Credits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2056285027495937
+    m_Localized: Team
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2056285027495938
+    m_Localized: Supervision
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2056285027495939
+    m_Localized: Art
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2056285027495940
+    m_Localized: Sound and music
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2056285027495941
+    m_Localized: Tools and fonts
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
