@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 3916771283638232061}
   - component: {fileID: 1090531122535000318}
   - component: {fileID: 4671659229849151613}
+  - component: {fileID: 3012991692377889712}
   m_Layer: 0
   m_Name: Defense_Spikes
   m_TagString: Untagged
@@ -78,6 +79,36 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   _zoneHeight: 2
+--- !u!114 &3012991692377889712
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5986663753166953561}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c32eec84a0ec425eb6ec03d3ee8bb0dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Audio.SfxOnEvents
+  _attack:
+    _clips:
+    - {fileID: 8300000, guid: f4bfe99b340aaa34eaef3a050452ff51, type: 3}
+    - {fileID: 8300000, guid: 94e99f1abc9922f47bb209d3c212eb44, type: 3}
+    - {fileID: 8300000, guid: d99c4863d18009b41bfd4ebe6f8de548, type: 3}
+    _volume: 1
+  _damage:
+    _clips: []
+    _volume: 1
+  _death:
+    _clips: []
+    _volume: 1
+  _appear:
+    _clips: []
+    _volume: 1
+  _disappear:
+    _clips: []
+    _volume: 1
 --- !u!1 &8622393276899758099
 GameObject:
   m_ObjectHideFlags: 0

@@ -42,6 +42,7 @@ GameObject:
   - component: {fileID: 6742850861270331839}
   - component: {fileID: 6760406988445978340}
   - component: {fileID: 3868600308446990466}
+  - component: {fileID: 4028577409661395831}
   m_Layer: 0
   m_Name: Weapon_DesertEagle
   m_TagString: Untagged
@@ -96,3 +97,31 @@ MonoBehaviour:
   _projectilePrefab: {fileID: -1310720457074970827, guid: e8a3c8d290523f14e9ceb08478ee8e47, type: 3}
   _firePoint: {fileID: 9136388294536454167}
   _spreadAngle: 10
+--- !u!114 &4028577409661395831
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7506627336026145638}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c32eec84a0ec425eb6ec03d3ee8bb0dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Audio.SfxOnEvents
+  _attack:
+    _clips:
+    - {fileID: 8300000, guid: c077d3a3761508542907872b1b0483fd, type: 3}
+    _volume: 1
+  _damage:
+    _clips: []
+    _volume: 1
+  _death:
+    _clips: []
+    _volume: 1
+  _appear:
+    _clips: []
+    _volume: 1
+  _disappear:
+    _clips: []
+    _volume: 1

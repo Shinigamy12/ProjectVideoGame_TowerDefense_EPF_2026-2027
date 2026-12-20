@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 1000000004}
   - component: {fileID: 1000000005}
   - component: {fileID: 3707817002980338603}
+  - component: {fileID: 6750666442641557860}
   m_Layer: 5
   m_Name: CardView
   m_TagString: Untagged
@@ -144,6 +145,29 @@ MonoBehaviour:
   m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
   m_EffectDistance: {x: 5, y: 5}
   m_UseGraphicAlpha: 1
+--- !u!114 &6750666442641557860
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1000000001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b6572e647b54962b3830c77086df41a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Audio.UiButtonSfx
+  _hover:
+    _clips:
+    - {fileID: 8300000, guid: 7b132fd762139264bbc8bc9d6228882a, type: 3}
+    - {fileID: 8300000, guid: efc279ab1f69a024daeff82db4ad2f4d, type: 3}
+    - {fileID: 8300000, guid: bb607e01375050e4d8875d839884f58d, type: 3}
+    - {fileID: 8300000, guid: 907dd32057824584a917054a774d41ac, type: 3}
+    - {fileID: 8300000, guid: a4679ee7fe8103c42a0809d8c967bc8d, type: 3}
+    _volume: 1
+  _click:
+    _clips: []
+    _volume: 1
 --- !u!1 &1000000006
 GameObject:
   m_ObjectHideFlags: 0
@@ -311,7 +335,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 30
+  m_fontSize: 29.65
   m_fontSizeBase: 30
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -656,7 +680,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2

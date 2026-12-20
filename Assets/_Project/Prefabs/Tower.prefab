@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 6120458733019482201}
   - component: {fileID: 6120458733019482202}
   - component: {fileID: 7391827465019283746}
+  - component: {fileID: 25517410548864158}
   m_Layer: 8
   m_Name: Tower
   m_TagString: Untagged
@@ -102,6 +103,36 @@ MonoBehaviour:
   _destroyedSprite: {fileID: 21300000, guid: e3272ae7763142a58f0afc38394bee76, type: 3}
   _damagedThreshold: 0.66
   _ruinedThreshold: 0.33
+--- !u!114 &25517410548864158
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1805778860434738312}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c32eec84a0ec425eb6ec03d3ee8bb0dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Audio.SfxOnEvents
+  _attack:
+    _clips: []
+    _volume: 1
+  _damage:
+    _clips:
+    - {fileID: 8300000, guid: 375183c0532810047a9c59d87488fd25, type: 3}
+    - {fileID: 8300000, guid: 3d3fe981f0ed8a9499c0f8ab86df1514, type: 3}
+    - {fileID: 8300000, guid: 4cdd7807bd6d0824d92761a4e45da4e8, type: 3}
+    _volume: 1
+  _death:
+    _clips: []
+    _volume: 1
+  _appear:
+    _clips: []
+    _volume: 1
+  _disappear:
+    _clips: []
+    _volume: 1
 --- !u!1 &5283478583913529705
 GameObject:
   m_ObjectHideFlags: 0

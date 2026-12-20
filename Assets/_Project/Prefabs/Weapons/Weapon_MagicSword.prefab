@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 6742850861270331839}
   - component: {fileID: 6760406988445978340}
   - component: {fileID: 75918537008613342}
+  - component: {fileID: 8433092674997309563}
   m_Layer: 0
   m_Name: Weapon_MagicSword
   m_TagString: Untagged
@@ -68,3 +69,32 @@ MonoBehaviour:
     m_Bits: 64
   _hitEffect: {fileID: 4366022377878643318, guid: 04aef149e2e764d43ae441770f647784, type: 3}
   _hitEffectDuration: 0.2
+--- !u!114 &8433092674997309563
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7506627336026145638}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c32eec84a0ec425eb6ec03d3ee8bb0dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Audio.SfxOnEvents
+  _attack:
+    _clips:
+    - {fileID: 8300000, guid: 83bb443c06bd84247abe714c212c188b, type: 3}
+    - {fileID: 8300000, guid: a1e3486fbd3d58d468fdeba47e72f953, type: 3}
+    _volume: 1
+  _damage:
+    _clips: []
+    _volume: 1
+  _death:
+    _clips: []
+    _volume: 1
+  _appear:
+    _clips: []
+    _volume: 1
+  _disappear:
+    _clips: []
+    _volume: 1

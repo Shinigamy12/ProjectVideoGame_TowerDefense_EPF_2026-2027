@@ -46,6 +46,7 @@ GameObject:
   - component: {fileID: 2558208651377919056}
   - component: {fileID: 3003817968583149801}
   - component: {fileID: 1952567054990799465}
+  - component: {fileID: 1751948567122039610}
   m_Layer: 0
   m_Name: Weapon_MagicWand
   m_TagString: Untagged
@@ -177,3 +178,35 @@ MonoBehaviour:
   _cooldownMultiplier: 2.5
   _projectilePrefab: {fileID: -1310720457074970827, guid: b422337f660e0f5469d9545baae6861d, type: 3}
   _isFlatOnGround: 1
+--- !u!114 &1751948567122039610
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7506627336026145638}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c32eec84a0ec425eb6ec03d3ee8bb0dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Audio.SfxOnEvents
+  _attack:
+    _clips:
+    - {fileID: 8300000, guid: eb7c1e61a9738e340891035c0b0101bb, type: 3}
+    - {fileID: 8300000, guid: a98f73158aaaf9f4bb9180a377bc2d76, type: 3}
+    - {fileID: 8300000, guid: 5fc0b16b42401bb4c988e9ba391ea949, type: 3}
+    - {fileID: 8300000, guid: 5a97a3620cee3934b9915aefc089af13, type: 3}
+    - {fileID: 8300000, guid: e6c62fcec8539584ab7810ee195d6c53, type: 3}
+    _volume: 1
+  _damage:
+    _clips: []
+    _volume: 1
+  _death:
+    _clips: []
+    _volume: 1
+  _appear:
+    _clips: []
+    _volume: 1
+  _disappear:
+    _clips: []
+    _volume: 1

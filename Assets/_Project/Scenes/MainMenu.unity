@@ -542,6 +542,63 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 434197986}
   m_CullTransparentMesh: 1
+--- !u!1001 &459324327
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2654309234475290098, guid: 237fc32862214ec439c4a61b2718c076, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 3.83196
+      objectReference: {fileID: 0}
+    - target: {fileID: 2654309234475290098, guid: 237fc32862214ec439c4a61b2718c076, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2654309234475290098, guid: 237fc32862214ec439c4a61b2718c076, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -3.7257
+      objectReference: {fileID: 0}
+    - target: {fileID: 2654309234475290098, guid: 237fc32862214ec439c4a61b2718c076, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2654309234475290098, guid: 237fc32862214ec439c4a61b2718c076, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2654309234475290098, guid: 237fc32862214ec439c4a61b2718c076, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2654309234475290098, guid: 237fc32862214ec439c4a61b2718c076, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2654309234475290098, guid: 237fc32862214ec439c4a61b2718c076, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2654309234475290098, guid: 237fc32862214ec439c4a61b2718c076, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2654309234475290098, guid: 237fc32862214ec439c4a61b2718c076, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6790279426504842443, guid: 237fc32862214ec439c4a61b2718c076, type: 3}
+      propertyPath: m_Name
+      value: GameAudio
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 237fc32862214ec439c4a61b2718c076, type: 3}
 --- !u!1001 &643262286
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1239,6 +1296,7 @@ GameObject:
   - component: {fileID: 1537722932}
   - component: {fileID: 1537722931}
   - component: {fileID: 1537722933}
+  - component: {fileID: 1537722934}
   m_Layer: 0
   m_Name: QuitButton
   m_TagString: Untagged
@@ -1348,6 +1406,31 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1537722934
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1537722929}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b6572e647b54962b3830c77086df41a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Audio.UiButtonSfx
+  _hover:
+    _clips:
+    - {fileID: 8300000, guid: 7b132fd762139264bbc8bc9d6228882a, type: 3}
+    - {fileID: 8300000, guid: efc279ab1f69a024daeff82db4ad2f4d, type: 3}
+    - {fileID: 8300000, guid: bb607e01375050e4d8875d839884f58d, type: 3}
+    - {fileID: 8300000, guid: 907dd32057824584a917054a774d41ac, type: 3}
+    - {fileID: 8300000, guid: a4679ee7fe8103c42a0809d8c967bc8d, type: 3}
+    _volume: 1
+  _click:
+    _clips:
+    - {fileID: 8300000, guid: e0940da7ac3a22347bcc83f2f5072e43, type: 3}
+    - {fileID: 8300000, guid: 99d15e5c566fa0d41b804a74d02eaacb, type: 3}
+    _volume: 1
 --- !u!1 &1627212773
 GameObject:
   m_ObjectHideFlags: 0
@@ -1450,6 +1533,7 @@ GameObject:
   - component: {fileID: 1650684118}
   - component: {fileID: 1650684117}
   - component: {fileID: 1650684119}
+  - component: {fileID: 1650684120}
   m_Layer: 0
   m_Name: SettingsButton
   m_TagString: Untagged
@@ -1559,6 +1643,32 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1650684120
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1650684115}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b6572e647b54962b3830c77086df41a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Audio.UiButtonSfx
+  _hover:
+    _clips:
+    - {fileID: 8300000, guid: 7b132fd762139264bbc8bc9d6228882a, type: 3}
+    - {fileID: 8300000, guid: efc279ab1f69a024daeff82db4ad2f4d, type: 3}
+    - {fileID: 8300000, guid: bb607e01375050e4d8875d839884f58d, type: 3}
+    - {fileID: 8300000, guid: 907dd32057824584a917054a774d41ac, type: 3}
+    - {fileID: 8300000, guid: a4679ee7fe8103c42a0809d8c967bc8d, type: 3}
+    _volume: 1
+  _click:
+    _clips:
+    - {fileID: 8300000, guid: 7fe6e2cae40db8d4cb6758be9fb562dc, type: 3}
+    - {fileID: 8300000, guid: 63a42c7a1bdec1146972e33eda78428b, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    _volume: 1
 --- !u!1 &2090426711
 GameObject:
   m_ObjectHideFlags: 0
@@ -1571,6 +1681,7 @@ GameObject:
   - component: {fileID: 2090426714}
   - component: {fileID: 2090426713}
   - component: {fileID: 2090426715}
+  - component: {fileID: 2090426716}
   m_Layer: 0
   m_Name: NewGameButton
   m_TagString: Untagged
@@ -1680,6 +1791,32 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &2090426716
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2090426711}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b6572e647b54962b3830c77086df41a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Audio.UiButtonSfx
+  _hover:
+    _clips:
+    - {fileID: 8300000, guid: 7b132fd762139264bbc8bc9d6228882a, type: 3}
+    - {fileID: 8300000, guid: efc279ab1f69a024daeff82db4ad2f4d, type: 3}
+    - {fileID: 8300000, guid: bb607e01375050e4d8875d839884f58d, type: 3}
+    - {fileID: 8300000, guid: 907dd32057824584a917054a774d41ac, type: 3}
+    - {fileID: 8300000, guid: a4679ee7fe8103c42a0809d8c967bc8d, type: 3}
+    _volume: 1
+  _click:
+    _clips:
+    - {fileID: 8300000, guid: 7fe6e2cae40db8d4cb6758be9fb562dc, type: 3}
+    - {fileID: 8300000, guid: 63a42c7a1bdec1146972e33eda78428b, type: 3}
+    - {fileID: 8300000, guid: bade85314cda0814084f6c6230151136, type: 3}
+    _volume: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -1687,3 +1824,4 @@ SceneRoots:
   - {fileID: 413977857}
   - {fileID: 797479812}
   - {fileID: 686518996}
+  - {fileID: 459324327}
