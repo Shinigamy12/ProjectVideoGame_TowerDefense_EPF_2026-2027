@@ -2,10 +2,11 @@
 
 Tower defense 3D rendu en effet 2D (sprites, style cartoon), PC, solo, développé sous **Unity 6000.6** (URP, Input System, uGUI + TextMeshPro) par une équipe de 4 étudiants de l'EPF. Une seule map, victoire après 20 manches. Boucle d'une manche : tirage de cartes (1 parmi 3) → pose des défenses → vague d'ennemis.
 
-Les règles du projet sont dans deux documents, importés ci-dessous. **Ils font foi** : le code écrit les suit.
+Les règles du projet sont dans la documentation du dépôt (`docs/`). **Elle fait foi** : le code écrit la suit.
 
 - Conventions (nommage, dossiers, Git, Input System, layers, sprites, plateau) : @docs/Conventions.md
-- Architecture (GameManager, phases, events, composants communs, cartes) : @docs/Architecture.md
+- Index de la documentation (fiches par système, vue d'ensemble, reste à faire) : @docs/README.md
+- Une fiche par système dans `docs/architecture/` (Core, Combat, Grid, Defenses, Cards, Enemies, Waves, Weapons, Player, Tower, UI, Score, Audio, Build). **Lire la fiche du système avant d'y toucher.**
 
 ---
 
@@ -42,7 +43,7 @@ Le connecteur Jira vient du compte claude.ai (vérifier avec `/mcp`). S'il n'est
 
 1. **Partir de la tâche Jira** : lire la tâche (description, sous-tâches, dépendances, commentaires) avant de coder. Si rien ne correspond, le signaler. Le skill `/tache-jira SCRUM-XX` fait ce démarrage.
 2. **Écrire le code puis l'expliquer** : Claude écrit le code lui-même, puis explique comment il fonctionne (rôle de chaque classe, enchaînement, pièges). Une question de l'utilisateur n'est pas une décision : répondre, et attendre la validation avant de modifier.
-3. **Respecter les Conventions et l'Architecture** à la lettre (namespace = chemin depuis `Assets`, `_camelCase`, `[SerializeField] private`, events sans `On`, abonnement dans `OnEnable` / désabonnement dans `OnDisable`, seul Singleton = GameManager, jamais de `GameObject.Find`, jamais de touche en dur).
+3. **Respecter les Conventions et les fiches d'architecture** à la lettre (namespace = chemin depuis `Assets`, `_camelCase`, `[SerializeField] private`, events sans `On`, abonnement dans `OnEnable` / désabonnement dans `OnDisable`, seul Singleton = GameManager, jamais de `GameObject.Find`, jamais de touche en dur).
 4. **Fournir un moyen de tester** : comme pour les composants existants, un script `…Tester` ou des `[ContextMenu]` utilisables en mode Play.
 5. **Mettre à jour la documentation** (section suivante) dans la même branche que le code.
 6. **Récapituler à la fin** : fichiers créés ou modifiés, ce qu'il reste à faire dans Unity (glisser des références, créer un asset…), docs mises à jour, proposition de message de commit.
@@ -63,15 +64,18 @@ Exemples de changements qui imposent une mise à jour :
 | Nouvelle action d'Input | Conventions §7 |
 | Nouveau layer | Conventions §8 |
 | Nouvelle règle de nommage, de Git, de sprite… | Conventions, section concernée |
-| Nouvel event ou changement d'un event existant | Architecture §4 (tableau des events) |
-| Nouveau composant commun ou nouveau système | Architecture, nouvelle section (API publique, réglages, exemple / test) |
-| Nouvel appel au GameManager, nouvelle phase | Architecture §1 à §3 |
-| Point de « Reste à faire » réglé | Architecture §14 |
+| Nouvel event ou changement d'un event existant | `architecture/Core.md`, « Liste des events » |
+| Nouveau composant d'un système existant | Fiche du système, nouvelle section `##` (plan commun : Conventions §12) |
+| Nouveau système | Nouvelle fiche dans `docs/architecture/`, ajoutée au `README.md` |
+| Nouvel appel au GameManager, nouvelle phase | `architecture/Core.md`, « Le GameManager » à « Qui prévient le GameManager » |
+| Nouvelle valeur d'équilibrage (bâtiment, ennemi, vague) | `Equilibrage.md` |
+| Point de « Reste à faire » réglé | `README.md`, « Reste à faire » |
 
 Procédure :
 
-1. Modifier `docs/Conventions.md` et / ou `docs/Architecture.md` dans la branche de la tâche, avec la clé Jira à côté de l'élément ajouté (ex. « (SCRUM-30) »).
-2. Le signaler dans le récapitulatif de fin de tâche.
+1. Modifier les documents concernés dans la branche de la tâche, **sans clé Jira ni historique** dans les documents techniques (Conventions §12).
+2. Ajouter la ligne du ticket dans `docs/Jira.md`, sous son epic : clé, titre, lien vers la ou les sections qui le décrivent.
+3. Le signaler dans le récapitulatif de fin de tâche.
 
 Une **nouvelle règle d'équipe** (pas seulement la description d'un nouveau code) se décide en équipe : la proposer, l'écrire après validation.
 

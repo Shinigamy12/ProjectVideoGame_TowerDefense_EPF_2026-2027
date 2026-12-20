@@ -12,6 +12,7 @@ namespace _Project.Scripts.Cards.Weapons
         private readonly List<(WeaponStat stat, float amount)> _upgrades = new();
         private string _displayName;
         private string _description;
+        private Sprite _icon;
 
         public WeaponType Weapon { get; private set; }
         private CardRarity _drawnRarity;
@@ -22,10 +23,13 @@ namespace _Project.Scripts.Cards.Weapons
         public override string DisplayName => _displayName;
         // Pas de texte écrit à la main : une ligne par stat améliorée
         public override string Description => _description;
+        // Sans dessin réglé pour l'arme, l'icône de la carte modèle reste
+        public override Sprite Icon => _icon != null ? _icon : base.Icon;
 
         public void Initialize(WeaponUpgradeStats weapon, RarityUpgradeSettings rarity, IEnumerable<WeaponStat> stats)
         {
             Weapon = weapon.Weapon;
+            _icon = weapon.Icon;
             _drawnRarity = rarity.Rarity;
             _upgrades.Clear();
             foreach (WeaponStat stat in stats)

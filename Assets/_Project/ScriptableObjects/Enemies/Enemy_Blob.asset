@@ -15,7 +15,7 @@ MonoBehaviour:
   _displayName: Blob
   _prefab: {fileID: 4587369013466332587, guid: ce2ee5b0f9974cc2a67ca0b4deab5007, type: 3}
   _moveSpeed: 1.5
-  _radius: 0.5
+  _radius: 0.65
   _maxHealth: 120
   _damage: 10
   _cooldown: 2

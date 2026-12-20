@@ -27,7 +27,8 @@ namespace _Project.Scripts.Cards
         // virtual : une carte générée au tirage construit son nom et son texte elle-même (WeaponUpgradeOffer)
         public virtual string DisplayName => _displayName;
         public virtual string Description => _description;
-        public Sprite Icon => _icon;
+        // virtual : une amélioration montre le dessin de l'arme améliorée (WeaponUpgradeOffer)
+        public virtual Sprite Icon => _icon;
         public float Weight => _weight;
         public int MinRound => _minRound;
         // virtual : une amélioration tire sa rareté au hasard (WeaponUpgradeOffer)

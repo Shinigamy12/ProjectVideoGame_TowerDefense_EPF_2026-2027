@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Card_Weapon_DesertEagle
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Cards.WeaponCardData
   _displayName: Desert Eagle
-  _description: "Une nouvelle arme pour la sorci\xE8re."
+  _description: "Balle tr\xE8s rapide qui transperce jusqu'\xE0 5 ennemis. Gros d\xE9g\xE2ts, tir lent."
   _icon: {fileID: 21300000, guid: c943b84a358a45698acd105fa122cf39, type: 3}
   _rarity: 0
   _weight: 1

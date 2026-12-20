@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Card_Weapon_MagicBook
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Cards.WeaponCardData
   _displayName: Livre magique
-  _description: "Une nouvelle arme pour la sorci\xE8re."
+  _description: "Pose un trou noir sous la souris qui blesse les ennemis autour pendant 5 s."
   _icon: {fileID: 21300000, guid: cd3be52b1cf5498aa45a93f281a8a1af, type: 3}
   _rarity: 0
   _weight: 1

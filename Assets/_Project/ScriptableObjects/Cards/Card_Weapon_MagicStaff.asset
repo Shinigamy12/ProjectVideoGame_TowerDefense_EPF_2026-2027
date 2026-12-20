@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Card_Weapon_MagicStaff
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Cards.WeaponCardData
   _displayName: "B\xE2ton magique"
-  _description: "Une nouvelle arme pour la sorci\xE8re."
+  _description: "\xC9norme rayon qui traverse toute la carte vers la souris. Gros d\xE9g\xE2ts, longue recharge."
   _icon: {fileID: 21300000, guid: 4fa5b54c0afd461da59d78060c9f5ba2, type: 3}
   _rarity: 0
   _weight: 1

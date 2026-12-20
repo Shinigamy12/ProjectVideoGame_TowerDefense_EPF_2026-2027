@@ -14,40 +14,50 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Cards.WeaponUpgradeCardData
   _displayName: "Am\xE9lioration d'arme"
   _description: 
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 538e69327652b5d41b0bafcbede90804, type: 3}
   _rarity: 0
   _weight: 1
   _minRound: 1
   _weapons:
   - _weapon: 0
     _displayName: Baguette magique
+    _icon: {fileID: 21300000, guid: f12c3de2a67b47a8ba2e2d8f1fea9b10, type: 3}
     _stats: 000000000100000005000000i
   - _weapon: 1
     _displayName: Desert Eagle
+    _icon: {fileID: 21300000, guid: c943b84a358a45698acd105fa122cf39, type: 3}
     _stats: 00000000010000000400000005000000i
   - _weapon: 2
     _displayName: "B\xE2ton magique"
+    _icon: {fileID: 21300000, guid: 4fa5b54c0afd461da59d78060c9f5ba2, type: 3}
     _stats: 000000000100000006000000i
   - _weapon: 3
     _displayName: Livre magique
+    _icon: {fileID: 21300000, guid: cd3be52b1cf5498aa45a93f281a8a1af, type: 3}
     _stats: 000000000100000003000000i
   - _weapon: 4
     _displayName: "\xC9p\xE9e magique"
+    _icon: {fileID: 21300000, guid: 1f3f16865998432c8b4e0589125d7e52, type: 3}
     _stats: 000000000100000002000000i
   - _weapon: 5
     _displayName: Tornade
-    _stats: 00000000010000000300000002000000i
+    _icon: {fileID: 21300000, guid: 343acd11eb154d76b04c3d42c496fdff, type: 3}
+    _stats: 0100000003000000i
   - _weapon: 6
     _displayName: Hache de glace
+    _icon: {fileID: 21300000, guid: 4936c62ed3c644ddaf4790d0933e8231, type: 3}
     _stats: 000000000100000002000000i
   - _weapon: 7
     _displayName: Boule de feu
+    _icon: {fileID: 21300000, guid: b62af1548c8d4412bca23be2589616e8, type: 3}
     _stats: 00000000010000000300000005000000i
   - _weapon: 8
     _displayName: "Masse d'arme \xE9lectrique"
+    _icon: {fileID: 21300000, guid: 73fa980f79c9462999b618feb97c076e, type: 3}
     _stats: 000000000100000003000000i
   - _weapon: 9
     _displayName: Gant de l'infini
+    _icon: {fileID: 21300000, guid: f000d65992d940a8839a147072c64de2, type: 3}
     _stats: 01000000i
   _rarities:
   - _rarity: 0
