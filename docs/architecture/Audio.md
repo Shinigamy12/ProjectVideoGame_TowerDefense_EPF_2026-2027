@@ -120,7 +120,7 @@ Pas de son d'attaque des ennemis : il doublerait `Sfx_Tower_Hit`. Les ennemis qu
 
 ## Liste des sons
 
-Rangement : `Audio/Music` (groupe Music) et `Audio/Sfx/<Domaine>` (groupe SFX), domaines `Ui`, `Cards`, `Game`, `Defenses`, `Enemies`, `Weapons`. Nommage : voir Conventions, section 4. Sources : packs Kenney (CC0, crédit facultatif), musiques de RandomMind (CC0), chants d'oiseaux de BigSoundBank (CC0, montés dans Audacity), sons de Pixabay (licence Pixabay, crédit facultatif), trou noir et tornade synthétisés pour le jeu. Chaque auteur est crédité dans l'asset `ScriptableObjects/Credits/Credits` : un nouveau son d'une autre source y ajoute sa ligne.
+Rangement : `Audio/Music` (groupe Music) et `Audio/Sfx/<Domaine>` (groupe SFX), domaines `Ui`, `Cards`, `Game`, `Defenses`, `Enemies`, `Weapons`. Nommage : voir Conventions, section 4. Sources : packs Kenney (CC0, crédit facultatif), musiques de RandomMind (CC0), chants d'oiseaux de BigSoundBank (CC0, montés dans CapCut), sons de Pixabay (licence Pixabay, crédit facultatif), trou noir et tornade synthétisés pour le jeu. Chaque auteur est crédité dans l'asset `ScriptableObjects/Credits/Credits` : un nouveau son d'une autre source y ajoute sa ligne.
 
 | Domaine | Sons | Déclencheur |
 |---|---|---|
@@ -134,7 +134,7 @@ Rangement : `Audio/Music` (groupe Music) et `Audio/Sfx/<Domaine>` (groupe SFX), 
 
 **Effets à durée variable** (trou noir `Effect_MagicBook`, tornade `Effect_Tornado`) : un son de début (Appear d'un `SfxOnEvents`), une Audio Source sur le prefab de l'effet qui joue la boucle (`…_Loop`, Loop et Play On Awake cochés, Output = SFX, volume 0,6) et s'arrête avec l'objet quelle que soit sa durée, puis un son de fin (Disappear). Les boucles sont faites pour se raccorder sans clic : les recouper change ce raccord.
 
-**Pièges** : un son qui commence par un silence part en retard : couper le silence du début (Audacity, Effet > Tronquer le silence) et réexporter avec le même nom et la même extension, pour garder le `.meta` et les références.
+**Pièges** : un son qui commence par un silence part en retard : couper le silence du début (CapCut, Effet > Tronquer le silence) et réexporter avec le même nom et la même extension, pour garder le `.meta` et les références.
 
 **Pièges** (remplacer un son) : écraser le fichier dans l'explorateur, avec le même nom et la même extension. Supprimer l'ancien puis importer le nouveau crée un nouveau `.meta` (nouvel identifiant) : toutes les références au son sont perdues et il faut le reglisser partout.
 

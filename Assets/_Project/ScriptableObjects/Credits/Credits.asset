@@ -17,13 +17,13 @@ MonoBehaviour:
   - TitleKey: credits.team
     Entries:
     - Name: Bastien Conrad
-      Detail: "R\xF4les \xE0 compl\xE9ter"
+      Detail: "Fondations techniques, cartes, vagues, syst\xE8me audio, \xE9quilibrage, build"
     - Name: Jonah Couvreux
-      Detail: "R\xF4les \xE0 compl\xE9ter"
+      Detail: "Grille et construction, d\xE9fenses, HUD, score, sons et musiques"
     - Name: Tristan Dhersin
-      Detail: "R\xF4les \xE0 compl\xE9ter"
+      Detail: Ennemis, carte, graphismes, menus, tutoriel, traduction
     - Name: Valentine Hochon
-      Detail: "R\xF4les \xE0 compl\xE9ter"
+      Detail: "Sorci\xE8re, armes, MGDD, tirage des cartes, TDD, documentation et Release Notes"
   - TitleKey: credits.supervision
     Entries:
     - Name: David Bilemdjian
@@ -34,8 +34,28 @@ MonoBehaviour:
       Detail: "Personnages, ennemis, d\xE9fenses, armes, cartes, menus et illustrations"
   - TitleKey: credits.sound
     Entries:
-    - Name: Effets sonores et musiques
-      Detail: "Sources et licences \xE0 compl\xE9ter"
+    - Name: Kenney
+      Detail: "Interface, cartes, d\xE9fenses, tour et vagues (CC0)"
+    - Name: RandomMind
+      Detail: Musiques du menu, des vagues et de la victoire (CC0)
+    - Name: Joseph Sardin, BigSoundBank
+      Detail: "Chants d'oiseaux de l'ambiance de for\xEAt (CC0)"
+    - Name: Cobalt Lantern
+      Detail: Desert Eagle (Pixabay)
+    - Name: LordSonny
+      Detail: "Canon plasma du b\xE2ton magique (Pixabay)"
+    - Name: StereogenicStudio
+      Detail: Boule de feu (Pixabay)
+    - Name: DJARTMUSIC
+      Detail: "Fl\xE8che de la tour d'archer (Pixabay)"
+    - Name: u_ckpn52p1im, Universfield
+      Detail: Cris de mort des ennemis (Pixabay)
+    - Name: Yarzur_ofc
+      Detail: Mort des boss (Pixabay)
+    - Name: freesound_community
+      Detail: Claquement de doigts et autres bruitages (Pixabay)
+    - Name: "L'\xE9quipe No Ex Allowed"
+      Detail: "Montage de l'ambiance de for\xEAt, synth\xE8se du trou noir et de la tornade, mixage des sons de la mort de l'Ex et de la masse d'arme \xE9l\xE9ctrique"
   - TitleKey: credits.tools
     Entries:
     - Name: Unity 6
