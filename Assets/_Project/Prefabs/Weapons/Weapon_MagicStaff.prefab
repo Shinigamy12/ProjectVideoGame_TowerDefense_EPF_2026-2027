@@ -46,8 +46,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b31b0c16f4b5244e800cc972731fa25, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Core.Combat.AttackComponent
-  _damage: 60
-  _cooldown: 4
+  _damage: 120
+  _cooldown: 8
 --- !u!114 &6414431072346961300
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -63,7 +63,7 @@ MonoBehaviour:
   _type: 2
   _icon: {fileID: 21300000, guid: 4fa5b54c0afd461da59d78060c9f5ba2, type: 3}
   _length: 120
-  _width: 4
+  _width: 6
   _targetLayers:
     serializedVersion: 2
     m_Bits: 64

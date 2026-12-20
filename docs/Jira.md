@@ -129,7 +129,7 @@ Chaque tâche ajoute sa ligne ici, sous l'epic du ticket (Conventions, section 1
 ## SCRUM-72 Level design
 
 - SCRUM-79 Système de vagues → [Waves.md, Gestionnaire de vagues](architecture/Waves.md#gestionnaire-de-vagues)
-- SCRUM-80 Équilibrage → [Equilibrage.md, Bâtiments](Equilibrage.md#bâtiments) ; [Equilibrage.md, Ennemis](Equilibrage.md#ennemis) ; [Equilibrage.md, Progression des 20 manches](Equilibrage.md#progression-des-20-manches) ; [Build.md, Panneau de cheat](architecture/Build.md#panneau-de-cheat)
+- SCRUM-80 Équilibrage → [Equilibrage.md, Bâtiments](Equilibrage.md#bâtiments) ; [Equilibrage.md, Ennemis](Equilibrage.md#ennemis) ; [Equilibrage.md, Armes](Equilibrage.md#armes) ; [Grid.md, Mode construction](architecture/Grid.md#mode-construction) ; [Equilibrage.md, Progression des 20 manches](Equilibrage.md#progression-des-20-manches) ; [Build.md, Panneau de cheat](architecture/Build.md#panneau-de-cheat)
 - SCRUM-81 Décors de la map et post-processing → [Map.md, 4. Construction dans Unity](Map.md#4-construction-dans-unity)
 - SCRUM-82 Musique d'ambiance en jeu → [Audio.md, AudioManager](architecture/Audio.md#audiomanager) ; [Audio.md, Liste des sons](architecture/Audio.md#liste-des-sons)
 - SCRUM-138 Design papier de la map → [Map.md, 1. Principe](Map.md#1-principe) ; [Map.md, 2. Éléments et zones bloquées](Map.md#2-éléments-et-zones-bloquées)

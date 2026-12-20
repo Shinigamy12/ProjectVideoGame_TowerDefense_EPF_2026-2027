@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using _Project.Scripts.Cards.Defenses;
 using _Project.Scripts.Cards.Weapons;
 using _Project.Scripts.Core;
 using _Project.Scripts.Core.Weapons;
@@ -23,6 +24,8 @@ namespace _Project.Scripts.Cards.Draw
         // Unity n'affiche pas un champ typé interface : on garde un MonoBehaviour, vérifié dans OnValidate
         [Tooltip("Composant qui implémente IWeaponInventory (inventaire d'armes, ou WeaponInventoryTester pour tester). Sert à écarter les armes déjà possédées. Vide : aucune carte n'est écartée")]
         [SerializeField] private MonoBehaviour _weaponInventory;
+        [Tooltip("Inventaire des défenses. Sert à écarter les bâtiments limités déjà obtenus (une seule tour laser). Vide : aucune limite")]
+        [SerializeField] private DefenseInventory _defenseInventory;
 
         public IReadOnlyList<CardData> CardPool => _cardPool;
         public int CardsPerDraw => _cardsPerDraw;
@@ -143,7 +146,7 @@ namespace _Project.Scripts.Cards.Draw
             return picked;
         }
 
-        private CardContext CreateContext() => new(_weaponInventory as IWeaponInventory, null);
+        private CardContext CreateContext() => new(_weaponInventory as IWeaponInventory, _defenseInventory);
 
         private void OnValidate()
         {

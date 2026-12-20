@@ -46,8 +46,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b31b0c16f4b5244e800cc972731fa25, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Core.Combat.AttackComponent
-  _damage: 15
-  _cooldown: 0.8
+  _damage: 30
+  _cooldown: 1.5
 --- !u!114 &-7561587132359442813
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -62,7 +62,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Weapons.IceAxe
   _type: 6
   _icon: {fileID: 21300000, guid: 4936c62ed3c644ddaf4790d0933e8231, type: 3}
-  _radius: 2.5
+  _radius: 3.5
   _targetLayers:
     serializedVersion: 2
     m_Bits: 64

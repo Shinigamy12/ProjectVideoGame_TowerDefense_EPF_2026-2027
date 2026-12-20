@@ -30,14 +30,9 @@ namespace _Project.Scripts.Weapons
 
             if (!attack.TryAttack()) return false;
 
-            Quaternion rotation = Quaternion.identity;
-            if (_isFlatOnGround)
-            {
-                origin.y = 0f;
-                rotation = Quaternion.LookRotation(direction);
-            }
-            StraightProjectile projectile = Instantiate(_projectilePrefab, origin, rotation);
-            projectile.Launch(attack, direction, 1f + wand.GetBonus(WeaponStat.ProjectileSpeed));
+            if (_isFlatOnGround) origin.y = 0f;
+            StraightProjectile.LaunchSpread(_projectilePrefab, origin, attack, direction, wand.ProjectileCount, SpreadAngle,
+                _isFlatOnGround, 1f + wand.GetBonus(WeaponStat.ProjectileSpeed));
             return true;
         }
     }

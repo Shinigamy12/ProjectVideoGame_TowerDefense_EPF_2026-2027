@@ -8,7 +8,8 @@ namespace _Project.Scripts.Weapons
 {
     // Variation lumière de la baguette (SCRUM-193) : rayon continu de la sorcière vers la souris tant que l'attaque
     // est maintenue. Le visuel suit la souris à chaque image (Aim) ; les dégâts tombent à chaque fin de cooldown
-    // (TryUse) sur tous les ennemis que le rayon traverse.
+    // (TryUse) sur tous les ennemis que le rayon traverse. Amélioration ProjectileCount : plusieurs rayons en éventail,
+    // chacun touche ses ennemis (un ennemi traversé par deux rayons est touché deux fois, comme par deux tirs).
     public class WandBeamMode : WandVariationMode
     {
         [Header("Rayon")]
@@ -29,7 +30,7 @@ namespace _Project.Scripts.Weapons
 
         private readonly Collider[] _hits = new Collider[64];
         private readonly HashSet<IDamageable> _alreadyHit = new();
-        private GameObject _beam;
+        private readonly List<GameObject> _beams = new();
         private Vector3 _baseScale;
         private Vector3 _lastDirection = Vector3.right;
         private float _lastAimTime = float.NegativeInfinity;
@@ -38,7 +39,7 @@ namespace _Project.Scripts.Weapons
         {
             UpdateDirection(origin, aimPoint);
             _lastAimTime = Time.unscaledTime;
-            ShowBeam(origin, GetLength(wand));
+            ShowBeams(origin, GetLength(wand), wand.ProjectileCount);
         }
 
         public override bool TryUse(AttackComponent attack, Weapon wand, Vector3 origin, Vector3 aimPoint)
@@ -49,11 +50,19 @@ namespace _Project.Scripts.Weapons
 
             origin.y = 0f;
             float length = GetLength(wand);
-            Vector3 center = origin + _lastDirection * (length * 0.5f);
+            int beamCount = wand.ProjectileCount;
+            for (int i = 0; i < beamCount; i++)
+                DamageAlong(attack, origin, SpreadDirection(_lastDirection, i, beamCount), length);
+            return true;
+        }
+
+        private void DamageAlong(AttackComponent attack, Vector3 origin, Vector3 direction, float length)
+        {
+            Vector3 center = origin + direction * (length * 0.5f);
             var halfExtents = new Vector3(_width * 0.5f, DetectionHalfHeight, length * 0.5f);
 
             _alreadyHit.Clear();
-            int count = Physics.OverlapBoxNonAlloc(center, halfExtents, _hits, Quaternion.LookRotation(_lastDirection),
+            int count = Physics.OverlapBoxNonAlloc(center, halfExtents, _hits, Quaternion.LookRotation(direction),
                 _targetLayers, QueryTriggerInteraction.Ignore);
             for (int i = 0; i < count; i++)
             {
@@ -61,24 +70,29 @@ namespace _Project.Scripts.Weapons
                 if (target == null || !target.IsAlive || !_alreadyHit.Add(target)) continue;
                 attack.DealDamage(target);
             }
-            return true;
         }
 
         // Temps réel : sans lui, le rayon resterait affiché pendant la pause et le choix des cartes
         private void Update()
         {
-            if (_beam != null && _beam.activeSelf && Time.unscaledTime - _lastAimTime > HideDelay)
-                _beam.SetActive(false);
+            if (Time.unscaledTime - _lastAimTime > HideDelay) HideBeams();
         }
 
         private void OnDisable()
         {
-            if (_beam != null) _beam.SetActive(false);
+            HideBeams();
         }
 
         private void OnDestroy()
         {
-            if (_beam != null) Destroy(_beam);
+            foreach (GameObject beam in _beams)
+                if (beam != null) Destroy(beam);
+        }
+
+        private void HideBeams()
+        {
+            foreach (GameObject beam in _beams)
+                if (beam != null && beam.activeSelf) beam.SetActive(false);
         }
 
         // Le bonus de vitesse du tir allonge le rayon : la lumière n'a pas de projectile (SCRUM-80)
@@ -90,21 +104,23 @@ namespace _Project.Scripts.Weapons
             if (direction.sqrMagnitude > 0.01f) _lastDirection = direction.normalized;
         }
 
-        // Un seul visuel, créé au premier tir puis déplacé : pas de création à chaque image
-        private void ShowBeam(Vector3 origin, float length)
+        // Un visuel par rayon, créé la première fois puis déplacé : pas de création à chaque image
+        private void ShowBeams(Vector3 origin, float length, int count)
         {
             if (_beamEffect == null) return;
-            if (_beam == null)
-            {
-                _beam = Instantiate(_beamEffect);
-                _baseScale = _beamEffect.transform.localScale;
-            }
+            _baseScale = _beamEffect.transform.localScale;
+            while (_beams.Count < count) _beams.Add(Instantiate(_beamEffect));
 
             origin.y = 0f;
-            _beam.transform.SetPositionAndRotation(origin + _lastDirection * (length * 0.5f),
-                Quaternion.LookRotation(_lastDirection) * _beamEffect.transform.rotation);
-            _beam.transform.localScale = new Vector3(_baseScale.x * _width, _baseScale.y, _baseScale.z * length);
-            if (!_beam.activeSelf) _beam.SetActive(true);
+            for (int i = 0; i < count; i++)
+            {
+                GameObject beam = _beams[i];
+                Vector3 direction = SpreadDirection(_lastDirection, i, count);
+                beam.transform.SetPositionAndRotation(origin + direction * (length * 0.5f),
+                    Quaternion.LookRotation(direction) * _beamEffect.transform.rotation);
+                beam.transform.localScale = new Vector3(_baseScale.x * _width, _baseScale.y, _baseScale.z * length);
+                if (!beam.activeSelf) beam.SetActive(true);
+            }
         }
 
         private void OnDrawGizmosSelected()

@@ -31,6 +31,8 @@ namespace _Project.Scripts.Weapons
         public float Cooldown => _attack.Cooldown;
         public float CooldownRemaining => _attack.CooldownRemaining;
         protected AttackComponent Attack => _attack;
+        // Chaque amélioration ProjectileCount ajoute un tir, pour les armes qui tirent en éventail
+        public int ProjectileCount => 1 + Mathf.RoundToInt(GetBonus(WeaponStat.ProjectileCount));
 
         protected virtual void Awake()
         {

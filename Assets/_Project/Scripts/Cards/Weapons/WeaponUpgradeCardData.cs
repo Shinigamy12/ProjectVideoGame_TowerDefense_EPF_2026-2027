@@ -15,14 +15,14 @@ namespace _Project.Scripts.Cards.Weapons
         [Tooltip("Pour chaque arme, les stats qu'une carte d'amélioration peut augmenter. Une arme absente n'est jamais améliorée")]
         [SerializeField] private List<WeaponUpgradeStats> _weapons = new()
         {
-            new(WeaponType.MagicWand, "Baguette magique", WeaponStat.Damage, WeaponStat.AttackSpeed, WeaponStat.ProjectileSpeed),
+            new(WeaponType.MagicWand, "Baguette magique", WeaponStat.Damage, WeaponStat.AttackSpeed, WeaponStat.ProjectileCount, WeaponStat.ProjectileSpeed),
             new(WeaponType.DesertEagle, "Desert Eagle", WeaponStat.Damage, WeaponStat.AttackSpeed, WeaponStat.ProjectileCount, WeaponStat.ProjectileSpeed),
             new(WeaponType.MagicStaff, "Bâton magique", WeaponStat.Damage, WeaponStat.AttackSpeed, WeaponStat.Width),
             new(WeaponType.MagicBook, "Livre magique", WeaponStat.Damage, WeaponStat.AttackSpeed, WeaponStat.ExplosionRadius),
             new(WeaponType.MagicSword, "Épée magique", WeaponStat.Damage, WeaponStat.AttackSpeed, WeaponStat.Range),
             new(WeaponType.Tornado, "Tornade", WeaponStat.AttackSpeed, WeaponStat.ExplosionRadius),
             new(WeaponType.IceAxe, "Hache de glace", WeaponStat.Damage, WeaponStat.AttackSpeed, WeaponStat.Range),
-            new(WeaponType.Fireball, "Boule de feu", WeaponStat.Damage, WeaponStat.AttackSpeed, WeaponStat.ExplosionRadius, WeaponStat.ProjectileSpeed),
+            new(WeaponType.Fireball, "Boule de feu", WeaponStat.Damage, WeaponStat.AttackSpeed, WeaponStat.ExplosionRadius, WeaponStat.ProjectileCount, WeaponStat.ProjectileSpeed),
             new(WeaponType.ElectricMace, "Masse d'arme électrique", WeaponStat.Damage, WeaponStat.AttackSpeed, WeaponStat.ExplosionRadius),
             new(WeaponType.InfinityGauntlet, "Gant de l'infini", WeaponStat.AttackSpeed)
         };
