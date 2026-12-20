@@ -111,6 +111,7 @@ GameObject:
   - component: {fileID: 8015723228785820979}
   - component: {fileID: 6542339147607012676}
   - component: {fileID: 7972801377639478832}
+  - component: {fileID: -6154970411481346438}
   m_Layer: 6
   m_Name: Enemy_WitchEx
   m_TagString: Untagged
@@ -304,3 +305,39 @@ MonoBehaviour:
   _fadedAlpha: 0.45
   _fadeDuration: 0.2
   _minOverlap: 0.2
+--- !u!114 &-6154970411481346438
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6870893328017222200}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c32eec84a0ec425eb6ec03d3ee8bb0dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Audio.SfxOnEvents
+  _attack:
+    _clips: []
+    _volume: 1
+  _damage:
+    _clips:
+    - {fileID: 8300000, guid: 05bcbd67fc8ce10469aec5e647357526, type: 3}
+    - {fileID: 8300000, guid: 170764df24994f84db89c6c66345ab69, type: 3}
+    - {fileID: 8300000, guid: 7ad2be59754dae14594b84e1b5894ff5, type: 3}
+    - {fileID: 8300000, guid: b0f0e7eeb524f6842aa1ff95973b412c, type: 3}
+    - {fileID: 8300000, guid: f446c984e6d17054aaa1f1bbcea58947, type: 3}
+    _volume: 0.401
+  _death:
+    _clips:
+    - {fileID: 8300000, guid: 12028f906d5999941a25feeba55eb828, type: 3}
+    _volume: 0.605
+  _appear:
+    _clips: []
+    _volume: 1
+  _disappear:
+    _clips: []
+    _volume: 1
+  _summon:
+    _clips: []
+    _volume: 1

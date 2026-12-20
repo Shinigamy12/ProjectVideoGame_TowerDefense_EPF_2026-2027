@@ -10,7 +10,7 @@ Chaque tâche ajoute sa ligne ici, sous l'epic du ticket (Conventions, section 1
 - SCRUM-6 Personnage principal → [Player.md](architecture/Player.md) ; [Weapons.md](architecture/Weapons.md)
 - SCRUM-26 Créer les mécaniques d'utilisation des armes → [Weapons.md, WeaponInventory](architecture/Weapons.md#weaponinventory) ; [Weapons.md, WeaponController](architecture/Weapons.md#weaponcontroller)
 - SCRUM-56 gérer l'inventaire des armes → [Cards.md, Passage à l'inventaire d'armes final](architecture/Cards.md#passage-à-linventaire-darmes-final) ; [Weapons.md, WeaponInventory](architecture/Weapons.md#weaponinventory)
-- SCRUM-87 Sons du personnage → [Audio.md, SfxOnEvents](architecture/Audio.md#sfxonevents) ; [Audio.md, Liste des sons](architecture/Audio.md#liste-des-sons)
+- SCRUM-87 Sons du personnage → [Audio.md, SfxOnEvents](architecture/Audio.md#sfxonevents) ; [Audio.md, GameEventSfx](architecture/Audio.md#gameeventsfx) ; [Audio.md, Liste des sons](architecture/Audio.md#liste-des-sons) ; [Weapons.md, SpriteFadeOut](architecture/Weapons.md#spritefadeout)
 - SCRUM-104 Graphismes de la sorcière → [Player.md, Visuel](architecture/Player.md#visuel) ; [Player.md, Animation](architecture/Player.md#animation)
 - SCRUM-105 Graphismes des armes → [Weapons.md, Graphismes des armes](architecture/Weapons.md#graphismes-des-armes) ; [Player.md, Arme en main](architecture/Player.md#arme-en-main)
 - SCRUM-160 Améliorations d'arme (côté personnage) → [Weapons.md, Weapon](architecture/Weapons.md#weapon)
@@ -54,7 +54,7 @@ Chaque tâche ajoute sa ligne ici, sous l'epic du ticket (Conventions, section 1
 - SCRUM-42 Gestion de l'arrivée au point d'arrivée (End / Base) → [Enemies.md, Attaque de la tour](architecture/Enemies.md#attaque-de-la-tour) ; [Core.md, À valider avec l'équipe](architecture/Core.md#à-valider-avec-léquipe)
 - SCRUM-43 Différenciation des vitesses de déplacement → [Enemies.md, Déplacement](architecture/Enemies.md#déplacement)
 - SCRUM-92 Graphismes des ennemis → [Enemies.md, Sprites des ennemis](architecture/Enemies.md#sprites-des-ennemis) ; [Enemies.md, Prefabs d'ennemis](architecture/Enemies.md#prefabs-dennemis)
-- SCRUM-93 Sons des ennemis → [Enemies.md, Sapeur](architecture/Enemies.md#sapeur) ; [Audio.md, SfxOnEvents](architecture/Audio.md#sfxonevents)
+- SCRUM-93 Sons des ennemis → [Enemies.md, Sapeur](architecture/Enemies.md#sapeur) ; [Audio.md, SfxOnEvents](architecture/Audio.md#sfxonevents) ; [Audio.md, Liste des sons](architecture/Audio.md#liste-des-sons)
 - SCRUM-94 Feedbacks de dégâts et de mort des ennemis → [Enemies.md, Sapeur](architecture/Enemies.md#sapeur)
 - SCRUM-128 PV des ennemis, réception des dégâts et mort → [Enemies.md, Ennemi, PV et mort](architecture/Enemies.md#ennemi-pv-et-mort)
 - SCRUM-129 Dégâts infligés à la tour à l'arrivée → [Enemies.md, Attaque de la tour](architecture/Enemies.md#attaque-de-la-tour)
@@ -100,7 +100,7 @@ Chaque tâche ajoute sa ligne ici, sous l'epic du ticket (Conventions, section 1
 
 ## SCRUM-58 Interface de menus
 
-- SCRUM-103 Musique et sons des menus → [Audio.md, UiButtonSfx](architecture/Audio.md#uibuttonsfx)
+- SCRUM-103 Musique et sons des menus → [Audio.md, UiButtonSfx](architecture/Audio.md#uibuttonsfx) ; [Audio.md, AudioManager](architecture/Audio.md#audiomanager)
 - SCRUM-147 Écran titre avec tableau des scores → [UI.md, Menu principal](architecture/UI.md#menu-principal) ; [Score.md, ScoreSave](architecture/Score.md#scoresave)
 - SCRUM-148 Menu pause / reprise → [UI.md, Menu pause](architecture/UI.md#menu-pause)
 - SCRUM-149 Écrans de victoire et de défaite → [UI.md, Écran de fin de partie](architecture/UI.md#écran-de-fin-de-partie)
@@ -131,7 +131,7 @@ Chaque tâche ajoute sa ligne ici, sous l'epic du ticket (Conventions, section 1
 - SCRUM-79 Système de vagues → [Waves.md, Gestionnaire de vagues](architecture/Waves.md#gestionnaire-de-vagues)
 - SCRUM-80 Équilibrage → [Equilibrage.md, Bâtiments](Equilibrage.md#bâtiments) ; [Equilibrage.md, Ennemis](Equilibrage.md#ennemis) ; [Equilibrage.md, Progression des 20 manches](Equilibrage.md#progression-des-20-manches) ; [Build.md, Panneau de cheat](architecture/Build.md#panneau-de-cheat)
 - SCRUM-81 Décors de la map et post-processing → [Map.md, 4. Construction dans Unity](Map.md#4-construction-dans-unity)
-- SCRUM-82 Musique d'ambiance en jeu → [Audio.md, AudioManager](architecture/Audio.md#audiomanager)
+- SCRUM-82 Musique d'ambiance en jeu → [Audio.md, AudioManager](architecture/Audio.md#audiomanager) ; [Audio.md, Liste des sons](architecture/Audio.md#liste-des-sons)
 - SCRUM-138 Design papier de la map → [Map.md, 1. Principe](Map.md#1-principe) ; [Map.md, 2. Éléments et zones bloquées](Map.md#2-éléments-et-zones-bloquées)
 - SCRUM-139 Construction de la map dans Unity (formes primitives) → [Map.md, 4. Construction dans Unity](Map.md#4-construction-dans-unity)
 - SCRUM-214 Map V2 : nouveau plan et décor détaillé → [Map.md, 2. Éléments et zones bloquées](Map.md#2-éléments-et-zones-bloquées) ; [Map.md, 5. Modifier la map : le générateur](Map.md#5-modifier-la-map--le-générateur)

@@ -110,6 +110,7 @@ GameObject:
   - component: {fileID: 8762950618460472428}
   - component: {fileID: 4909304823183995508}
   - component: {fileID: 7268158143239878875}
+  - component: {fileID: 8934973269465200545}
   m_Layer: 6
   m_Name: Enemy_Troll
   m_TagString: Untagged
@@ -279,3 +280,41 @@ MonoBehaviour:
   _fadedAlpha: 0.45
   _fadeDuration: 0.2
   _minOverlap: 0.2
+--- !u!114 &8934973269465200545
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6870893328017222200}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c32eec84a0ec425eb6ec03d3ee8bb0dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Audio.SfxOnEvents
+  _attack:
+    _clips: []
+    _volume: 1
+  _damage:
+    _clips:
+    - {fileID: 8300000, guid: 05bcbd67fc8ce10469aec5e647357526, type: 3}
+    - {fileID: 8300000, guid: 170764df24994f84db89c6c66345ab69, type: 3}
+    - {fileID: 8300000, guid: 7ad2be59754dae14594b84e1b5894ff5, type: 3}
+    - {fileID: 8300000, guid: b0f0e7eeb524f6842aa1ff95973b412c, type: 3}
+    - {fileID: 8300000, guid: f446c984e6d17054aaa1f1bbcea58947, type: 3}
+    _volume: 0.401
+  _death:
+    _clips:
+    - {fileID: 8300000, guid: 3a3fd3d2fdf06664e95acb51c49623c2, type: 3}
+    - {fileID: 8300000, guid: a3c266a9f299ae840a1c6d189580e8f8, type: 3}
+    - {fileID: 8300000, guid: a08d262b0d189784eba84ead8d1d5842, type: 3}
+    _volume: 0.605
+  _appear:
+    _clips: []
+    _volume: 1
+  _disappear:
+    _clips: []
+    _volume: 1
+  _summon:
+    _clips: []
+    _volume: 1

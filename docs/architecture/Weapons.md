@@ -133,11 +133,21 @@ Une sous-classe de `Weapon` par arme, avec son prefab (`Prefabs/Weapons/Weapon_<
 
 **Rôle** : `MagicStaff`. Gros rayon large et instantané, de la sorcière vers la souris (Length : 120 cases, il traverse toute la map d'où que parte la sorcière ; Width : 4 cases ; cooldown 4 s). Ce n'est pas un projectile : tous les ennemis dont le collider touche le rectangle du rayon (`Physics.OverlapBox`) sont touchés en une fois. Le coup part même sans ennemi. Dégâts forts, long cooldown.
 
-**Réglages** : stats améliorables : dégâts, cadence et largeur (`Width` : largeur × (1 + bonus) ; le rayon traverse déjà la map, la longueur ne s'améliore pas). Visuel facultatif (Beam Effect, carré d'une case couché à plat, étiré à la taille du rayon et tourné vers la souris, affiché Beam Effect Duration secondes ; son enfant `Visual` est à Y = 0,3 : plus bas, le sol recouvre la bande par endroits, en rayures). Prefabs : `Weapon_MagicStaff` et le visuel `Effect_MagicStaff` (sprite `Beam_Placeholder`).
+**Réglages** : stats améliorables : dégâts, cadence et largeur (`Width` : largeur × (1 + bonus) ; le rayon traverse déjà la map, la longueur ne s'améliore pas). Visuel facultatif (Beam Effect, carré d'une case couché à plat, étiré à la taille du rayon et tourné vers la souris, affiché Beam Effect Duration secondes, réglé sur la durée de son son ; `SpriteFadeOut` sur la racine de l'effet l'efface en fondu sur ses Fade Duration dernières secondes ; son enfant `Visual` est à Y = 0,3 : plus bas, le sol recouvre la bande par endroits, en rayures). Prefabs : `Weapon_MagicStaff` et le visuel `Effect_MagicStaff` (sprite `Beam_Placeholder`).
 
-**Pièges** : souris juste sous la sorcière : le dernier côté visé est gardé.
+**Pièges** : souris juste sous la sorcière : le dernier côté visé est gardé. Les dégâts sont faits une seule fois, au tir : la durée d'affichage du rayon est purement visuelle.
 
 **Tester** : gizmo : rectangle du rayon.
+
+## SpriteFadeOut
+
+**Rôle** : composant à poser sur la racine d'un visuel temporaire. Il efface en fondu tous ses `SpriteRenderer` (enfants compris) sur la fin de sa durée de vie, en partant de leur transparence d'origine.
+
+**API publique** : `Begin(float lifetime)`, à appeler par celui qui crée le visuel, avec la même durée que son `Destroy`. Sans appel, le visuel ne change pas. Le fondu suit `Time.time` : il est figé pendant la pause, comme le `Destroy`.
+
+**Réglages** : Fade Duration (0,6 s ; raccourci si la durée de vie est plus courte).
+
+**À relier dans Unity** : sur `Effect_MagicStaff` (appelé par `MagicStaff`).
 
 ## Livre magique
 

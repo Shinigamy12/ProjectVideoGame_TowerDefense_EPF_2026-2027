@@ -68,7 +68,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   _beamEffect: {fileID: 4366022377878643318, guid: 98944b940d0dcf147bbb572446e50afd, type: 3}
-  _beamEffectDuration: 0.5
+  _beamEffectDuration: 2
 --- !u!114 &5513029881009097356
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -95,5 +95,8 @@ MonoBehaviour:
     _clips: []
     _volume: 1
   _disappear:
+    _clips: []
+    _volume: 1
+  _summon:
     _clips: []
     _volume: 1

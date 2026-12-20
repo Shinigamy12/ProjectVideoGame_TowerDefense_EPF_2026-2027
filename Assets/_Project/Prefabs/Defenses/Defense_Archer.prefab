@@ -137,6 +137,7 @@ GameObject:
   - component: {fileID: 840250932089661133}
   - component: {fileID: 5242613925899460546}
   - component: {fileID: 323706221747377743}
+  - component: {fileID: 2109536210751478551}
   m_Layer: 0
   m_Name: Defense_Archer
   m_TagString: Untagged
@@ -236,3 +237,34 @@ MonoBehaviour:
   _fadedAlpha: 0.45
   _fadeDuration: 0.2
   _minOverlap: 0.2
+--- !u!114 &2109536210751478551
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5604636690499845874}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c32eec84a0ec425eb6ec03d3ee8bb0dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Audio.SfxOnEvents
+  _attack:
+    _clips:
+    - {fileID: 8300000, guid: 9f3b97df5f582a34082a0a08b563edb9, type: 3}
+    _volume: 1
+  _damage:
+    _clips: []
+    _volume: 1
+  _death:
+    _clips: []
+    _volume: 1
+  _appear:
+    _clips: []
+    _volume: 1
+  _disappear:
+    _clips: []
+    _volume: 1
+  _summon:
+    _clips: []
+    _volume: 1

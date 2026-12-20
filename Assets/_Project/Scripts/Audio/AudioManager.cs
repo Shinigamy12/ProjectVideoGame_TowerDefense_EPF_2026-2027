@@ -34,6 +34,12 @@ namespace _Project.Scripts.Audio
 
         [Tooltip("Jouée en boucle pendant la vague")]
         [SerializeField] private AudioClip _waveMusic;
+        
+        [Tooltip("Intro jouée une fois avant la musique de vague (facultatif). Vide : la musique de vague boucle dès le début")]
+        [SerializeField] private AudioClip _waveMusicIntro;
+
+        [Tooltip("Seconde source de musique (groupe Music), pour enchaîner l'intro et la boucle sans coupure")]
+        [SerializeField] private AudioSource _musicLoopSource;
 
         [Tooltip("Jouée une fois à la victoire")]
         [SerializeField] private AudioClip _victoryJingle;
@@ -49,6 +55,10 @@ namespace _Project.Scripts.Audio
         {
             // La musique continue pendant la pause : seuls les effets se figent
             _musicSource.ignoreListenerPause = true;
+            if (_musicLoopSource != null)
+            {
+                _musicLoopSource.ignoreListenerPause = true;
+            }
         }
 
         private void OnEnable()
@@ -119,7 +129,7 @@ namespace _Project.Scripts.Audio
                     PlayMusic(_calmMusic, true);
                     break;
                 case GamePhase.WaveDefense:
-                    PlayMusic(_waveMusic, true);
+                    PlayWaveMusic();
                     break;
                 case GamePhase.Victory:
                     PlayMusic(_victoryJingle, false);
@@ -135,8 +145,35 @@ namespace _Project.Scripts.Audio
             AudioListener.pause = isPaused;
         }
 
+        private void PlayWaveMusic()
+        {
+            if (_waveMusicIntro == null || _musicLoopSource == null)
+            {
+                PlayMusic(_waveMusic, true);
+                return;
+            }
+
+            PlayMusic(null, false);
+
+            double start = AudioSettings.dspTime + 0.1;
+            double introLength = (double)_waveMusicIntro.samples / _waveMusicIntro.frequency;
+
+            _musicSource.clip = _waveMusicIntro;
+            _musicSource.loop = false;
+            _musicSource.PlayScheduled(start);
+
+            _musicLoopSource.clip = _waveMusic;
+            _musicLoopSource.loop = true;
+            _musicLoopSource.PlayScheduled(start + introLength);
+        }
+        
+        
         private void PlayMusic(AudioClip clip, bool loop)
         {
+            if (_musicLoopSource != null)
+            {
+                _musicLoopSource.Stop();
+            }
             if (clip == null)
             {
                 _musicSource.Stop();
