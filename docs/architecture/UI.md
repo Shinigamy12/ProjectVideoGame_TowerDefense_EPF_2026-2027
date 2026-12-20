@@ -6,6 +6,10 @@ Le code est dans `Scripts/UI`, les prefabs dans `Prefabs/UI`. Les réglages enre
 
 **Rôle** : le prefab est `Prefabs/UI/HUD`. Le HUD est un Canvas posé dans la scène (Screen Space - Overlay, Canvas Scaler en *Scale With Screen Size*, 1920 × 1080, Match 0,5) : il garde la même taille quelle que soit la résolution.
 
+**Habillage** : même style crayonné que les menus. Plaques de papier (`UI_PausePanel`, découpé en 9) pour la manche (`RoundPanel`), le score (`ScorePanel`) et la liste des défenses ; cases `UI_Slot` pour les armes et les défenses ; badges ronds `UI_Knob` pour les numéros de touche et les compteurs ; bouton bois `UI_Button` pour « Lancer la vague ». Icônes : `Icon_Phase_Draw`, `Icon_Phase_Build`, `Icon_Phase_Wave`, `Icon_Hourglass`, `Icon_Tower`, `Icon_Medal_Gold`. Textes en encre foncée sur le papier.
+
+**Textes dans leur case** : tous les textes du HUD ont *Auto Size* (taille réduite jusqu'à un minimum pour tenir) et *Overflow* = *Ellipsis* (« … » en dernier recours) ; les noms d'armes passent sur deux lignes. Un texte ajouté au HUD suit la même règle.
+
 **À relier dans Unity** :
 - **Références à brancher dans chaque scène** (objets de la scène, que le prefab ne peut pas garder) : `TowerHealthBar` > Tower Health (la `Tower`), `WeaponBar` > Inventory (le `WeaponInventory` de la sorcière), `DefenseInventoryPanel` > Inventory (le `DefenseInventory`) et Building Placer (le composant `BuildingPlacer` de `Grid` : champ typé `MonoBehaviour`, glisser le titre du composant depuis un second Inspector, pas l'objet `Grid`, sinon Unity prend le premier script de l'objet). Un champ oublié est signalé dans la console au lancement.
 - **EventSystem** : une scène avec le HUD a un EventSystem dont l'*Input System UI Input Module* pointe vers `GameInputActions` ([Conventions, section 7](../Conventions.md#7-contrôles-input-system)).
@@ -14,9 +18,9 @@ Le code est dans `Scripts/UI`, les prefabs dans `Prefabs/UI`. Les réglages enre
 
 ### Jauge des PV de la tour, `TowerHealthBar`
 
-**Rôle** : sur un Slider en haut au centre, non interactif et sans poignée. Écoute `DamageTaken` du `HealthComponent` de la tour et affiche la part des PV restants (`normalizedValue` : indépendant du Min et du Max réglés sur le Slider), avec le texte « PV / PV max » arrondi au supérieur ([Points de vie](Combat.md#points-de-vie)).
+**Rôle** : sur un Slider en haut au centre, non interactif et sans poignée. Écoute `DamageTaken` du `HealthComponent` de la tour et affiche la part des PV restants (`normalizedValue` : indépendant du Min et du Max réglés sur le Slider), avec le texte « PV / PV max » arrondi au supérieur ([Points de vie](Combat.md#points-de-vie)). Cadre en bois `UI_HealthFrame`, icône de la tour à gauche (`TowerIcon`), remplissage clair et hachuré `UI_HealthFill` coloré selon les PV, texte blanc à contour (matériau `LiberationSans SDF - Outline`).
 
-**Réglages** : Tower Health (le `HealthComponent` de la tour), Bar (le Slider), Health Text (facultatif : vide, la jauge s'affiche sans texte).
+**Réglages** : Tower Health (le `HealthComponent` de la tour), Bar (le Slider), Health Text (facultatif : vide, la jauge s'affiche sans texte), Fill (facultatif : l'image du remplissage) et Fill Colors (dégradé : rouge à 0 %, orange à 50 %, vert à 100 %).
 
 **À relier dans Unity** : **Référence à la tour** : la tour est un objet de la scène, le prefab `HUD` ne peut donc pas la garder. Dans chaque scène, glisser la `Tower` de la **Hierarchy** dans Tower Health (pas le prefab `Tower` du dossier Project : la jauge écouterait une tour qui n'est pas en jeu). Ne pas appliquer ce champ au prefab (Overrides > Apply All) : il reste propre à la scène.
 
@@ -26,25 +30,25 @@ Le code est dans `Scripts/UI`, les prefabs dans `Prefabs/UI`. Les réglages enre
 
 ### Manche, phase et bouton « Lancer la vague », `RoundPhaseHud`
 
-**Rôle** : sur la racine du prefab `HUD` (pas sur le bouton : caché par `SetActive(false)`, le script s'arrêterait avec lui). En haut à gauche, « Manche 3 / 20 » (`RoundText`) et la phase en français (`PhaseText` : Tirage des cartes, Pose des défenses, Vague en cours, Victoire !, Défaite). En bas à droite, `StartWaveButton`, affiché seulement en phase de pose et grisé pendant la pause ; son clic, branché dans le code (`onClick.AddListener`), appelle `GameManager.StartWave()`.
+**Rôle** : sur la racine du prefab `HUD` (pas sur le bouton : caché par `SetActive(false)`, le script s'arrêterait avec lui). En haut à gauche, sur la plaque `RoundPanel`, « Manche 3 / 20 » (`RoundText`, clé `hud.round`) et la phase (`PhaseText`, clés `hud.phase.draw`, `hud.phase.placement`, `hud.phase.wave`, `hud.phase.victory`, `hud.phase.defeat`), avec l'icône de la phase (`PhaseIcon` : cartes au tirage, marteau à la pose, épées pendant la vague, à la victoire et à la défaite). Textes relus au changement de langue. En bas à droite, `StartWaveButton`, affiché seulement en phase de pose et grisé pendant la pause ; son clic, branché dans le code (`onClick.AddListener`), appelle `GameManager.StartWave()`.
 
 **À relier dans Unity** : **Pas de référence à régler** : `RoundPhaseHud` passe par `GameManager.Instance` (le prefab ne peut pas garder le `GameManager` de la scène). Les trois champs pointent vers des enfants du prefab : rien à rebrancher par scène. S'abonne à `RoundStarted`, `PhaseChanged` et `PauseChanged`, et affiche l'état actuel dès son activation. Sans `GameManager` dans la scène, il l'écrit dans la console.
 
 **Pièges** :
 - **Clic sur le bouton pendant la pose d'une défense** : `BuildingPlacer` ignore les clics sur l'interface (aucune défense posée sous le bouton) et annule la pose au changement de phase.
-- **Textes encore en dur** : la manche, la phase et le bouton de `RoundPhaseHud` sont écrits en français dans le code : à passer dans la table `UI` ([Conventions, section 13](../Conventions.md#13-textes-affichés-et-traduction)).
+- **Bouton** : son texte vient de la clé `hud.start_wave` (champ Start Wave Label) ; les épées sont l'enfant `Icon`.
 
 **Tester** : en mode Play, clic droit sur le `GameManager` (ou F11 si `NextPhaseCheat` est dans la scène) : « Tirages terminés » fait apparaître le bouton ; un clic lance la vague et le cache ; « Vague terminée » passe à la manche suivante ; « Pause / reprise » grise le bouton. **Affichage de test** : `RoundPhaseDisplay` (scène `Test_Bastien`) affiche la manche et le nom technique de la phase pour les tests ; le HUD le remplace dans le jeu.
 
 ### Score et record, `ScoreHud`
 
-**Rôle** : sur la racine du prefab `HUD`, en haut à droite (`ScoreText`, `HighscoreText`). Passe par `ScoreManager.Instance` ([Score](Score.md#scoremanager)) et écoute `ScoreChanged`. Le record affiché est le plus grand entre le record enregistré et le score en cours : il monte en direct quand on le bat. **Temps de la partie** : affiché devant le score, sur la même ligne (« 03:12   Score : 375 », minutes:secondes), lu dans `ScoreManager.RunTime` et rafraîchi chaque seconde dans `Update` ; `ScoreText` élargi à 560 px.
+**Rôle** : sur la racine du prefab `HUD`, en haut à droite, sur la plaque `ScorePanel` (`ScoreText` avec le sablier `TimeIcon`, `HighscoreText` avec la médaille `RecordIcon`). Passe par `ScoreManager.Instance` ([Score](Score.md#scoremanager)) et écoute `ScoreChanged`. Le record affiché est le plus grand entre le record enregistré et le score en cours : il monte en direct quand on le bat. **Temps de la partie** : affiché devant le score, sur la même ligne (« 03:12   Score : 375 », minutes:secondes), lu dans `ScoreManager.RunTime` et rafraîchi chaque seconde dans `Update` ; `ScoreText` élargi à 560 px.
 
 **Réglages** : textes traduits par la table `UI` : champs `LocalizedString` Score Label (`hud.score`, « Score : {0} ») et Highscore Label (`hud.highscore`, « Record : {0} ») ; le nombre est passé dans `Arguments`, et l'event `StringChanged` du package écrit le texte (aussi au changement de langue).
 
 ### Barre d'armes, `WeaponBar`
 
-**Rôle** : objet `WeaponBar` en bas au centre (Horizontal Layout Group), 4 cases `Slot1` à `Slot4` dans l'ordre des emplacements (1 = baguette). Chaque case a un `WeaponSlotView` (fond `Image`, icône `Icon` à gauche (`Weapon.Icon`, cachée pour une case vide) et texte `Name`, couleurs Active Color violet pour l'arme en main, Idle Color noir transparent sinon) et un texte `Number` fixe (1 à 4, la touche).
+**Rôle** : objet `WeaponBar` en bas au centre (Horizontal Layout Group), 4 cases `Slot1` à `Slot4` dans l'ordre des emplacements (1 = baguette). Chaque case (fond `UI_Slot`) a un `WeaponSlotView` (fond `Image`, icône `Icon` à gauche (`Weapon.Icon`, cachée pour une case vide) et texte `Name` sur deux lignes au plus, couleurs Active Color crème pour l'arme en main, Idle Color blanc sinon) ; l'arme en main est aussi entourée du cadre doré `ActiveFrame` (`UI_SlotActive`, champ Active Frame, affiché par `Show`). Le numéro de la touche (`Number`, 1 à 4) est dans un badge rond `NumberBadge` en haut à gauche de la case.
 
 **API publique** :
 - **Cooldown** : sur chaque case, un cadran sombre (`CooldownFill`, Image *Filled Radial 360*) posé sur l'icône se vide pendant la recharge, avec les secondes restantes au centre (`CooldownText` : une décimale sous 10 s) ; quand l'arme est prête, le cadran disparaît. Pas de composant `Outline` sur l'icône : il redessine l'image décalée sous elle, et une icône fine (baguette, bâton) apparaît alors en plusieurs exemplaires. `WeaponBar` relit `Weapon.CooldownRemaining` et `Cooldown` à chaque image (`Update`) et appelle `WeaponSlotView.ShowCooldown`. Le cooldown suit le temps du jeu : il est figé pendant la pause et le choix des cartes.
@@ -55,7 +59,7 @@ Le code est dans `Scripts/UI`, les prefabs dans `Prefabs/UI`. Les réglages enre
 
 ### Liste des défenses dans le HUD
 
-`DefenseInventoryPanel` (`DefenseInventoryView`, voir [Cartes](Cards.md#liste-des-défenses)), en haut à droite sous le score (ancre top-right).
+`DefenseInventoryPanel` (`DefenseInventoryView`, voir [Cartes](Cards.md#liste-des-défenses)), en haut à droite sous le score (ancre top-right). Plaque de papier qui s'adapte au nombre de lignes (*Content Size Fitter*), avec le titre « Défenses » (`Title`, clé `hud.defenses`). Liste vide : la plaque et le titre sont cachés (champs Background et Hide When Empty de `DefenseInventoryView`). Chaque ligne (`DefenseInventoryEntry`) est une case `UI_Slot` : icône, nom, et compteur « ×2 » dans un badge rond (`CountBadge`).
 
 ## Menu pause
 

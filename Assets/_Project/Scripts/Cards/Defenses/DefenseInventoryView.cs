@@ -19,6 +19,13 @@ namespace _Project.Scripts.Cards.Defenses
         [Tooltip("Composant qui implémente IBuildingPlacer (BuildingPlacer, sur l'objet de la grille)")]
         [SerializeField] private MonoBehaviour _buildingPlacer;
 
+        [Header("Habillage (facultatif)")]
+        [Tooltip("Fond du panneau, caché quand la liste est vide")]
+        [SerializeField] private UnityEngine.UI.Graphic _background;
+
+        [Tooltip("Objets cachés quand la liste est vide (titre)")]
+        [SerializeField] private GameObject[] _hideWhenEmpty;
+
         private readonly List<DefenseInventoryEntryView> _entries = new();
         private BuildingCardData _selectedCard;
 
@@ -64,6 +71,16 @@ namespace _Project.Scripts.Cards.Defenses
                 entry.Setup(card, _inventory.GetCount(card));
                 entry.Clicked += OnEntryClicked;
                 _entries.Add(entry);
+            }
+
+            bool hasEntries = _entries.Count > 0;
+            if (_background != null) _background.enabled = hasEntries;
+            if (_hideWhenEmpty != null)
+            {
+                foreach (GameObject hidden in _hideWhenEmpty)
+                {
+                    if (hidden != null) hidden.SetActive(hasEntries);
+                }
             }
         }
 

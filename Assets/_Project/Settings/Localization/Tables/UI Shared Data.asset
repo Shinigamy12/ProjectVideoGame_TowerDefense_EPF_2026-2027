@@ -391,6 +391,38 @@ MonoBehaviour:
     m_Key: tuto.end.defeat
     m_Metadata:
       m_Items: []
+  - m_Id: 2143019438370816
+    m_Key: hud.round
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2143019471925248
+    m_Key: hud.phase.draw
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2143019471925249
+    m_Key: hud.phase.placement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2143019471925250
+    m_Key: hud.phase.wave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2143019471925251
+    m_Key: hud.phase.victory
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2143019471925252
+    m_Key: hud.phase.defeat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2143019471925253
+    m_Key: hud.start_wave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2143019471925254
+    m_Key: hud.defenses
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
