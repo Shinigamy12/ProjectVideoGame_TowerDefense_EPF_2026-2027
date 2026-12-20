@@ -92,18 +92,18 @@ Règle : tout abonnement à un event dans `OnEnable` a son désabonnement dans `
 | Dossier | Namespace | Contenu |
 |---|---|---|
 | `Scripts/Core` | `_Project.Scripts.Core` | GameManager, phases de jeu (GamePhase) |
-| `Scripts/Core/Placement` | `_Project.Scripts.Core.Placement` | Contrats de pose sur la grille (IGridOccupant, IBuildingPlacer, IPlacementGrid (SCRUM-14)) |
+| `Scripts/Core/Placement` | `_Project.Scripts.Core.Placement` | Contrats de pose sur la grille (IGridOccupant, IBuildingPlacer, IPlacementGrid) |
 | `Scripts/Core/Weapons` | `_Project.Scripts.Core.Weapons` | Contrat avec le système d'armes (IWeaponInventory, WeaponType, WeaponStat) |
-| `Scripts/Core/Health` | `_Project.Scripts.Core.Health` | Système de PV commun : interface cible attaquable, composant PV (SCRUM-171) |
-| `Scripts/Core/Combat` | `_Project.Scripts.Core.Combat` | Composants Ciblage, Attaque, Projectile (SCRUM-172 à 174) |
-| `Scripts/Core/Input` | `_Project.Scripts.Core.Input` | Exemple de lecture des contrôles (InputTester), voir section 7 |
-| `Scripts/Core/Settings` | `_Project.Scripts.Core.Settings` | Réglages du joueur enregistrés (GameSettings : graphismes, touches, SCRUM-206) |
-| `Scripts/Core/Display` | `_Project.Scripts.Core.Display` | Affichage selon l'écran : cadrage de la caméra (CameraAspectFit, SCRUM-153) |
-| `Scripts/Core/Score` | `_Project.Scripts.Core.Score` | Score de la partie et meilleurs scores enregistrés (ScoreManager, ScoreSave, SCRUM-135, SCRUM-136) |
-| `Scripts/Core/Tower` | `_Project.Scripts.Core.Tower` | Tour centrale : défaite à sa mort, image selon ses PV (CentralTower, TowerDamageVisual, SCRUM-25, SCRUM-98) |
-| `Scripts/Core/Cheats` | `_Project.Scripts.Core.Cheats` | Raccourcis de test (NextPhaseCheat, InstantVictoryCheat, SCRUM-140) |
+| `Scripts/Core/Health` | `_Project.Scripts.Core.Health` | Système de PV commun : interface cible attaquable, composant PV |
+| `Scripts/Core/Combat` | `_Project.Scripts.Core.Combat` | Composants Ciblage, Attaque, Projectile |
+| `Scripts/Core/Input` | `_Project.Scripts.Core.Input` | Exemple de lecture des contrôles (InputTester), voir [section 7](#7-contrôles-input-system) |
+| `Scripts/Core/Settings` | `_Project.Scripts.Core.Settings` | Réglages du joueur enregistrés (GameSettings : graphismes, touches) |
+| `Scripts/Core/Display` | `_Project.Scripts.Core.Display` | Affichage selon l'écran : cadrage de la caméra (CameraAspectFit) |
+| `Scripts/Core/Score` | `_Project.Scripts.Core.Score` | Score de la partie et meilleurs scores enregistrés (ScoreManager, ScoreSave) |
+| `Scripts/Core/Tower` | `_Project.Scripts.Core.Tower` | Tour centrale : défaite à sa mort, image selon ses PV (CentralTower, TowerDamageVisual) |
+| `Scripts/Core/Cheats` | `_Project.Scripts.Core.Cheats` | Raccourcis de test (NextPhaseCheat, InstantVictoryCheat) |
 | `Scripts/Cards` | `_Project.Scripts.Cards` | Base commune des cartes (CardData, CardContext, CardRarity) |
-| `Scripts/Cards/Draw` | `_Project.Scripts.Cards.Draw` | Tirage pondéré des cartes (SCRUM-28) |
+| `Scripts/Cards/Draw` | `_Project.Scripts.Cards.Draw` | Tirage pondéré des cartes |
 | `Scripts/Cards/Choice` | `_Project.Scripts.Cards.Choice` | Écran de choix et affichage d'une carte (CardChoiceScreen, CardView) |
 | `Scripts/Cards/Weapons` | `_Project.Scripts.Cards.Weapons` | Cartes d'arme et d'amélioration, faux inventaire d'armes de test |
 | `Scripts/Cards/Defenses` | `_Project.Scripts.Cards.Defenses` | Cartes de bâtiment, inventaire et liste des défenses |
@@ -112,7 +112,7 @@ Règle : tout abonnement à un event dans `OnEnable` a son désabonnement dans `
 | `Scripts/Player` | `_Project.Scripts.Player` | Sorcière, déplacements |
 | `Scripts/Weapons` | `_Project.Scripts.Weapons` | Armes, inventaire d'armes |
 | `Scripts/UI` | `_Project.Scripts.UI` | HUD, menus, écrans |
-| `Scripts/Audio` | `_Project.Scripts.Audio` | AudioManager, canaux de volume (SCRUM-85) |
+| `Scripts/Audio` | `_Project.Scripts.Audio` | AudioManager, canaux de volume |
 
 Un nouveau système = un nouveau dossier et un nouveau namespace, à ajouter dans ce tableau. Dans Core, les fichiers sont rangés dans des sous-dossiers par thème, et non par sorte de fichier : pas de dossier Interfaces ni Enums.
  
@@ -130,7 +130,7 @@ Assets/
 │   ├── Prefabs/
 │   ├── ScriptableObjects/  (données des cartes, des ennemis…)
 │   ├── Scenes/
-│   │   ├── MainMenu, Game  (menu principal et scène de jeu, seules scènes du build, SCRUM-153)
+│   │   ├── MainMenu, Game  (menu principal et scène de jeu, seules scènes du build)
 │   │   └── Tests/          (une scène de test par personne, et Test_Game : le jeu complet avec les outils de test)
 │   ├── Materials/
 │   ├── Sprites/
@@ -141,17 +141,17 @@ Assets/
 
 - Tout ce que l'équipe crée va dans `_Project`.
 - Les packs d'assets importés restent à la racine de `Assets`, **sans modification**. Pour modifier un asset d'un pack, on le copie dans `_Project`.
-- **Assets de cartes** : un fichier par carte dans `ScriptableObjects/Cards`, nommé `Card_<Type>_<Nom>` en anglais (Type = `Weapon`, `Upgrade`, `Building` ou `Variation` (SCRUM-182) ; exemple : `Card_Building_Cannon`, `Card_Upgrade_FireWandDamage`). Le menu Create > Cards propose déjà le préfixe. Le prefab d'affichage des cartes est dans `Prefabs/Cards`.
-- **Prefabs de défenses** : dans `Prefabs/Defenses`, nommés `Defense_<Nom>` en anglais (exemple : `Defense_Cannon`). La racine porte le composant `Defense` (SCRUM-15).
-- **Données des bâtiments** : un asset `BuildingData` par type dans `ScriptableObjects/Buildings`, nommé `Building_<Nom>` en anglais (exemple : `Building_Cannon`). Le prefab de la défense le reçoit dans le champ `Data` de son composant `Defense` (SCRUM-130).
-- **Projectiles des défenses** : dans `Prefabs/Defenses`, à côté de leur défense, nommés `Projectile_<Nom de la défense>` en anglais (exemple : `Projectile_Cannon`) (SCRUM-131).
-- **Visuels d'effet des défenses** : dans `Prefabs/Defenses`, nommés `Explosion_<Nom de la défense>` (exemple : `Explosion_Wizard`) ou d'après l'effet (`Laser_Beam`) (SCRUM-198). Copie indépendante (Ctrl + D) plutôt que réutiliser celui d'une arme : changer l'un ne change pas l'autre.
-- **Prefabs d'armes** : dans `Prefabs/Weapons`, nommés `Weapon_<Nom>` en anglais (exemple : `Weapon_MagicWand`). La racine porte la sous-classe de `Weapon` et son `AttackComponent`. Leurs tirs sont à côté, nommés `Projectile_<Nom de l'arme>` (exemple : `Projectile_MagicWand`) (SCRUM-183).
-- **Objets de test** (fausses cibles…) : prefabs rangés dans `Scenes/Tests`, jamais dans `Prefabs` (exemple : `TestEnemy`, SCRUM-131).
-- **Prefabs d'interface** : dans `Prefabs/UI` (exemple : `HUD`, SCRUM-142). Un champ qui désigne un objet de la scène (la tour…) n'est pas enregistré dans le prefab : il se remplit dans chaque scène (liste dans l'Architecture, section 17).
-- **Données des ennemis** : un asset `EnemyData` par type dans `ScriptableObjects/Enemies`, nommé `Enemy_<Nom>` en anglais (exemple : `Enemy_Goblin`). Le menu Create > Enemies propose déjà le préfixe (SCRUM-137). Son champ `Prefab` désigne le prefab à faire apparaître (SCRUM-170). Son champ `Radius` (rayon au sol, en cases) doit suivre la taille du sprite : deux ennemis restent écartés de la somme de leurs rayons (SCRUM-196).
-- **Données des vagues** : un asset `WaveData` par vague dans `ScriptableObjects/Waves`, nommé `Wave_<numéro sur deux chiffres>` (exemple : `Wave_01`). Le menu Create > Enemies > Wave Data propose déjà le préfixe (SCRUM-140).
-- **Prefabs d'ennemis** : dans `Prefabs/Enemies`, nommés `Enemy_<Nom>` en anglais. La racine est sur le layer `Enemy`, à l'échelle 1,3 (ennemis agrandis, retours de jeu), et porte `Enemy` (avec son `EnemyData`), `HealthComponent`, `EnemyMovement`, `AttackComponent`, `EnemyAttack` et un `TargetingComponent` réglé sur le layer `Wall` (portée 1,5) ; le sprite, tourné vers la droite, est sur l'enfant `Visual` (SCRUM-41, SCRUM-42, SCRUM-169). Un ennemi spécial a son propre prefab : `Enemy_Sapper` remplace `AttackComponent` et `EnemyAttack` par `SapperExplosion` (SCRUM-170) ; `Enemy_Necromancer` n'a pas d'attaque et porte `EnemySummoner` (SCRUM-165) ; `Enemy_WitchEx` attaque et porte aussi `EnemySummoner` (SCRUM-194). Un ennemi ordinaire plus grand (gros mob) a aussi son prefab, avec le sprite de l'enfant `Visual` agrandi et le Box Collider à la même taille : `Enemy_GiantSpider`, `Enemy_Troll` (SCRUM-195). Chaque type d'ennemi a son prefab, même ordinaire (`Enemy_Goblin`, `Enemy_Snake`, `Enemy_Blob`, `Enemy_Skeleton`, `Enemy_Spider`), et son sprite dans `Sprites`, nommé comme le prefab (exemple : `Sprites/Enemy_Goblin`) (SCRUM-92). Ses images d'animation sont à côté, avec le même nom suivi de `_Walk` (2e image de marche, même cadre que le sprite de base) et `_Dead` (image de mort), et la racine du prefab porte `EnemyAnimator` (SCRUM-197).
+- **Assets de cartes** : un fichier par carte dans `ScriptableObjects/Cards`, nommé `Card_<Type>_<Nom>` en anglais (Type = `Weapon`, `Upgrade`, `Building` ou `Variation` ; exemple : `Card_Building_Cannon`, `Card_Upgrade_FireWandDamage`). Le menu Create > Cards propose déjà le préfixe. Le prefab d'affichage des cartes est dans `Prefabs/Cards`.
+- **Prefabs de défenses** : dans `Prefabs/Defenses`, nommés `Defense_<Nom>` en anglais (exemple : `Defense_Cannon`). La racine porte le composant `Defense`.
+- **Données des bâtiments** : un asset `BuildingData` par type dans `ScriptableObjects/Buildings`, nommé `Building_<Nom>` en anglais (exemple : `Building_Cannon`). Le prefab de la défense le reçoit dans le champ `Data` de son composant `Defense`.
+- **Projectiles des défenses** : dans `Prefabs/Defenses`, à côté de leur défense, nommés `Projectile_<Nom de la défense>` en anglais (exemple : `Projectile_Cannon`).
+- **Visuels d'effet des défenses** : dans `Prefabs/Defenses`, nommés `Explosion_<Nom de la défense>` (exemple : `Explosion_Wizard`) ou d'après l'effet (`Laser_Beam`). Copie indépendante (Ctrl + D) plutôt que réutiliser celui d'une arme : changer l'un ne change pas l'autre.
+- **Prefabs d'armes** : dans `Prefabs/Weapons`, nommés `Weapon_<Nom>` en anglais (exemple : `Weapon_MagicWand`). La racine porte la sous-classe de `Weapon` et son `AttackComponent`. Leurs tirs sont à côté, nommés `Projectile_<Nom de l'arme>` (exemple : `Projectile_MagicWand`).
+- **Objets de test** (fausses cibles…) : prefabs rangés dans `Scenes/Tests`, jamais dans `Prefabs` (exemple : `TestEnemy`).
+- **Prefabs d'interface** : dans `Prefabs/UI` (exemple : `HUD`). Un champ qui désigne un objet de la scène (la tour…) n'est pas enregistré dans le prefab : il se remplit dans chaque scène (liste dans [UI, « HUD »](architecture/UI.md#hud)).
+- **Données des ennemis** : un asset `EnemyData` par type dans `ScriptableObjects/Enemies`, nommé `Enemy_<Nom>` en anglais (exemple : `Enemy_Goblin`). Le menu Create > Enemies propose déjà le préfixe. Son champ `Prefab` désigne le prefab à faire apparaître. Son champ `Radius` (rayon au sol, en cases) doit suivre la taille du sprite : deux ennemis restent écartés de la somme de leurs rayons.
+- **Données des vagues** : un asset `WaveData` par vague dans `ScriptableObjects/Waves`, nommé `Wave_<numéro sur deux chiffres>` (exemple : `Wave_01`). Le menu Create > Enemies > Wave Data propose déjà le préfixe.
+- **Prefabs d'ennemis** : dans `Prefabs/Enemies`, nommés `Enemy_<Nom>` en anglais. Chaque type d'ennemi a son prefab, même ordinaire, et son sprite dans `Sprites`, nommé comme le prefab (exemple : `Sprites/Enemy_Goblin`). Ses images d'animation sont à côté, avec le même nom suivi de `_Walk` et `_Dead`. Composants de la racine, ennemis spéciaux et gros mobs : voir [Ennemis, « Prefabs d'ennemis »](architecture/Enemies.md#prefabs-dennemis).
 
 ---
 
@@ -196,7 +196,7 @@ Le dépôt utilise le `.gitignore` Unity standard. Ne jamais versionner les doss
 
 - Tous les contrôles sont définis dans un seul fichier d'actions : `Settings/Input/GameInputActions`. Il est déclaré comme *Project-wide Actions* (Project Settings > Input System Package), donc ses actions sont activées automatiquement au lancement.
 - Deux maps :
-  - `Gameplay` : `Move`, `Attack`, `Interact`, `Previous` et `Next` (molette vers le haut / le bas, croix gauche / droite : arme précédente / suivante, SCRUM-26), `Weapon1` à `Weapon4` (touches 1 à 4 : choisir l'arme de cet emplacement, SCRUM-26), `Pause`, `InstantVictory`, `DebugDraw` (F9 : lance un tirage de cartes de test, temporaire en attendant la boucle de jeu, SCRUM-35), `NextPhase` (F11 : raccourci de test, passe à la phase suivante, SCRUM-140), `Point` (position de la souris à l'écran, pour viser une case de la grille, SCRUM-13), `BuildConfirm` (clic gauche : poser la défense, SCRUM-18), `BuildCancel` (clic droit : annuler la pose, SCRUM-18). Le clic gauche est aussi lié à `Attack` : pendant une pose (`IsBuilding`), l'attaque de la sorcière l'ignore (`WeaponController`, SCRUM-26).
+  - `Gameplay` : `Move`, `Attack`, `Interact`, `Previous` et `Next` (molette vers le haut / le bas, croix gauche / droite : arme précédente / suivante), `Weapon1` à `Weapon4` (touches 1 à 4 : choisir l'arme de cet emplacement), `Pause`, `InstantVictory`, `DebugDraw` (F9 : lance un tirage de cartes de test, temporaire en attendant la boucle de jeu), `NextPhase` (F11 : raccourci de test, passe à la phase suivante), `Point` (position de la souris à l'écran, pour viser une case de la grille), `BuildConfirm` (clic gauche : poser la défense), `BuildCancel` (clic droit : annuler la pose). Le clic gauche est aussi lié à `Attack` : pendant une pose (`IsBuilding`), l'attaque de la sorcière l'ignore (`WeaponController`).
   - `UI` : utilisée par l'EventSystem pour les boutons et la souris. Ne pas la modifier.
 - L'ancien système (`Input.GetKey`, `Input.mousePosition`…) est désactivé dans le projet et provoque une erreur.
 - **Jamais de touche testée en dur dans un script.** Une nouvelle commande = une nouvelle action dans l'asset.
@@ -205,14 +205,14 @@ Le dépôt utilise le `.gitignore` Unity standard. Ne jamais versionner les doss
   - Valeur continue ou bouton maintenu : lire dans `Update` avec `action.ReadValue<Vector2>()` ou `action.IsPressed()`.
 - **Clavier AZERTY** : l'Input System repère les touches par leur position sur un clavier QWERTY. Pour obtenir ZQSD, on lie `W`, `A`, `S`, `D`.
 - Dans chaque scène, le composant *Input System UI Input Module* de l'EventSystem pointe vers `GameInputActions` (et non vers `DefaultInputActions` du package).
-- **Touches modifiables par le joueur (SCRUM-206)** : l'onglet Commandes des paramètres change les touches des actions de jeu (pas les raccourcis de test F9 à F11). Ce sont des *binding overrides* enregistrés à part : le fichier d'actions n'est pas modifié. Une nouvelle action que le joueur doit pouvoir changer = une ligne de plus dans l'onglet (voir Architecture, section 20).
+- **Touches modifiables par le joueur** : l'onglet Commandes des paramètres change les touches des actions de jeu (pas les raccourcis de test F9 à F11). Ce sont des *binding overrides* enregistrés à part : le fichier d'actions n'est pas modifié. Une nouvelle action que le joueur doit pouvoir changer = une ligne de plus dans l'onglet (voir [UI, « Paramètres »](architecture/UI.md#paramètres)).
 - Exemple complet : `Scripts/Core/Input/InputTester.cs` (déplacement, tir continu, attaque chargée en commentaire, boutons).
 
 ---
 
 ## 8. Layers
 
-- Les layers servent à filtrer les requêtes physiques (`Physics.OverlapSphere`, raycasts). Exemple : le composant Ciblage (SCRUM-172) ne cherche que sur les layers cochés dans son inspector.
+- Les layers servent à filtrer les requêtes physiques (`Physics.OverlapSphere`, raycasts). Exemple : le composant Ciblage ne cherche que sur les layers cochés dans son inspector.
 - Layers du projet : `Enemy` (6), `Wall` (7), `Tower` (8), `Ground` (9).
 - Ne jamais créer, renommer ni déplacer un layer sans prévenir l'équipe. La liste est enregistrée dans `ProjectSettings/TagManager.asset` : deux layers créés en même temps sur la même case provoquent un conflit Git, ou un objet qui se retrouve sur le mauvais layer.
 - Un nouveau layer = une nouvelle entrée dans la liste ci-dessus, avec son numéro.
@@ -222,18 +222,18 @@ Le dépôt utilise le `.gitignore` Unity standard. Ne jamais versionner les doss
 
 ## 9. Sprites
 
-- **Échelle : 1 case de la grille = 1 unité Unity = 64 pixels.** Tous les sprites sont importés avec *Pixels Per Unit* = 64. Exception : l'image du sol de la map (`Map_Ground`), à 16 px par case (*Pixels Per Unit* = 16, pivot au centre) : à 64, elle ferait 5888 × 3840 px, au-delà de la taille maximale des textures (SCRUM-139).
+- **Échelle : 1 case de la grille = 1 unité Unity = 64 pixels.** Tous les sprites sont importés avec *Pixels Per Unit* = 64. Exception : l'image du sol de la map (`Map_Ground`), à 16 px par case (*Pixels Per Unit* = 16, pivot au centre) : à 64, elle ferait 5888 × 3840 px, au-delà de la taille maximale des textures.
 - **Import** : *Texture Type* = Sprite (2D and UI), *Sprite Mode* = Single, *Pivot* = Bottom, *Generate Mip Maps* coché (dans Advanced). Sans les mip maps, les traits fins se cassent quand le sprite est affiché en petit.
 - **Pivot en bas** pour tout ce qui est posé au sol (tour, défenses, ennemis, sorcière) : posé à Y = 0, l'objet touche le sol.
-- **Pivot au centre** pour ce qui vole (projectiles) : le sprite est centré sur la position de l'objet (SCRUM-131).
-- **Posé à plat au sol** (pièges) : le `Visual` a une **Rotation X de 90°**, comme une dalle, et non l'angle de la caméra ; légèrement au-dessus du sol (Y ≈ 0,02 à 0,2) pour ne pas disparaître dedans. Un objet debout posé sur le piège (la bombe) garde la rotation de la caméra (SCRUM-201, SCRUM-202).
-- **Rendu en sprite, même sans visuel définitif** : les visuels provisoires sont des sprites, jamais des formes 3D (cube, sphère). Un sprite provisoire peut être généré par Unity (clic droit > Create > 2D > Sprites > Circle ou Square) et se nomme `<Objet>_Placeholder` (exemple : `Projectile_Placeholder`), à remplacer (SCRUM-95).
-- **Collider ou pas** : le collider sert de hitbox et n'est jamais visible. Il est sur la racine quand l'objet doit être trouvé par la physique (cibles des tours et des ennemis : `Physics.OverlapSphere`). Un projectile guidé n'en a pas : il touche par distance (SCRUM-131).
+- **Pivot au centre** pour ce qui vole (projectiles) : le sprite est centré sur la position de l'objet.
+- **Posé à plat au sol** (pièges) : le `Visual` a une **Rotation X de 90°**, comme une dalle, et non l'angle de la caméra ; légèrement au-dessus du sol (Y ≈ 0,02 à 0,2) pour ne pas disparaître dedans. Un objet debout posé sur le piège (la bombe) garde la rotation de la caméra.
+- **Rendu en sprite, même sans visuel définitif** : les visuels provisoires sont des sprites, jamais des formes 3D (cube, sphère). Un sprite provisoire peut être généré par Unity (clic droit > Create > 2D > Sprites > Circle ou Square) et se nomme `<Objet>_Placeholder` (exemple : `Projectile_Placeholder`), à remplacer.
+- **Collider ou pas** : le collider sert de hitbox et n'est jamais visible. Il est sur la racine quand l'objet doit être trouvé par la physique (cibles des tours et des ennemis : `Physics.OverlapSphere`). Un projectile guidé n'en a pas : il touche par distance.
 - **Format** : PNG à fond transparent, rangé dans `Assets/_Project/Sprites/`. Prévoir des traits épais : les sprites sont affichés petits à l'écran.
 - **Structure d'un prefab affiché en sprite** :
   - la racine porte le collider, les scripts et le layer, et n'est **jamais inclinée** ;
   - un enfant `Visual` porte le *Sprite Renderer*, avec une **Rotation X égale à l'angle de la caméra** (60° aujourd'hui), pour que le sprite apparaisse droit à l'écran.
-  - le `Visual` est placé sur le **bord avant de l'empreinte** : position Z = − profondeur / 2 (exemple : −1,5 pour une empreinte de 3 × 3, −2 pour la tour). L'image penche ainsi vers l'arrière par-dessus ses propres cases (SCRUM-18).
+  - le `Visual` est placé sur le **bord avant de l'empreinte** : position Z = − profondeur / 2 (exemple : −1,5 pour une empreinte de 3 × 3, −2 pour la tour). L'image penche ainsi vers l'arrière par-dessus ses propres cases.
 - Si l'angle de la caméra change, il faut changer la rotation du `Visual` de tous les prefabs.
 - **Matériaux** : préfixe `M_` (exemple : `M_Ground_Placeholder`).
 
@@ -246,18 +246,18 @@ Valeurs provisoires.
 - **Une seule carte.** La variété du jeu vient des vagues.
 - **Plateau** : 92 × 60 cases, avec **1 case = 1 unité**. Une bordure cachée hors de l'écran sert à l'apparition des ennemis et n'est pas constructible. Prefab `Ground`.
 - **Repère** : la tour est au centre, en (0, 0, 0). La surface du sol est à Y = 0.
-- **Tour** : prefab `Tower`, layer Tower. Sa base occupe **4 × 4 cases** (Box Collider de 4 × 8 × 4). Son image change selon ses PV : `Tower`, `Tower_Damaged`, `Tower_Ruined`, `Tower_Destroyed` (SCRUM-98).
+- **Tour** : prefab `Tower`, layer Tower. Sa base occupe **4 × 4 cases** (Box Collider de 4 × 8 × 4). Son image change selon ses PV : `Tower`, `Tower_Damaged`, `Tower_Ruined`, `Tower_Destroyed`.
 - **Empreinte** : la place occupée au sol par un objet se mesure **à sa base**, pas à la taille de son sprite. Un sprite haut déborde visuellement sur les cases de derrière sans les occuper.
 - **Ancrage d'une empreinte** : dans le code, une empreinte est désignée par la case de son **coin bas-gauche** (les plus petits x et z), comme les zones bloquées. Elle couvre les cases de ce coin jusqu'à coin + taille − 1 sur chaque axe. Pour le joueur, le mode construction centre l'empreinte sous la souris : le coin est calculé à partir de la case visée (case visée − taille / 2).
 - **Caméra** : un objet `CameraRig` à l'origine, avec une Rotation X de 60°, ce qui donne une vue du dessus inclinée de 30°. `Main Camera` est son enfant, en position locale (0, 0, -50) et en rotation (0, 0, 0). Elle est orthographique, avec une *Size* d'environ 23,6 pour un écran en 16:9. Pour changer l'angle, on ne modifie que le rig.
 - **Ombres** : la distance maximale des ombres dans les réglages URP doit couvrir tout le plateau.
-- **Attention à l'apparition des ennemis** : les sprites dépassent vers le haut de l'écran. Un ennemi qui apparaît dans la bordure cachée du **bas** (côté caméra) sera en partie visible. Il faut donc le faire apparaître plus loin de ce côté : le gestionnaire de vagues n'utilise que la dernière rangée du bas (SCRUM-141). Les sprites de moins de 2 cases de haut y restent invisibles ; le troll, la nécromancienne et l'ex de la sorcière dépassent de quelques pixels.
+- **Attention à l'apparition des ennemis** : les sprites dépassent vers le haut de l'écran. Un ennemi qui apparaît dans la bordure cachée du **bas** (côté caméra) sera en partie visible. Il faut donc le faire apparaître plus loin de ce côté : le gestionnaire de vagues n'utilise que la dernière rangée du bas. Les sprites de moins de 2 cases de haut y restent invisibles ; le troll, la nécromancienne et l'ex de la sorcière dépassent de quelques pixels.
 
 ---
 
 ## 11. Zones bloquées
 
-- Les cases bloquées par le décor (rivière, rochers…) sont **définies à la main** dans l'Inspector de la grille (SCRUM-180), sous forme de zones rectangulaires. Chaque zone a une position et une taille en cases. La liste des zones de la map, avec le plan, est dans `docs/Map.md` (SCRUM-138).
+- Les cases bloquées par le décor (rivière, rochers…) sont **définies à la main** dans l'Inspector de la grille, sous forme de zones rectangulaires. Chaque zone a une position et une taille en cases. La liste des zones de la map, avec le plan, est dans `docs/Map.md`.
 - **Deux catégories** :
   - **non constructible** : on ne peut pas y poser de défense, mais les ennemis au sol peuvent y passer (cailloux, chemin…) ;
   - **non constructible et infranchissable** : ni défense, ni ennemi (rivière…).
@@ -268,18 +268,36 @@ Valeurs provisoires.
 
 ## 12. Documentation
 
-- Les documents de référence sont dans le **dépôt**, dossier `docs/` (`docs/Conventions.md`, `docs/Architecture.md`).
+- Les documents de référence sont dans le **dépôt**, dossier `docs/` :
+  - `README.md` : index des documents et vue d'ensemble du jeu ;
+  - `Conventions.md` : les règles (ce document) ;
+  - `architecture/` : une fiche par système (`Core`, `Combat`, `Grid`, `Defenses`, `Cards`, `Enemies`, `Waves`, `Weapons`, `Player`, `Tower`, `UI`, `Score`, `Audio`, `Build`) ;
+  - `Equilibrage.md` : les tableaux de valeurs (bâtiments, ennemis, vagues) ;
+  - `Map.md` : le plan de la map et ses zones bloquées ;
+  - `Jira.md` : l'index des tickets Jira, chacun relié à la section qui le décrit.
 - **Un changement dans le code qui modifie ce que décrivent ces documents** (nouveau namespace, dossier, action d'Input, layer, event, composant commun, appel au GameManager…) **met à jour les documents dans la même branche que le code**.
-- Indiquer la clé Jira à côté de l'élément ajouté (ex. « (SCRUM-30) »).
+- **Plan d'une fiche** : `# Système`, son rôle en 2 ou 3 phrases, puis une section `##` par composant. Dans chaque section, des paragraphes en gras, toujours dans cet ordre : **Rôle**, **API publique**, **Réglages**, **À relier dans Unity**, **Pièges**, **Tester** (un paragraphe sans contenu est omis). Un nouveau système = une nouvelle fiche, ajoutée au `README.md`.
+- **Pas de Jira dans les documents techniques** : ni clé `SCRUM-…`, ni historique (« corrigé avec… »), dans les fiches, les Conventions, `Equilibrage.md`, `Map.md` et le `README.md`. Seules les règles Git (section 6) citent une clé, comme exemple de nom de branche et de message.
+- **Chaque tâche ajoute sa ligne dans `Jira.md`** : clé, titre du ticket, lien vers la ou les sections qui le décrivent, sous l'epic du ticket.
 - Le fichier `CLAUDE.md` à la racine du dépôt donne ces règles à Claude Code, qui les applique automatiquement.
 
 ---
 
-## 13. Textes affichés et traduction (SCRUM-206)
+## 13. Textes affichés et traduction
 
 - Le jeu est en français et en anglais, avec le package **Unity Localization**. Réglages dans `Settings/Localization` : `LocalizationSettings`, les langues (`Locales/Locale_fr`, `Locale_en`) et la table de textes `UI` (`Tables`).
 - **Tout texte affiché au joueur passe par la table `UI`**, pas de texte écrit en dur dans un TextMeshPro : sur l'objet du texte, ajouter le composant *Localize String Event* (clic droit sur le composant TextMeshPro > Localize), choisir la table `UI` et la clé, et relier *Update String* au champ `text` du TextMeshPro. Le texte écrit dans le TextMeshPro n'est qu'un aperçu dans l'éditeur.
 - **Clés** en anglais, en minuscules, rangées par écran avec des points : `menu.new_game`, `settings.tab.sound`, `action.attack`. Chaque clé a un texte en français et en anglais (fenêtre Window > Asset Management > Localization Tables).
 - Texte construit dans un script (nombre, nom) : une entrée avec des emplacements (`{0}`) et `LocalizedString` dans le script, plutôt que de coller des morceaux de texte.
-- Les textes du HUD et des cartes, écrits avant SCRUM-206, ne sont pas encore traduits : à passer dans la table quand on y touche.
+- Les textes du HUD et des cartes, écrits avant l'arrivée de la traduction, ne sont pas encore traduits : à passer dans la table quand on y touche.
 - Le package utilise les Addressables (`Assets/AddressableAssetsData`, créé par le package : ne pas le modifier à la main).
+
+---
+
+## 14. Règles d'architecture
+
+- Le GameManager est le seul Singleton. Pour en ajouter un autre, on en discute en équipe.
+- Entre objets de la scène : une référence dans l'inspector.
+- Objet créé pendant la partie (ennemi, défense, projectile) : celui qui le crée lui donne ses références.
+- Jamais de GameObject.Find ou FindFirstObjectByType dans le code du jeu.
+- S'abonner à un event dans OnEnable, se désabonner dans OnDisable.

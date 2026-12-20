@@ -159,7 +159,7 @@ namespace _Project.Scripts.Enemies
             return origin;
         }
 
-        // Relais (Architecture §4) : on écoute le Died de chaque ennemi, et les invocations des boss (EnemySummoner)
+        // Relais (docs/architecture/Core.md, events) : on écoute le Died de chaque ennemi, et les invocations des boss (EnemySummoner)
         private void Track(Enemy enemy)
         {
             _aliveEnemies.Add(enemy);
