@@ -143,6 +143,10 @@ Chaque tâche ajoute sa ligne ici, sous l'epic du ticket (Conventions, section 1
 - SCRUM-144 Affichage du score et du highscore → [UI.md, Score et record, ScoreHud](architecture/UI.md#score-et-record-scorehud)
 - SCRUM-145 Intégration de la barre d'armes et de la liste des défenses → [UI.md, Barre d'armes, WeaponBar](architecture/UI.md#barre-darmes-weaponbar) ; [UI.md, Liste des défenses dans le HUD](architecture/UI.md#liste-des-défenses-dans-le-hud)
 
+## SCRUM-76 Tutoriel & onboarding
+
+- SCRUM-213 Scène de tutoriel guidé (3-4 vagues) → [Tutorial.md, La scène](architecture/Tutorial.md#la-scène) ; [Tutorial.md, TutorialDirector](architecture/Tutorial.md#tutorialdirector)
+
 ## SCRUM-77 Build, tests & livrables
 
 - SCRUM-153 Configuration du build Windows → [Build.md, Deux scènes de jeu](architecture/Build.md#deux-scènes-de-jeu) ; [Build.md, Build Windows](architecture/Build.md#build-windows)

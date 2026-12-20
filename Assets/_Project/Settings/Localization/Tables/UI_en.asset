@@ -314,6 +314,98 @@ MonoBehaviour:
     m_Localized: Tools and fonts
     m_Metadata:
       m_Items: []
+  - m_Id: 2069982525452288
+    m_Localized: Tutorial
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2069982554812416
+    m_Localized: Next
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2069982554812417
+    m_Localized: Play a game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2069982554812418
+    m_Localized: Try again
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2069982554812419
+    m_Localized: '<size=120%><b>Welcome to the tutorial!</b></size>
+
+      Your ex and his horde want to destroy your tower. Each round has 3 phases: the card <b>draw</b>, the defense <b>placement</b>, then the enemy <b>wave</b>. Survive 4 rounds to win.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2069982554812420
+    m_Localized: 'Pick a card. To start, it''s a <b>weapon</b>: it joins your weapon bar. <b>Reroll</b> offers other cards (3 times per game).'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2069982559006720
+    m_Localized: 'Now, <b>defenses</b>: each card you pick goes to your list on the right, ready to be placed.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2069982559006721
+    m_Localized: '<size=120%><b>Placement phase</b></size>
+
+      Take your time: no enemy comes until you start the wave. Enemies come from the edges of the board and rush to the tower.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2069982559006722
+    m_Localized: Move the witch with <b>W A S D</b>.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2069982559006723
+    m_Localized: Hold <b>left click</b> to shoot towards the mouse.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2069982559006724
+    m_Localized: Switch weapons with keys <b>1 to 4</b> or the <b>mouse wheel</b>.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2069982559006725
+    m_Localized: Click a defense in the list on the right, then a tile on the board. <b>Right click</b> to cancel.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2069982559006726
+    m_Localized: Place your other defenses, then click <b>Start wave</b>.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2069982559006727
+    m_Localized: '<size=120%><b>Here come the enemies!</b></size>
+
+      Your defenses shoot on their own, and you shoot the enemies. Watch the <b>tower''s health</b>: if it drops to zero, the game is lost.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2069982559006728
+    m_Localized: '<size=120%><b>Wave cleared!</b></size>
+
+      After each wave comes a new draw: <b>2 cards</b> to choose, mixing weapons, defenses and <b>upgrades</b> for your weapons.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2069982559006729
+    m_Localized: Each wave won earns points, even more if you clear it fast. Your <b>score</b> and best score are shown on screen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2069982559006730
+    m_Localized: 'Need a break? <b>Escape</b> pauses the game and opens the settings: sound, language, controls.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2069982559006731
+    m_Localized: '<size=120%><b>Last wave of the tutorial</b></size>
+
+      Hold on!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2069982559006732
+    m_Localized: '<size=130%><b>Well done, tutorial complete!</b></size>
+
+      You know everything you need to defend your tower for 20 rounds. Ready for a real game?'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2069982559006733
+    m_Localized: "<size=130%><b>The tower has fallen\u2026</b></size>\nNo worries, it's a tutorial: try again to practise."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

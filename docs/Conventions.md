@@ -155,7 +155,7 @@ Assets/
 - **Prefabs audio** : dans `Prefabs/Audio` (exemple : `GameAudio`, le lecteur d'effets et les sons des events de la scène).
 - **Prefabs d'interface** : dans `Prefabs/UI` (exemple : `HUD`). Un champ qui désigne un objet de la scène (la tour…) n'est pas enregistré dans le prefab : il se remplit dans chaque scène (liste dans [UI, « HUD »](architecture/UI.md#hud)).
 - **Données des ennemis** : un asset `EnemyData` par type dans `ScriptableObjects/Enemies`, nommé `Enemy_<Nom>` en anglais (exemple : `Enemy_Goblin`). Le menu Create > Enemies propose déjà le préfixe. Son champ `Prefab` désigne le prefab à faire apparaître. Son champ `Radius` (rayon au sol, en cases) doit suivre la taille du sprite : deux ennemis restent écartés de la somme de leurs rayons.
-- **Données des vagues** : un asset `WaveData` par vague dans `ScriptableObjects/Waves`, nommé `Wave_<numéro sur deux chiffres>` (exemple : `Wave_01`). Le menu Create > Enemies > Wave Data propose déjà le préfixe.
+- **Données des vagues** : un asset `WaveData` par vague dans `ScriptableObjects/Waves`, nommé `Wave_<numéro sur deux chiffres>` (exemple : `Wave_01`) ; celles du tutoriel `Wave_Tuto_<numéro sur deux chiffres>`. Le menu Create > Enemies > Wave Data propose déjà le préfixe.
 - **Prefabs d'ennemis** : dans `Prefabs/Enemies`, nommés `Enemy_<Nom>` en anglais. Chaque type d'ennemi a son prefab, même ordinaire, et son sprite dans `Sprites`, nommé comme le prefab (exemple : `Sprites/Enemy_Goblin`). Ses images d'animation sont à côté, avec le même nom suivi de `_Walk` et `_Dead`. Composants de la racine, ennemis spéciaux et gros mobs : voir [Ennemis, « Prefabs d'ennemis »](architecture/Enemies.md#prefabs-dennemis).
 
 ---
