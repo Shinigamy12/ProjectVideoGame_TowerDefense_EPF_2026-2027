@@ -22,6 +22,9 @@ namespace _Project.Scripts.UI
         [Tooltip("Secondes restantes avant que l'arme soit prête, au centre du cadran. Facultatif")]
         [SerializeField] private TextMeshProUGUI _cooldownText;
 
+        [Tooltip("Cadre doré de l'arme en main, posé par-dessus la case. Facultatif")]
+        [SerializeField] private GameObject _activeFrame;
+
         [Header("Couleurs")]
         [Tooltip("Fond quand l'arme de cette case est en main")]
         [SerializeField] private Color _activeColor = new Color(0.55f, 0.35f, 0.85f, 1f);
@@ -45,6 +48,11 @@ namespace _Project.Scripts.UI
             if (_background != null)
             {
                 _background.color = isActive ? _activeColor : _idleColor;
+            }
+
+            if (_activeFrame != null)
+            {
+                _activeFrame.SetActive(isActive);
             }
         }
 

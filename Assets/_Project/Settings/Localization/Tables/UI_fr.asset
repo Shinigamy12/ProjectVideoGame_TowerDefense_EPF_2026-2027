@@ -394,6 +394,38 @@ MonoBehaviour:
     m_Localized: "<size=130%><b>La tour est tomb\xE9e\u2026</b></size>\nPas grave, c'est un tutoriel : recommence pour t'entra\xEEner."
     m_Metadata:
       m_Items: []
+  - m_Id: 2143019438370816
+    m_Localized: Manche {0} / {1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2143019471925248
+    m_Localized: Tirage des cartes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2143019471925249
+    m_Localized: "Pose des d\xE9fenses"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2143019471925250
+    m_Localized: Vague en cours
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2143019471925251
+    m_Localized: Victoire !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2143019471925252
+    m_Localized: "D\xE9faite"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2143019471925253
+    m_Localized: Lancer la vague
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2143019471925254
+    m_Localized: "D\xE9fenses"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

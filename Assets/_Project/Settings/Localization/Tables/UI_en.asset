@@ -406,6 +406,38 @@ MonoBehaviour:
     m_Localized: "<size=130%><b>The tower has fallen\u2026</b></size>\nNo worries, it's a tutorial: try again to practise."
     m_Metadata:
       m_Items: []
+  - m_Id: 2143019438370816
+    m_Localized: Round {0} / {1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2143019471925248
+    m_Localized: Card draw
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2143019471925249
+    m_Localized: Defense placement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2143019471925250
+    m_Localized: Wave in progress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2143019471925251
+    m_Localized: Victory!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2143019471925252
+    m_Localized: Defeat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2143019471925253
+    m_Localized: Start wave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2143019471925254
+    m_Localized: Defenses
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
